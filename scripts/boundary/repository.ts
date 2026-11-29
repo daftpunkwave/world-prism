@@ -1,12 +1,12 @@
 /**
  * 仓库扫描：解析 workspace 包清单与源码文件，供 CLI 与仓库级检查复用。
  * 只读取 pnpm workspace 声明、package.json 与手写源码文本，不执行被检查代码。
- * 禁止扫描依赖目录、生成产物或测试夹具，也禁止在缺少清单时静默返回空结果。
+ * 禁止扫描依赖目录、生成产物、测试夹具或根目录下 `*.local` 本机资料，也禁止在缺少清单时静默返回空结果。
  */
 /* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename -- 只读取仓库根目录与 workspace/package.json 清单，键与路径均来自固定清单或 readdir 结果。 */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
-import { HEADER_LANGUAGE_BY_EXTENSION } from "./constants";
+import { HEADER_LANGUAGE_BY_EXTENSION, LOCAL_MATERIAL_SUFFIX } from "./constants";
 import { checkBoundaries } from "./checker";
 import { isSkippedDirectory, normalizeRepoPath } from "./paths";
 import type { BoundaryCheckInput, BoundaryPackage, BoundarySourceFile, BoundaryViolation } from "./types";
@@ -115,7 +115,8 @@ function walkRepositoryFiles(root: string): string[] {
     for (const entry of readdirSync(absoluteDirectory, { withFileTypes: true })) {
       const childRelative = relativeDirectory === "" ? entry.name : `${relativeDirectory}/${entry.name}`;
       if (entry.isDirectory()) {
-        if (!isSkippedDirectory(entry.name)) {
+        const rootLocalMaterial = relativeDirectory === "" && entry.name.endsWith(LOCAL_MATERIAL_SUFFIX);
+        if (!isSkippedDirectory(entry.name) && !rootLocalMaterial) {
           walk(childRelative);
         }
       } else if (entry.isFile()) {

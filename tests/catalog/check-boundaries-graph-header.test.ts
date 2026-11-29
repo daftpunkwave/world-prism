@@ -3,6 +3,9 @@
  * 夹具以纯文本存放，测试把字符串传给检查器公开入口，不编译也不执行被检查代码。
  * 禁止在测试里放宽规则、跳过夹具或让断言与规则编号脱节。
  */
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   checkBoundaries,
@@ -123,6 +126,41 @@ describe("规则 6：依赖图与动态加载", () => {
     expectCode(violations, "undeclared-third-party-dependency");
     expectRule(violations, 6);
     expect(violations.some((item) => item.message.includes("JSX"))).toBe(true);
+  });
+
+  it("仓库扫描跳过根目录下的 *.local 本机资料，workspace 包内的 *.local 路径照常扫描并检查", () => {
+    const root = mkdtempSync(join(tmpdir(), "world-prism-boundary-local-"));
+    try {
+      const write = (path: string, content: string): void => {
+        mkdirSync(dirname(join(root, path)), { recursive: true });
+        writeFileSync(join(root, path), content, "utf8");
+      };
+      const manifest = (name: string): string => JSON.stringify({ name, version: "0.0.0", private: true });
+      const violating = readFixture("comment-no-chinese.ts.txt");
+      write("pnpm-workspace.yaml", "packages:\n  - \"packages/*\"\n");
+      write("package.json", manifest("fixture-root"));
+      write("packages/sample/package.json", manifest("@world-prism/sample"));
+      write("packages/sample/src/index.ts", readFixture("header-shebang.ts.txt").replace(/^#!.*\r?\n/u, ""));
+      // 根目录下的 *.local 目录（含嵌套层级与其中的 package.json）是本机资料，不进入扫描结果。
+      write("docs.local/notes/sample.ts", violating);
+      write("docs.local/docs.local/sample.ts", violating);
+      write("drafts.local/package.json", "{ not json");
+      // workspace 包内同名形状的路径照常扫描，强制加入版本控制也逃不过检查。
+      write("packages/sample/src/cache.local/sample.ts", violating);
+
+      const scanned = scanRepository(root);
+      const paths = scanned.files.map(({ path }) => path);
+      expect(paths).not.toContain("docs.local/notes/sample.ts");
+      expect(paths).not.toContain("docs.local/docs.local/sample.ts");
+      expect(paths).toContain("packages/sample/src/cache.local/sample.ts");
+      expect(scanned.packages.map(({ directory }) => directory)).toEqual(["", "packages/sample"]);
+      const violations = checkBoundaries(scanned);
+      expect(violations.filter(({ file }) => file.includes("docs.local"))).toEqual([]);
+      expectCode(violations.filter(({ file }) => file === "packages/sample/src/cache.local/sample.ts"),
+        "comment-missing-chinese");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("仓库扫描把根包纳入依赖图检查范围", () => {
