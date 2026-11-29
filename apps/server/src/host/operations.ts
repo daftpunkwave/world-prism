@@ -7,12 +7,14 @@ import { DomainError, type RestoreDryRunResponse } from "@world-prism/contracts"
 import type { OperationsFactory } from "./module-catalog";
 import { createOnlineRoster } from "./online-roster";
 import type { OperationJournal } from "./operation-journal";
-import { createIdempotentOperations } from "./operations-idempotent";
+import { createIdempotentOperations, type IdempotentOperationsInput } from "./operations-idempotent";
 import type { OperationsPrimitivesInput } from "./operations-primitives";
 import { createOperationsPrimitives } from "./operations-primitives";
 
 export interface OperationsHostInput extends OperationsPrimitivesInput {
   readonly journal: OperationJournal;
+  /** 时钟控制与调用方写入同事务提交；幂等入口用它把时钟变更与幂等结果放进同一次提交。 */
+  readonly controlInTransaction: IdempotentOperationsInput["controlInTransaction"];
 }
 
 /** 构造运营服务：幂等入口优先，非幂等回调保留给不带 operationId 的调用方。 */
@@ -24,7 +26,7 @@ export function createOperationsHost(input: OperationsHostInput): ReturnType<Ope
     active: input.active,
     journal: input.journal,
     primitives,
-    control: input.control,
+    controlInTransaction: input.controlInTransaction,
   });
   return input.runtime.operations.create({
     clock: () => input.clockState(),

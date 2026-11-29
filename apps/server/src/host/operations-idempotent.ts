@@ -1,7 +1,7 @@
 /**
  * 运营操作的幂等执行：暂停/继续、受控单步、快照、恢复与重开按 operationId 复用首次结果，冲突或失败记录同键。
- * 依赖运营幂等日志、基础操作、存档 InTransaction 方法与时钟 provider；不重算业务结果。
- * 禁止在业务写入之外单独提交结果（时钟控制除外），或让不可重试失败与已提交成功结果被后续重试覆盖。
+ * 依赖运营幂等日志、基础操作、存档 InTransaction 方法与生命周期的事务内时钟控制；不重算业务结果。
+ * 禁止在业务写入之外单独提交成功结果，或让不可重试失败与已提交成功结果被后续重试覆盖。
  */
 /* eslint-disable no-unused-vars, @typescript-eslint/no-unused-vars -- 接口与回调类型签名中的参数名用于表达调用契约。 */
 import { DomainError, canonicalJson, type ClockView, type StoragePort } from "@world-prism/contracts";
@@ -14,6 +14,7 @@ import type {
   ServerRuntime,
   SnapshotInput,
 } from "./module-catalog";
+import type { ClockControlMode, ClockControlSteps } from "./lifecycle";
 import type { OperationJournal, OperationKey } from "./operation-journal";
 import {
   decodeBranchClockOutcome,
@@ -30,22 +31,27 @@ export interface IdempotentOperationsInput {
   readonly active: LiveRunState;
   readonly journal: OperationJournal;
   readonly primitives: OperationsPrimitives;
-  /** 时钟控制回调；step 携带本步推进的 tick 数。 */
-  readonly control: (
-    mode: "pause" | "start" | "step",
+  /**
+   * 事务内时钟控制：先完成入口检查与 worker 恢复，再在同一存储事务内查已提交结果、执行时钟转移并写入结果。
+   * step 时 ticks 为本步推进的 tick 数。
+   */
+  readonly controlInTransaction: <T>(
+    mode: ClockControlMode,
     expectedRunVersion: number,
-    ticks?: number,
-  ) => ClockView;
+    ticks: number | undefined,
+    steps: ClockControlSteps<T>,
+  ) => T;
 }
 
 /** 构造幂等执行入口；每个操作先查首次结果，再在业务事务内写入首次记录。 */
 export function createIdempotentOperations(input: IdempotentOperationsInput): IdempotentOperationsDriver {
-  const { storage, runtime, active, journal, primitives, control } = input;
+  const { storage, runtime, active, journal, primitives, controlInTransaction } = input;
   const save = runtime.save;
 
   /**
-   * 时钟控制的幂等执行（暂停/继续/单步）。时钟 provider 自持事务，结果记录只能随后单独提交，
-   * 两次提交之间崩溃会退化为重新执行一次时钟控制，不承诺该窗口的原子性。
+   * 时钟控制的幂等执行（暂停/继续/单步）：时钟变更与首次结果在同一存储事务提交，
+   * 提交前进程退出时二者都不落库，原请求可以按原版本重试；提交后重试返回首次结果。
+   * 事务内再查一次已提交结果，并发的同键请求只会有一个执行时钟转移。
    */
   const controlOperation = (
     kind: "pause" | "resume" | "step",
@@ -61,18 +67,22 @@ export function createIdempotentOperations(input: IdempotentOperationsInput): Id
     if (replayed !== null) {
       return replayed;
     }
-    let clock: ClockView;
+    const mode: ClockControlMode = kind === "resume" ? "start" : kind;
     try {
-      clock =
-        kind === "step"
-          ? control("step", expectedRunVersion, ticks ?? 0)
-          : control(kind === "pause" ? "pause" : "start", expectedRunVersion);
+      return controlInTransaction(mode, expectedRunVersion, kind === "step" ? ticks ?? 0 : undefined, {
+        replay: (tx) => {
+          const stored = journal.read(tx, key);
+          return stored === null ? null : journal.materialize(stored, decodeClockOutcome);
+        },
+        commit: (tx, clock) => {
+          journal.recordSuccess(tx, key, toJsonResult(clock));
+          return clock;
+        },
+      });
     } catch (error) {
       journal.recordFailure(key, error);
       throw error;
     }
-    journal.recordSuccessStandalone(key, toJsonResult(clock));
-    return clock;
   };
 
   /** 快照的幂等执行：首次结果与冻结分支、快照行在同一事务提交。 */

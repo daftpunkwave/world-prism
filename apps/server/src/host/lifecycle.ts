@@ -1,10 +1,10 @@
 /**
- * 宿主生命周期：时钟控制（含受控单步）、运营生命周期审计、断线自动暂停、在线 tick worker 与关闭释放。
+ * 宿主生命周期：时钟控制（含受控单步，可与调用方写入同事务提交）、运营生命周期审计、断线自动暂停、在线 tick worker 与关闭释放。
  * 依赖时钟 provider、authority 的 tick 推进、存储事务、传输应用通知与组合根提供的释放回调。
  * 禁止在 worker 失败后继续推进时钟、在线名册休眠期间继续或单步、跳过断线宽限或在关闭时跳过资源释放。
  */
 /* eslint-disable no-unused-vars, @typescript-eslint/no-unused-vars -- 接口与回调类型签名中的参数名用于表达调用契约。 */
-import { DomainError, type Json, type StoragePort } from "@world-prism/contracts";
+import { DomainError, type Json, type StoragePort, type StorageTransaction } from "@world-prism/contracts";
 import {
   clearRuleFailure,
   readBranch,
@@ -13,7 +13,7 @@ import {
   writeRuleFailure,
   type Authority,
 } from "@world-prism/authority";
-import { insertLifecycleAuditEvent, type ClockState } from "@world-prism/module-sdk";
+import { insertLifecycleAuditEvent, type ClockControlResult, type ClockState } from "@world-prism/module-sdk";
 import type { HostServices } from "@world-prism/contracts";
 import { advanceSteppingTick, advanceWorldTick, catchUpWorldTick } from "../tick";
 import { clockView } from "./clock-view";
@@ -40,6 +40,17 @@ export interface LifecycleInput {
   readonly closeResources: (app: ServerApp | null) => Promise<void>; // eslint-disable-line @typescript-eslint/no-redundant-type-constituents -- Codacy 缺少 workspace 类型解析，把 ServerApp 判为 any。
 }
 
+/** 时钟控制方式：暂停、继续与受控单步。 */
+export type ClockControlMode = "pause" | "start" | "step";
+
+/** 在调用方事务内提交时钟控制时的两个步骤：转移前查已提交结果，转移后写入本次结果；二者与时钟变更同事务提交。 */
+export interface ClockControlSteps<T> {
+  /** 返回已提交的首次结果时不做时钟转移；返回 null 时继续转移。 */
+  replay(tx: StorageTransaction): T | null;
+  /** 时钟转移已写入同一事务后调用，用于写入幂等结果并给出返回值。 */
+  commit(tx: StorageTransaction, clock: ReturnType<typeof clockView>): T;
+}
+
 /** 宿主生命周期接口；组装完成后由组合根 attachApp 并 start。 */
 export interface HostLifecycle {
   attachApp(app: ServerApp): void;
@@ -47,6 +58,16 @@ export interface HostLifecycle {
   control(mode: "pause" | "start", expectedRunVersion: number): ReturnType<typeof clockView>;
   /** 受控单步：从 paused 进入 stepping，宿主 worker 逐 tick 推进并回到 paused。 */
   control(mode: "step", expectedRunVersion: number, ticks: number): ReturnType<typeof clockView>;
+  /**
+   * 与 control 相同的入口检查与 worker 恢复，但时钟变更与 `steps` 的写入在同一存储事务提交；
+   * 运营幂等入口用它保证时钟状态与幂等结果要么一起提交、要么都不提交。step 时必须给出 ticks。
+   */
+  controlInTransaction<T>(
+    mode: ClockControlMode,
+    expectedRunVersion: number,
+    ticks: number | undefined,
+    steps: ClockControlSteps<T>,
+  ): T;
   handlePlayerConnections(connected: number): void;
   healthStatus(): "ready" | "degraded";
   start(): void;
@@ -302,15 +323,11 @@ export function createLifecycle(input: LifecycleInput): HostLifecycle {
   };
 
   /**
-   * 暂停/继续/受控单步：版本冲突与非法参数分别映射为领域错误，继续时按断线状态重新计时。
-   * 恢复必须先补完当前 tick 且清理持久失败记录，成功后才提交时钟启动，失败时时钟不变；
-   * 单步从 paused 进入 stepping 后交回 worker 按间隔推进，不在此处同步跑完整步。
+   * 时钟控制的事务外准备：入口拒绝、章节终点处理与 worker 恢复。
+   * 这些步骤会自行开启存储事务（补完当前 tick、清理失败记录、写审计），因此必须在提交时钟变更的事务之外完成。
+   * 恢复成功即重建推进调度：即便随后的时钟控制被拒绝（如 stepping 中重复单步），worker 也已重新驱动。
    */
-  const control = (
-    mode: "pause" | "start" | "step",
-    expectedRunVersion: number,
-    ticks?: number,
-  ): ReturnType<typeof clockView> => {
+  const prepareControl = (mode: ClockControlMode, expectedRunVersion: number): void => {
     // 未开局就推进时钟会让 campaign.start 永久落在非零 tick；必须在入口拒绝。
     if (mode !== "pause" && !campaignStarted()) {
       throw new DomainError(
@@ -351,21 +368,66 @@ export function createLifecycle(input: LifecycleInput): HostLifecycle {
       schedule();
       app?.notifyWorldChanged();
     }
-    const result = mode === "pause"
-      ? runtime.clock.pause(active.branchId, expectedRunVersion)
-      : mode === "step"
-        ? runtime.clock.step(active.branchId, ticks ?? 0, expectedRunVersion)
-        : runtime.clock.start(active.branchId, expectedRunVersion);
+  };
+
+  /** 把时钟端口的拒绝结果映射为领域错误；版本冲突与模式或参数不合法分开。 */
+  const requireControlled = (result: ClockControlResult): ClockState => {
     if (!result.ok) {
       throw result.reasonCode === "version-conflict"
         ? new DomainError("version-conflict", "时钟版本冲突")
         : new DomainError("invalid-state", "时钟控制参数非法");
     }
-    // 没有玩家连接时恢复时钟，同样要进入断线自动暂停计时；单步是 operator 发起的有界推进，不参与。
+    return result.clock;
+  };
+
+  /** 时钟变更提交后的进程内跟进：没有玩家连接时恢复时钟同样进入断线自动暂停计时；单步是有界推进，不参与。 */
+  const afterControl = (mode: ClockControlMode): void => {
     if (mode === "start" && playerConnections === 0) {
       scheduleAutoPause();
     }
-    return clockView(result.clock);
+  };
+
+  /**
+   * 暂停/继续/受控单步（自开短事务提交时钟变更）：版本冲突与非法参数分别映射为领域错误，继续时按断线状态重新计时。
+   * 恢复必须先补完当前 tick 且清理持久失败记录，成功后才提交时钟启动，失败时时钟不变；
+   * 单步从 paused 进入 stepping 后交回 worker 按间隔推进，不在此处同步跑完整步。
+   */
+  const control = (mode: ClockControlMode, expectedRunVersion: number, ticks?: number): ReturnType<typeof clockView> => {
+    prepareControl(mode, expectedRunVersion);
+    const clock = requireControlled(mode === "pause"
+      ? runtime.clock.pause(active.branchId, expectedRunVersion)
+      : mode === "step"
+        ? runtime.clock.step(active.branchId, ticks ?? 0, expectedRunVersion)
+        : runtime.clock.start(active.branchId, expectedRunVersion));
+    afterControl(mode);
+    return clockView(clock);
+  };
+
+  /**
+   * 与 control 相同的时钟控制，但时钟变更写入调用方事务：运营幂等入口据此把时钟变更与幂等结果放进同一次提交。
+   * 事务外准备先行完成；`commit` 在调用方事务内执行端口转移并交给调用方写入结果，调用方事务回滚时时钟不变。
+   * 进程内跟进（自动暂停计时）只在事务提交成功后执行。
+   */
+  const controlInTransaction = <T>(
+    mode: ClockControlMode,
+    expectedRunVersion: number,
+    ticks: number | undefined,
+    steps: ClockControlSteps<T>,
+  ): T => {
+    prepareControl(mode, expectedRunVersion);
+    const committed = storage.transact((tx) => {
+      // 事务内再查一次已提交结果：命中时不做时钟转移，直接返回首次结果。
+      const stored = steps.replay(tx);
+      if (stored !== null) return { value: stored, applied: false };
+      const clock = requireControlled(mode === "pause"
+        ? runtime.clock.pauseInTransaction(tx, active.branchId, expectedRunVersion)
+        : mode === "step"
+          ? runtime.clock.stepInTransaction(tx, active.branchId, ticks ?? 0, expectedRunVersion)
+          : runtime.clock.startInTransaction(tx, active.branchId, expectedRunVersion));
+      return { value: steps.commit(tx, clockView(clock)), applied: true };
+    });
+    if (committed.applied) afterControl(mode);
+    return committed.value;
   };
 
   return {
@@ -374,6 +436,7 @@ export function createLifecycle(input: LifecycleInput): HostLifecycle {
     },
     clockState,
     control,
+    controlInTransaction,
     handlePlayerConnections,
     healthStatus: () => (workerFailed || hasPersistedWorkerFailure() || input.agentHealth?.() === false ? "degraded" : "ready"),
     start(): void {

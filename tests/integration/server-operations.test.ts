@@ -510,7 +510,7 @@ describe("运营失败记录的重试语义", () => {
     // 重试成功覆盖失败记录；此后同键同内容返回成功结果。
     const clock: Json = { worldTick: 0, mode: "paused", secondsPerTick: 20, runVersion: 2, stepTargetTick: null };
     const versionTwo = pauseKey(host, operationId, 2);
-    journal.recordSuccessStandalone(versionTwo, clock);
+    host.storage.transact((tx) => journal.recordSuccess(tx, versionTwo, clock));
     expect(journal.replay(versionTwo, (value) => value)).toEqual(clock);
     expect(idempotencyRow(host, operationId)).toMatchObject({
       status: "succeeded",
@@ -538,7 +538,7 @@ describe("运营失败记录的重试语义", () => {
     journal.recordFailure(first, new DomainError("invalid-state", "时钟暂停暂时失败", { retryable: true }));
     journal.recordFailure(second, new DomainError("not-ready", "时钟仍不可用", { retryable: true }));
     const clock: Json = { worldTick: 0, mode: "paused", secondsPerTick: 20, runVersion: 2, stepTargetTick: null };
-    journal.recordSuccessStandalone(pauseKey(host, operationId, 2), clock);
+    host.storage.transact((tx) => journal.recordSuccess(tx, pauseKey(host, operationId, 2), clock));
     // 不可重试失败与写在终态记录上的失败不进入这条审计。
     journal.recordFailure(pauseKey(host, "op-000000000075", 0), new DomainError("version-conflict", "时钟版本冲突"));
     journal.recordFailure(pauseKey(host, operationId, 3), new DomainError("invalid-state", "终态后不再记录", { retryable: true }));
@@ -596,7 +596,7 @@ describe("运营失败记录的重试语义", () => {
     // 已提交成功结果不会被后续失败记录覆盖。
     const successKey = pauseKey(host, "op-000000000073", 0);
     const clock: Json = { worldTick: 0, mode: "paused", secondsPerTick: 20, runVersion: 1, stepTargetTick: null };
-    journal.recordSuccessStandalone(successKey, clock);
+    host.storage.transact((tx) => journal.recordSuccess(tx, successKey, clock));
     journal.recordFailure(successKey, new DomainError("invalid-state", "不应覆盖成功结果", { retryable: true }));
     expect(journal.replay(successKey, (value) => value)).toEqual(clock);
   }, 30_000);
@@ -649,6 +649,115 @@ describe("运营失败记录的重试语义", () => {
     });
     expect(stale.statusCode).toBe(409);
     expect(errorResponseSchema.parse(stale.json()).error.code).toBe("idempotency-conflict");
+  }, 30_000);
+});
+
+describe("时钟操作与幂等结果同事务提交", () => {
+  /**
+   * 在 operation_idempotency 上装一个只拒绝成功结果写入的触发器，模拟「时钟变更已写入、幂等结果写入前失败」。
+   * 失败记录（status = 'failed'）照常写入，以便观察失败路径。
+   */
+  function failSuccessRecords(host: RunningHost): void {
+    host.storage.transact((tx) => {
+      tx.run(`CREATE TRIGGER test_fail_operation_success BEFORE INSERT ON operation_idempotency
+                WHEN NEW.status = 'succeeded'
+                BEGIN SELECT RAISE(ABORT, 'injected operation record failure'); END`);
+    });
+  }
+
+  function allowSuccessRecords(host: RunningHost): void {
+    host.storage.transact((tx) => {
+      tx.run("DROP TRIGGER test_fail_operation_success");
+    });
+  }
+
+  async function startedHost(): Promise<{ readonly host: RunningHost; readonly session: string }> {
+    const host = await startHost({
+      dataDir: tempDataDir(), playerToken: "player-token", consoleToken: "console-token",
+      rateLimits: { read: 100_000, write: 100_000 },
+    });
+    hosts.push(host);
+    const session = await loginSession(host, "player-token");
+    const started = await post(
+      host, session, "/api/v1/commands",
+      gameCommandEnvelope("campaign.start", { factionId: "human-neutral" }, "cmd-000000000401"),
+    );
+    expect(started.statusCode).toBe(200);
+    return { host, session };
+  }
+
+  it("幂等结果写入失败时时钟变更一并回滚，原请求按原版本重试即成功，再重放返回首次结果", async () => {
+    const { host, session } = await startedHost();
+    const before = clockRow(host, host.branchId);
+    expect(before).toMatchObject({ mode: "paused", run_version: 0 });
+
+    failSuccessRecords(host);
+    const failed = await post(host, session, "/api/v1/campaign/resume", {
+      operationId: "op-000000000401",
+      expectedRunVersion: 0,
+    });
+    expect(failed.statusCode).toBe(500);
+    // 修复前时钟会单独提交为 running / runVersion 1，原请求重试只能得到 version-conflict。
+    expect(clockRow(host, host.branchId)).toEqual(before);
+    expect(idempotencyRow(host, "op-000000000401")).toMatchObject({ status: "failed", error_retryable: 0 });
+
+    allowSuccessRecords(host);
+    host.storage.transact((tx) => {
+      tx.rows("operation_idempotency").delete({
+        world_id: host.worldId, principal_id: "player-1", operation_id: "op-000000000401",
+      });
+    });
+    const retried = await post(host, session, "/api/v1/campaign/resume", {
+      operationId: "op-000000000401",
+      expectedRunVersion: 0,
+    });
+    expect(retried.statusCode).toBe(200);
+    expect(retried.json()).toMatchObject({ mode: "running", runVersion: 1 });
+    const replay = await post(host, session, "/api/v1/campaign/resume", {
+      operationId: "op-000000000401",
+      expectedRunVersion: 0,
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json()).toEqual(retried.json());
+    expect(clockRow(host, host.branchId)).toMatchObject({ mode: "running", run_version: 1 });
+  }, 30_000);
+
+  it("暂停与单步同样与幂等结果同事务：结果写入失败时时钟模式与版本不变", async () => {
+    const { host, session } = await startedHost();
+    const resumed = await post(host, session, "/api/v1/campaign/resume", {
+      operationId: "op-000000000411",
+      expectedRunVersion: 0,
+    });
+    expect(resumed.statusCode).toBe(200);
+    const running = clockRow(host, host.branchId);
+    expect(running).toMatchObject({ mode: "running", run_version: 1 });
+
+    failSuccessRecords(host);
+    const pause = await post(host, session, "/api/v1/campaign/pause", {
+      operationId: "op-000000000412",
+      expectedRunVersion: 1,
+    });
+    expect(pause.statusCode).toBe(500);
+    expect(clockRow(host, host.branchId)).toEqual(running);
+    allowSuccessRecords(host);
+
+    const paused = await post(host, session, "/api/v1/campaign/pause", {
+      operationId: "op-000000000413",
+      expectedRunVersion: 1,
+    });
+    expect(paused.statusCode).toBe(200);
+    const pausedClock = clockRow(host, host.branchId);
+    expect(pausedClock).toMatchObject({ mode: "paused", run_version: 2 });
+
+    const consoleSession = await loginSession(host, "console-token");
+    failSuccessRecords(host);
+    const step = await postConsole(host, consoleSession, "/api/v1/console/campaign/step", {
+      operationId: "op-000000000414",
+      expectedRunVersion: 2,
+      ticks: 2,
+    });
+    expect(step.statusCode).toBe(500);
+    expect(clockRow(host, host.branchId)).toEqual(pausedClock);
   }, 30_000);
 });
 

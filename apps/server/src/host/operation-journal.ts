@@ -223,16 +223,6 @@ export class OperationJournal {
     return decode(outcome.result);
   }
 
-  /**
-   * 在独立事务中写入成功结果；仅用于无法把业务写入并入同一事务的时钟控制。
-   * 调用方须保证业务写入已经成功。
-   */
-  recordSuccessStandalone(key: OperationKey, result: Json): void {
-    this.storage.transact((tx) => {
-      this.recordSuccess(tx, key, result);
-    });
-  }
-
   /** 把成功结果写入调用方事务；重试成功时覆盖此前的可重试失败记录，调用方负责把业务写入与本次写入一起提交。 */
   recordSuccess(tx: StorageTransaction, key: OperationKey, result: Json): void {
     tx.rows(operationIdempotencyTable).put({
