@@ -233,6 +233,16 @@ const SpeechOutput = z.object({
 
 `{reason}` 按理由类别：danger“太危险了。”、duty“这不在我的职责里。”、past-breach“上次说好的事没有兑现。”、low-trust“我还信不过这个安排。”、lack-resources“我手上的东西不够。”、policy“这不符合我们的规矩。”、need-guarantee“先给我一个担保。”、injured“我现在有伤在身。”、busy“我正忙着别的事。”、none 为空。
 
+`{receipt}` 按本 turn 的可披露回执取值：有被拒绝的回执时为“这项请求被拒绝了。”；有进行中的任务时为“已经安排，仍在进行。”，但本 turn 另有被拒绝的命令（即使它不在可披露回执里）时改为“结果还在确认。”，与第 4 节状态检查的进度声明口径一致；其余依次为“这件事已经有结果了。”“这件事没有成功。”“结果还在确认。”，没有回执时用 `speechNoFacts`。
+
+安全模板的输出同样经过第 4 节的宿主校验。事实摘要来自观察与记忆，可能含完成声明（如“护送已完成”）或受限秘密的 `leakTerms`，因此按三级候选依次渲染并校验，取第一个通过的候选：
+
+1. `full`：完整模板；
+2. `without-facts`：去掉 `{facts}` 后的模板（`answer`、`inform`、`warn` 此时即为 `speechNoFacts`）；
+3. `no-facts-line`：`speechNoFacts`。
+
+各级的结果与失败检查项写入 `speech` artifact 的 `validation.templateAttempts`（`candidate`、`status`、`failedChecks`），口径与模型对白的 `attempts[].failedChecks` 相同。三级都不通过时不提交对白，turn 以 `safe-speech-guard-failed` 失败，失败阶段的 `effective.templateAttempts` 保留逐级明细。退让不改变 `fallback` 的含义：确定性决策路径的模板对白仍不算降级。
+
 ## 6. memory-maintenance 请求
 
 ### 6.1 M2 反思（`agent.memory.stream-reflection`）
@@ -285,3 +295,4 @@ user:
 - 说话者持有秘密而受众不持有时，含 `leakTerms` 的对白被拦截并改用模板。
 - 有进行中的任务时，“已经送到”类对白被拦截。
 - 确定性装配下，所有 intent 都能由安全模板生成合法对白。
+- 事实摘要含完成声明或受限 `leakTerms` 时，安全模板退让到不含事实的候选，`templateAttempts` 记录被拦下的检查项；三级都不通过时 turn 以 `safe-speech-guard-failed` 失败且不提交对白。

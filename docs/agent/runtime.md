@@ -312,6 +312,7 @@ failurePolicy: strict         # strict | online-fallback (RunSpec.failurePolicy 
 | 记忆未就绪（等待超时，或 13.4 节的“整理失败”） | turn failed（`not-ready`），样本无效 | 等待超过 `onlineDegradeAfterMs` 或整理失败时，用当前已提交的 revision 继续，turn 标记 `degraded` |
 | decision 模型失败或 `invalid-decision` | turn failed；玩家看到 `ui.noReply`“（对方暂未回应）” | 同左 |
 | speech 失败 | 安全模板，标记 `speech-fallback` | 同左 |
+| 安全模板的三级候选都未通过对白守卫（见 [prompts.md — 安全模板](prompts.md#5-安全模板)） | turn failed（`safe-speech-guard-failed`），失败阶段的 `effective.templateAttempts` 记录逐级失败检查项，不提交对白 | 同左 |
 | 预算在有效决定前耗尽 | turn 以 `budget-exhausted` 结束，已提交的命令保留 | 同左 |
 
 ### 13.4 冻结 InputFrontier 与就绪判定

@@ -1,5 +1,5 @@
 /**
- * 核心职责：验证 speech 请求隔离、四项校验、安全模板、秘密泄漏与进行中任务状态拦截。
+ * 核心职责：验证 speech 请求隔离、四项校验、安全模板逐级退让、秘密泄漏与进行中任务状态拦截。
  * 交互契约：使用真实内容包、持久化 artifact 和注入的 speech.commit executor。
  * 约束与禁忌：不得把 decision 隐藏文本注入 speech，也不得把失败校验的正文提交发布。
  */
@@ -263,6 +263,95 @@ describe("Dialogue flow", () => {
       expect(text, kind).not.toMatch(/\{[^}]+\}/u);
       expect(Array.from(text).length, kind).toBeLessThanOrEqual(80);
     }
+  });
+
+  it("安全模板的事实摘要含完成声明时退让到去掉事实的模板，并逐级记录失败检查项", async () => {
+    const harness = await createAgentContextToolsHarness();
+    harnesses.push(harness);
+    const setup = flow(harness, []);
+    // 观察摘要「护送已完成」是可披露事实，但本 turn 没有已完成的任务回执，完整模板会被状态守卫拦下。
+    const result = await setup.dialogue.approve(speechInput({
+      intent: intent("request", ["ev-000000000001"]),
+      factSummary: "护送已完成",
+    }));
+    expect(result.artifact.text).toBe("我需要你帮个忙。");
+    expect(result.artifact.fallback).toBe(true);
+    const validation = result.artifact.validation as unknown as {
+      readonly source: string;
+      readonly fallbackReason: string | null;
+      readonly templateAttempts: readonly Json[];
+      readonly finalValidation: { readonly ok: boolean };
+    };
+    expect(validation.source).toBe("safe-template");
+    expect(validation.fallbackReason).toBe("model-unavailable");
+    expect(validation.templateAttempts).toEqual([
+      { candidate: "full", status: "failed", failedChecks: ["status-claims"] },
+      { candidate: "without-facts", status: "passed", failedChecks: [] },
+    ]);
+    expect(validation.finalValidation.ok).toBe(true);
+  });
+
+  it("确定性模板的事实摘要含受众未持有秘密的 leakTerms 时退让，且不标记 fallback", async () => {
+    const harness = await createAgentContextToolsHarness();
+    harnesses.push(harness);
+    const setup = flow(harness, []);
+    const result = await setup.dialogue.approve(speechInput({
+      intent: intent("request", ["ev-000000000001"]),
+      factSummary: "北侧的路可以走",
+      leaks: ["北侧"],
+    }), undefined, harness.host.ids("cmd"), true);
+    expect(result.artifact.text).toBe("我需要你帮个忙。");
+    expect(result.artifact.text).not.toContain("北侧");
+    expect(result.artifact.fallback).toBe(false);
+    const validation = result.artifact.validation as unknown as { readonly templateAttempts: readonly Json[] };
+    expect(validation.templateAttempts).toEqual([
+      { candidate: "full", status: "failed", failedChecks: ["leak-terms"] },
+      { candidate: "without-facts", status: "passed", failedChecks: [] },
+    ]);
+  });
+
+  it("本 turn 有被拒绝的命令时，进行中回执的安全模板不使用进度声明", async () => {
+    const harness = await createAgentContextToolsHarness();
+    harnesses.push(harness);
+    const setup = flow(harness, []);
+    // 拒绝的命令不在可披露回执里，只能由 rejectedToolCommand 体现；模板须与状态守卫同一口径。
+    const result = await setup.dialogue.approve(speechInput({
+      intent: intent("report-result"),
+      taskStatus: "pending",
+      rejectedToolCommand: true,
+    }));
+    expect(result.artifact.text).toBe("结果还在确认。");
+    const validation = result.artifact.validation as unknown as { readonly templateAttempts: readonly Json[] };
+    expect(validation.templateAttempts).toEqual([{ candidate: "full", status: "passed", failedChecks: [] }]);
+    const withoutRejection = await setup.dialogue.approve(speechInput({
+      intent: intent("report-result"),
+      taskStatus: "pending",
+    }));
+    expect(withoutRejection.artifact.text).toBe("已经安排，仍在进行。");
+  });
+
+  it("三级安全模板都未通过守卫时以 safe-speech-guard-failed 停止且不提交对白", async () => {
+    const harness = await createAgentContextToolsHarness();
+    harnesses.push(harness);
+    const envelopes: CommandEnvelope[] = [];
+    const setup = flow(harness, envelopes);
+    // 受限秘密的 leakTerms 同时覆盖请求模板与无事实提示语，任何候选都不能发布。
+    await expect(setup.dialogue.commit(speechInput({
+      intent: intent("request", ["ev-000000000001"]),
+      factSummary: "路线暂时不开放",
+      leaks: ["帮个忙", "不清楚"],
+    }))).rejects.toMatchObject({
+      status: "failed",
+      reason: "safe-speech-guard-failed",
+      effective: {
+        templateAttempts: [
+          { candidate: "full", status: "failed", failedChecks: ["leak-terms"] },
+          { candidate: "without-facts", status: "failed", failedChecks: ["leak-terms"] },
+          { candidate: "no-facts-line", status: "failed", failedChecks: ["leak-terms"] },
+        ],
+      },
+    });
+    expect(envelopes).toHaveLength(0);
   });
 
   it("安全模板剥离结尾分隔符时保留正文与内部标点", async () => {
