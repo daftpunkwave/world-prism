@@ -7,7 +7,6 @@ import { dirname, join } from "node:path";
 import {
   BROWSER_REALM_DIRECTORY_PREFIXES,
   HOST_MECHANISM_DIRECTORY_PREFIXES,
-  LOCAL_MATERIAL_SUFFIX,
   NODE_BUILTIN_NAMES,
   SKIPPED_DIRECTORY_NAMES,
 } from "./constants";
@@ -22,7 +21,7 @@ export function normalizeRepoPath(value: string): string {
 }
 
 export function isSkippedDirectory(name: string): boolean {
-  return name.startsWith(".") || name.endsWith(LOCAL_MATERIAL_SUFFIX) || SKIPPED_DIRECTORY_NAMES.has(name);
+  return name.startsWith(".") || SKIPPED_DIRECTORY_NAMES.has(name);
 }
 
 export function isSkippedPath(filePath: string): boolean {

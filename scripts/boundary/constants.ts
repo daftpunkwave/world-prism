@@ -35,8 +35,10 @@ export const SKIPPED_DIRECTORY_NAMES = new Set([
 ]);
 
 /**
- * 以此结尾的目录与文件按 .gitignore 的 `*.local` 约定属于本机资料（本地指令、审计报告与素材），
- * 不纳入版本控制；边界扫描与 CI 的检出范围保持一致，不扫描它们。
+ * 仓库根目录下以此结尾的目录按 .gitignore 的 `*.local/` 约定存放本机资料（本地指令、审计报告与素材），
+ * 不纳入版本控制；仓库遍历跳过它们，使本地扫描与 CI 检出范围一致。
+ * 只认根目录一层：根目录下的这类目录不在任何 workspace 包的 glob 内，包源码经相对路径引用它会在引用方
+ * 被判为跨包相对引用；workspace 包内的 `*.local` 路径与显式传给检查函数的文件照常检查，不会被静默放行。
  */
 export const LOCAL_MATERIAL_SUFFIX = ".local";
 
