@@ -199,6 +199,16 @@ describe("规则 7：手写源码文件头", () => {
     expectRule(violations, 7);
   });
 
+  it("不扫描 .gitignore 按 *.local 排除的本机资料目录", () => {
+    // 同一份违规源码放在受版本控制的路径会报出规则 7，放在 *.local 目录下（任意层级）则不参与扫描。
+    expectCode(checkHeader("scripts/sample.ts", "comment-no-chinese.ts.txt"), "comment-missing-chinese");
+    expect(checkHeader("docs.local/notes/sample.ts", "comment-no-chinese.ts.txt")).toEqual([]);
+    expect(checkHeader("docs.local/docs.local/sample.ts", "comment-no-chinese.ts.txt")).toEqual([]);
+    expect(checkHeader("scripts/drafts.local/sample.ts", "comment-no-chinese.ts.txt")).toEqual([]);
+    // 只有段名以 .local 结尾才排除；文件名中间含 .local 的源码照常检查。
+    expectCode(checkHeader("scripts/sample.local.ts", "comment-no-chinese.ts.txt"), "comment-missing-chinese");
+  });
+
   it("JSX 结束标签不会吞掉后续注释", () => {
     const violations = checkHeader("scripts/sample.tsx", "comment-after-jsx.ts.txt");
     expectCode(violations, "comment-missing-chinese");

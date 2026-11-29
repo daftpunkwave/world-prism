@@ -34,6 +34,12 @@ export const SKIPPED_DIRECTORY_NAMES = new Set([
   "vitest-cache",
 ]);
 
+/**
+ * 以此结尾的目录与文件按 .gitignore 的 `*.local` 约定属于本机资料（本地指令、审计报告与素材），
+ * 不纳入版本控制；边界扫描与 CI 的检出范围保持一致，不扫描它们。
+ */
+export const LOCAL_MATERIAL_SUFFIX = ".local";
+
 export const HEADER_LANGUAGE_BY_EXTENSION: Readonly<Record<string, HeaderLanguage>> = {
   ".ts": "typescript",
   ".tsx": "typescript",
