@@ -3,7 +3,7 @@
  * 使用临时 SQLite、真实游戏规则与确定性策略，控制时钟和控制权的测试时序。
  * 不启动真实模型，不占用应用监听端口，不写入已有存档。
  */
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -170,7 +170,41 @@ patch:
   return { configRoot: root, runSpecRef: "memory-comparison" };
 }
 
+/** 复制内容包，把某个受众未持有秘密的 leakTerms 改为覆盖确认模板与无事实提示语，使安全模板三级候选都过不了守卫。 */
+function contentWithGuardBlockingSecret(): string {
+  const root = join(temporaryDirectory(), "content");
+  cpSync(resolve("content"), root, { recursive: true });
+  const evidence = join(root, "world-packs", "earth-2964-v1", "evidence.yaml");
+  const original = readFileSync(evidence, "utf8");
+  const patched = original.replace("leakTerms: [北侧, 撤离]", "leakTerms: [北侧, 撤离, 知道, 不清楚]");
+  if (patched === original) throw new Error("evidence fixture did not contain the expected secret leak terms");
+  writeFileSync(evidence, patched, "utf8");
+  return root;
+}
+
 describe("确定性 Agent turn", () => {
+  it("安全模板三级都未过守卫时扣留对白：turn 照常完成，对白阶段记为跳过并留下逐级明细", async () => {
+    const host = await hostWithAgents({ contentRoot: contentWithGuardBlockingSecret() });
+    const submit = player();
+    submit(host, "campaign.start", { factionId: "human-neutral" });
+    clock(host, 0, "running");
+    submit(host, "dialogue.say", { targetAgentId: target, text: "你好，岑雁。" });
+    const turn = await terminalTurn(host, 0);
+    // 修复前这里以 failed / turn-execution-failed 结束。
+    expect(turn).toMatchObject({ status: "completed", terminal_reason: null });
+    expect(turn["effective_json"]).toEqual(expect.arrayContaining([
+      expect.objectContaining({ stage: "turn.speech", status: "skipped", reason: "speech-fallback", effective: {
+        fallback: true, reason: "safe-speech-guard-failed", templateAttempts: [
+          { candidate: "full", status: "failed", failedChecks: ["leak-terms"] },
+          { candidate: "without-facts", status: "failed", failedChecks: ["leak-terms"] },
+          { candidate: "no-facts-line", status: "failed", failedChecks: ["leak-terms"] },
+        ],
+      } }),
+      expect.objectContaining({ stage: "turn.settle", status: "applied" }),
+    ]));
+    expect(events(host, "DialogueSubmitted", target)).toHaveLength(0);
+  });
+
   it("玩家对白触发一个 turn，已提交模板从会话接口可见并附带阶段证据", async () => {
     const host = await hostWithAgents();
     const submit = player();

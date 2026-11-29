@@ -241,7 +241,7 @@ const SpeechOutput = z.object({
 2. `without-facts`：去掉 `{facts}` 后的模板（`answer`、`inform`、`warn` 此时即为 `speechNoFacts`）；
 3. `no-facts-line`：`speechNoFacts`。
 
-各级的结果与失败检查项写入 `speech` artifact 的 `validation.templateAttempts`（`candidate`、`status`、`failedChecks`），口径与模型对白的 `attempts[].failedChecks` 相同。三级都不通过时不提交对白，turn 以 `safe-speech-guard-failed` 失败，失败阶段的 `effective.templateAttempts` 保留逐级明细。退让不改变 `fallback` 的含义：确定性决策路径的模板对白仍不算降级。
+各级的结果与失败检查项写入 `speech` artifact 的 `validation.templateAttempts`（`candidate`、`status`、`failedChecks`），口径与模型对白的 `attempts[].failedChecks` 相同。三级都不通过（内容包的无事实提示语本身违反守卫）时扣留对白：不批准任何正文、不提交 `speech.commit`，turn 照常结算；`turn.speech` 阶段记为 `skipped`、原因 `speech-fallback`，`effective` 为 `{ fallback: true, reason: "safe-speech-guard-failed", templateAttempts }`。探针 turn 遇到扣留时记 `speech-fallback` 无效样本且无回答；`message.send` 工具遇到扣留时按 `execution-failed` 结算，模型可改用其他说法。退让不改变 `fallback` 的含义：确定性决策路径的模板对白仍不算降级。
 
 ## 6. memory-maintenance 请求
 
@@ -295,4 +295,4 @@ user:
 - 说话者持有秘密而受众不持有时，含 `leakTerms` 的对白被拦截并改用模板。
 - 有进行中的任务时，“已经送到”类对白被拦截。
 - 确定性装配下，所有 intent 都能由安全模板生成合法对白。
-- 事实摘要含完成声明或受限 `leakTerms` 时，安全模板退让到不含事实的候选，`templateAttempts` 记录被拦下的检查项；三级都不通过时 turn 以 `safe-speech-guard-failed` 失败且不提交对白。
+- 事实摘要含完成声明或受限 `leakTerms` 时，安全模板退让到不含事实的候选，`templateAttempts` 记录被拦下的检查项；三级都不通过时扣留对白、不提交，turn 照常完成并在 `turn.speech` 阶段留下逐级明细。

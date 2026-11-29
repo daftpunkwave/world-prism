@@ -1,5 +1,5 @@
 /**
- * 核心职责：构建全新的 speech 请求、执行四项校验、按守卫逐级退让生成安全模板并提交 speech.commit。
+ * 核心职责：构建全新的 speech 请求、执行四项校验、按守卫逐级退让生成安全模板并提交 speech.commit；无候选可批准时报告扣留。
  * 交互契约：依赖内容包模板、按受众过滤的事实、receipt 状态、artifact store 与命令 executor。
  * 约束与禁忌：不得复用 decision 会话、把秘密注入请求、绕过 authority 或提交未经批准（含未过守卫的模板）的正文。
  */
@@ -33,7 +33,7 @@ import {
   type SpeechSecret,
   type SpeechValidation,
 } from "./speech-guards";
-import { renderNoFactsSpeech, renderSafeSpeech } from "./speech-template";
+import { renderGuardedTemplate, SpeechWithheld, type SpeechWithheldOutcome } from "./speech-template-guard";
 import { TurnStopped } from "./turn-lease";
 
 export interface SpeechHistoryLine {
@@ -296,7 +296,20 @@ export class DialogueFlow {
     let finalValidation: SpeechValidation;
     let templateAttempts: readonly Json[] | null = null;
     if (selected === null) {
-      const guarded = this.renderGuardedTemplate(input, preparation);
+      const guarded = renderGuardedTemplate({
+        template: {
+          intent: input.intent,
+          receipts: input.receipts,
+          rejectedToolCommand: input.rejectedToolCommand === true,
+          subject: subjectLine(input, new Set(preparation.allowedRefs)),
+          maxChars: input.maxChars,
+          prompts: this.options.content.prompts,
+        },
+        facts: preparation.visibleFacts,
+        prompts: this.options.content.prompts,
+        maxChars: input.maxChars,
+        validate: (utterance) => this.validate(input, preparation, { utterance, citedRefs: [] }),
+      });
       text = guarded.text;
       citedRefs = [];
       fallback = !templateOnly;
@@ -363,6 +376,24 @@ export class DialogueFlow {
     };
   }
 
+  /**
+   * 与 approve 相同，但把 `SpeechWithheld` 转为结果：`withheld` 给出写入证据的 fallback 明细（`fallback`、扣留原因、逐级检查项），
+   * 其余异常照常抛出。turn 的对白阶段用它在没有可批准正文时跳过发布，而不让 turn 失败。
+   */
+  async approveOrWithhold(
+    input: SpeechApprovalInput,
+    generator?: SpeechGenerator,
+    commandId = this.options.host.ids("cmd"),
+    templateOnly = false,
+  ): Promise<{ readonly approved: SpeechApprovalResult } | { readonly withheld: SpeechWithheldOutcome }> {
+    try {
+      return { approved: await this.approve(input, generator, commandId, templateOnly) };
+    } catch (error) {
+      if (!(error instanceof SpeechWithheld)) throw error;
+      return { withheld: error.outcome() };
+    }
+  }
+
   async commitWithCommandId(
     input: SpeechApprovalInput,
     commandId: string,
@@ -394,45 +425,6 @@ export class DialogueFlow {
     const speech: SpeechApprovalInput = { ...input.speech, intent: messageIntent, channel };
     const committed = await this.commitWithCommandId(speech, input.commandId, input.generator, input.operationId);
     return { receipt: committed.receipt, output: committed.receipt.result ?? {} };
-  }
-
-  /**
-   * 安全模板逐级退让：完整模板 → 去掉事实摘要 → 无事实提示语，取第一个通过对白守卫的候选。
-   * 事实摘要来自观察与记忆，可能含完成声明或受限秘密的 leakTerms，模板本身无法预知；
-   * 每级候选的失败检查项与模型对白 `attempts[].failedChecks` 同一口径写入 `templateAttempts`。
-   * 三级都不通过说明内容包的无事实提示语本身违反守卫，turn 以 `safe-speech-guard-failed` 失败并带上逐级明细。
-   */
-  private renderGuardedTemplate(input: SpeechApprovalInput, preparation: SpeechPreparation): {
-    readonly text: string;
-    readonly validation: SpeechValidation;
-    readonly attempts: readonly Json[];
-  } {
-    const prompts = this.options.content.prompts;
-    const template = {
-      intent: input.intent,
-      receipts: input.receipts,
-      rejectedToolCommand: input.rejectedToolCommand === true,
-      subject: subjectLine(input, new Set(preparation.allowedRefs)),
-      maxChars: input.maxChars,
-      prompts,
-    };
-    const candidates: readonly (readonly [string, () => string])[] = [
-      ["full", () => renderSafeSpeech({ ...template, facts: preparation.visibleFacts })],
-      ["without-facts", () => renderSafeSpeech({ ...template, facts: [] })],
-      ["no-facts-line", () => renderNoFactsSpeech(prompts, input.maxChars)],
-    ];
-    const attempts: Json[] = [];
-    for (const [candidate, render] of candidates) {
-      const text = render();
-      const validation = this.validate(input, preparation, { utterance: text, citedRefs: [] });
-      attempts.push({
-        candidate,
-        status: validation.ok ? "passed" : "failed",
-        failedChecks: validation.checks.filter((check) => !check.passed).map((check) => check.name),
-      });
-      if (validation.ok) return { text, validation, attempts };
-    }
-    throw new TurnStopped("failed", "safe-speech-guard-failed", { templateAttempts: attempts });
   }
 
   private assertAuth(input: SpeechApprovalInput): void {

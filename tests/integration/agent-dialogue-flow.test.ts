@@ -13,6 +13,7 @@ import type {
 import {
   DialogueFlow,
   SpeechApprovalIndex,
+  SpeechWithheld,
   StoredAgentArtifactStore,
   renderSafeSpeech,
   type SpeechApprovalInput,
@@ -330,26 +331,26 @@ describe("Dialogue flow", () => {
     expect(withoutRejection.artifact.text).toBe("已经安排，仍在进行。");
   });
 
-  it("三级安全模板都未通过守卫时以 safe-speech-guard-failed 停止且不提交对白", async () => {
+  it("三级安全模板都未通过守卫时扣留对白：不提交、不批准，并给出逐级明细供按 fallback 记录", async () => {
     const harness = await createAgentContextToolsHarness();
     harnesses.push(harness);
     const envelopes: CommandEnvelope[] = [];
     const setup = flow(harness, envelopes);
     // 受限秘密的 leakTerms 同时覆盖请求模板与无事实提示语，任何候选都不能发布。
-    await expect(setup.dialogue.commit(speechInput({
+    const input = speechInput({
       intent: intent("request", ["ev-000000000001"]),
       factSummary: "路线暂时不开放",
       leaks: ["帮个忙", "不清楚"],
-    }))).rejects.toMatchObject({
-      status: "failed",
-      reason: "safe-speech-guard-failed",
-      effective: {
-        templateAttempts: [
-          { candidate: "full", status: "failed", failedChecks: ["leak-terms"] },
-          { candidate: "without-facts", status: "failed", failedChecks: ["leak-terms"] },
-          { candidate: "no-facts-line", status: "failed", failedChecks: ["leak-terms"] },
-        ],
-      },
+    });
+    const templateAttempts = [
+      { candidate: "full", status: "failed", failedChecks: ["leak-terms"] },
+      { candidate: "without-facts", status: "failed", failedChecks: ["leak-terms"] },
+      { candidate: "no-facts-line", status: "failed", failedChecks: ["leak-terms"] },
+    ];
+    await expect(setup.dialogue.commit(input)).rejects.toBeInstanceOf(SpeechWithheld);
+    await expect(setup.dialogue.commit(input)).rejects.toMatchObject({ reason: "safe-speech-guard-failed", templateAttempts });
+    expect(await setup.dialogue.approveOrWithhold(input)).toEqual({
+      withheld: { fallback: true, reason: "safe-speech-guard-failed", templateAttempts },
     });
     expect(envelopes).toHaveLength(0);
   });
