@@ -1,6 +1,6 @@
 /**
  * 通过游戏模块公开端口构造感知位置及决策所需的授权事实。
- * 事务和输入时钟由调用方提供，任务状态只针对 Agent 已收到的邀请读取，协议只读 Agent 作为当事人的待处理与生效中协议。
+ * 事务和输入时钟由调用方提供，任务状态只针对 Agent 已收到的邀请读取。
  * 不给策略暴露全量游戏状态、其他主体的记忆或秘密正文。
  */
 import type { AgentWorldRead, ReadTurnWorld } from "@world-prism/agent-runtime";
@@ -68,18 +68,11 @@ export function agentWorldReaders(input: {
         if (task === null || !task.invitees.includes(agentId) || task.status !== "pending") return [];
         return [{ taskId, dispatcherId: task.dispatcherId, highRiskRoute: task.route.some((id) => content.roads.get(id)?.risk === 2) }];
       });
-      // 只给待处理与生效中的当事协议；是否已被该 Agent 感知由 agent-runtime 冻结时按观察收窄。
-      const agreements = ports["game.agreements"].agreementsOf(agentId).flatMap((agreement) => {
-        const { agreementId, proposerId, status, parties, expiresAtTick } = agreement;
-        return status === "proposed" || status === "active"
-          ? [{ agreementId, proposerId, status, parties: [...parties], expiresAtTick }]
-          : [];
-      });
       return {
         nodeId: identity.nodeId,
         injured: (identity.character?.injuredUntilTick ?? 0) > frontier.worldTick,
         delegations: world.delegationsOf(agentId).filter(({ untilTick }) => untilTick >= frontier.worldTick),
-        knowledge, principalFactions, taskInvitations, agreements,
+        knowledge, principalFactions, taskInvitations,
       };
     },
   };

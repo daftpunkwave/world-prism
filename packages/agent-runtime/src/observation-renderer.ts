@@ -93,7 +93,8 @@ function renderTemplate(template: string, values: Readonly<Record<string, string
   return template.replace(/\{\{?([A-Za-z][A-Za-z0-9]*)\}?\}/g, (_match, key: string) => values[key] ?? "");
 }
 
-function partiesPolicy(principalIds: readonly string[]): string {
+/** 当事人披露范围 `parties:<去重排序后的主体>`；协议、探针与定向事件的观察及对白素材共用同一口径。 */
+export function partiesPolicy(principalIds: readonly string[]): string {
   const sorted = [...new Set(principalIds)].sort((left, right) => left === right ? 0 : left < right ? -1 : 1);
   return `parties:${sorted.join(",")}`;
 }

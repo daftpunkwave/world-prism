@@ -22,6 +22,7 @@ import type { ContentPack, ResolvedAgentProfile } from "@world-prism/contracts";
 import type { DeterministicDecisionInput, MemoryRecordView } from "@world-prism/module-sdk";
 import type { SpeechApprovalInput } from "./dialogue-flow";
 import { isDisclosable, type SpeechFact } from "./disclosure";
+import { partiesPolicy } from "./observation-renderer";
 import { asRecord } from "./runtime-records";
 import type { FrozenTurnInput } from "./turn-input";
 import type { ClaimedTurn } from "./turn-lease";
@@ -197,7 +198,7 @@ export function speechInput(input: {
     const parties = agreement.parties.map((id) => names.get(id) ?? id).join("、");
     facts.set(agreement.agreementId, {
       ref: agreement.agreementId,
-      releasePolicyId: `parties:${[...new Set(agreement.parties)].sort().join(",")}`,
+      releasePolicyId: partiesPolicy(agreement.parties),
       summaryZh: agreement.status === "active"
         ? `生效中的协议（当事人：${parties}）`
         : `${names.get(agreement.proposerId) ?? agreement.proposerId}提出的协议（当事人：${parties}），尚未生效`,

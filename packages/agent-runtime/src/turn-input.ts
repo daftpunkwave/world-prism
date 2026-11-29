@@ -1,9 +1,10 @@
 /**
- * 等待感知与记忆到达可读边界，原子封存 turn 的 frontier、观察和授权世界视图（含 Agent 已感知的当事协议）。
+ * 等待感知与记忆到达可读边界，原子封存 turn 的 frontier、观察、授权世界视图与从观察推导的当事协议。
  * 就绪判定使用递增的观察水位、不可变记忆 revision 和到期整理记录。
  * 等待按指数退避轮询，不持事务等待后台 worker，也不以更晚的实时视图补齐已封存的输入。
  */
 import {
+  agreementProposedPayloadSchema,
   dialogueSubmittedPayloadSchema,
   inputFrontierSchema,
   taskInvitationIssuedPayloadSchema,
@@ -21,7 +22,10 @@ import { asRecord, numberValue } from "./runtime-records";
 import { TurnStopped, type ClaimedTurn, type TurnLeases } from "./turn-lease";
 import { readTurnObservations } from "./turn-observations";
 
-/** Agent 作为当事人、尚待处理或生效中的协议；只含决策视图「事务」段与引用校验需要的字段。 */
+/**
+ * Agent 截至冻结水位所感知的、自己作为当事人且尚待处理或生效中的协议。
+ * 只含决策视图「事务」段与引用校验需要的字段；状态由 Agent 自己的协议观察推导，不读世界实时状态。
+ */
 export interface TurnAgreementView {
   readonly agreementId: string;
   readonly proposerId: string;
@@ -35,13 +39,14 @@ export interface TurnWorldRead {
   readonly injured: boolean;
   readonly delegations: readonly DelegationView[];
   readonly taskInvitations: DeterministicDecisionInput["taskInvitations"];
-  /**
-   * 宿主按协议端口给出 Agent 作为当事人的 proposed/active 协议；冻结时再按观察收窄为 Agent 已感知过的协议，
-   * 按 agreementId 升序。已结束的协议不列入：它们是历史而非待办，交给记忆策略决定是否回忆。
-   */
-  readonly agreements: readonly TurnAgreementView[];
   readonly principalFactions: ReadonlyMap<string, string>;
   readonly knowledge: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+/** 冻结后的世界视图：宿主读取的授权事实，加上 agent-runtime 从 Agent 自己的观察推导出的当事协议。 */
+export interface FrozenTurnWorld extends TurnWorldRead {
+  /** 按 agreementId 升序；已结束的协议是历史而非待办，不列入，交给记忆策略决定是否回忆。 */
+  readonly agreements: readonly TurnAgreementView[];
 }
 
 export type ReadTurnWorld = (
@@ -56,7 +61,7 @@ export interface FrozenTurnInput {
   readonly frontier: InputFrontier;
   readonly observations: readonly AgentObservation[];
   readonly triggerObservations: readonly AgentObservation[];
-  readonly world: TurnWorldRead;
+  readonly world: FrozenTurnWorld;
   readonly degraded: string | null;
 }
 
@@ -108,30 +113,56 @@ function previousObservationSeq(tx: StorageTransaction, turn: ClaimedTurn): numb
   return typeof previous === "string" ? inputFrontierSchema.parse(JSON.parse(previous)).observationSeq : 0;
 }
 
+/** 使协议从 Agent 的待办中移除的观察：拒绝、过期、被新版本替代、全部履行或违约。 */
+const closingAgreementEvents = new Set([
+  "AgreementRejected", "AgreementExpired", "AgreementSuperseded", "AgreementFulfilled", "AgreementBreached",
+]);
+
 /**
- * 把宿主给出的当事协议收窄为 Agent 截至封存水位已感知过的协议（有观察的 refs.agreementId 指向它），按 agreementId 升序。
- * 当事人身份来自协议聚合，但 Agent 只能谈论自己观察到的协议：感知延迟或替换的感知实现不得让它提前得知。
- * 查询沿 (branch_id, agent_id, observation_seq) 主键做范围扫描，只在存在候选协议时执行。
+ * 从 Agent 截至冻结水位的协议观察推导自己作为当事人、尚待处理或生效中的协议，按 agreementId 升序。
+ * 只读 Agent 自己的观察（含 facts 的完整观察），不读协议聚合的实时状态：感知延迟或替换的感知实现不会让它
+ * 提前得知协议生效或结束，事务段展示的状态与冻结的 frontier 一致。
+ * `AgreementProposed` 建立待处理协议，`AgreementActivated` 把它转为生效中，关闭类事件把它移出；
+ * 没有观察到提案的协议即使生效也不列入，因为 Agent 不知道它的提出者与期限。
+ * 查询沿 (branch_id, agent_id, observation_seq) 主键做范围扫描，按 observation_seq 升序回放。
  */
 export function perceivedAgreements(
   tx: StorageTransaction,
   branchId: string,
   agentId: string,
   throughSeq: number,
-  agreements: readonly TurnAgreementView[],
 ): readonly TurnAgreementView[] {
-  if (agreements.length === 0) return [];
-  const ids = [...new Set(agreements.map(({ agreementId }) => agreementId))];
   const rows = tx.all(
-    `SELECT DISTINCT json_extract(content_json, '$.refs.agreementId') AS agreement_id
+    `SELECT json_extract(content_json, '$.eventType') AS event_type,
+            json_extract(content_json, '$.facts') AS facts_json
        FROM observations
       WHERE branch_id = ? AND agent_id = ? AND observation_seq <= ?
-        AND json_extract(content_json, '$.refs.agreementId') IN (${ids.map(() => "?").join(", ")})`,
-    [branchId, agentId, throughSeq, ...ids],
+        AND json_extract(content_json, '$.eventType') LIKE 'Agreement%'
+      ORDER BY observation_seq ASC`,
+    [branchId, agentId, throughSeq],
   );
-  const perceived = new Set(rows.map((row) => row["agreement_id"]));
-  return agreements.filter(({ agreementId }) => perceived.has(agreementId))
-    .sort((left, right) => left.agreementId < right.agreementId ? -1 : left.agreementId > right.agreementId ? 1 : 0);
+  const agreements = new Map<string, TurnAgreementView>();
+  for (const row of rows) {
+    const eventType = row["event_type"];
+    const factsText = row["facts_json"];
+    if (typeof eventType !== "string" || typeof factsText !== "string") continue;
+    const facts = JSON.parse(factsText) as unknown;
+    if (eventType === "AgreementProposed") {
+      const proposed = agreementProposedPayloadSchema.safeParse(facts);
+      if (proposed.success && proposed.data.parties.includes(agentId)) {
+        const { agreementId, proposerId, parties, expiresAtTick } = proposed.data;
+        agreements.set(agreementId, { agreementId, proposerId, status: "proposed", parties, expiresAtTick });
+      }
+      continue;
+    }
+    const agreementId = asRecord(facts)["agreementId"];
+    if (typeof agreementId !== "string") continue;
+    const known = agreements.get(agreementId);
+    if (known === undefined) continue;
+    if (eventType === "AgreementActivated") agreements.set(agreementId, { ...known, status: "active" });
+    else if (closingAgreementEvents.has(eventType)) agreements.delete(agreementId);
+  }
+  return [...agreements.values()].sort((left, right) => left.agreementId.localeCompare(right.agreementId));
 }
 
 function freezeIn(
@@ -185,7 +216,7 @@ function freezeIn(
     return parsed.success && parsed.data.inviteeId === agentId ? [parsed.data.taskId] : [];
   });
   const world = readWorld(tx, scope, frontier, invitedTaskIds);
-  const agreements = perceivedAgreements(tx, branchId, agentId, watermark.observationSeqConsumed, world.agreements);
+  const agreements = perceivedAgreements(tx, branchId, agentId, watermark.observationSeqConsumed);
   return { scope, frontier, observations, triggerObservations, world: { ...world, agreements }, degraded };
 }
 
