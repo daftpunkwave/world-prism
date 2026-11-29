@@ -36,7 +36,11 @@ const trigger = observation({
   refs: { conversationId: "conv-1", dialogueId: "dlg-1" },
 });
 
-function frozenWith(observations: readonly ReturnType<typeof observation>[], triggers = [trigger]): FrozenTurnInput {
+function frozenWith(
+  observations: readonly ReturnType<typeof observation>[],
+  triggers = [trigger],
+  agreements: FrozenTurnInput["world"]["agreements"] = [],
+): FrozenTurnInput {
   return {
     scope: { worldId: "w", branchId: "br", agentId: self },
     frontier: { worldTick: 5, conversationCursor: null },
@@ -45,7 +49,7 @@ function frozenWith(observations: readonly ReturnType<typeof observation>[], tri
     world: {
       principalFactions: new Map([["player-1", "human-neutral"], [self, self]]),
       knowledge: new Map([[self, new Set(["ev-ledger"])]]),
-      taskInvitations: [], nodeId: null, injured: false, delegations: [],
+      taskInvitations: [], agreements, nodeId: null, injured: false, delegations: [],
     },
     degraded: null,
   } as unknown as FrozenTurnInput;
@@ -63,13 +67,14 @@ const valid = {
 
 function validate(candidate: Json, options: {
   readonly memoryIds?: readonly string[]; readonly text?: string; readonly patrol?: boolean;
+  readonly agreements?: FrozenTurnInput["world"]["agreements"];
 } = {}) {
   const memoryIds = options.memoryIds ?? ["mem-promise"];
   return validateModelDecision({
     candidate,
     artifact: artifactShowing(options.text ?? `- [obs-trigger] 党魁说：“我答应送补给。” [conv-1] [dlg-1]\n${
       memoryIds.map((id) => `- [${id}] 记忆`).join("\n")}\n- [ev-ledger] 证据`),
-    frozen: options.patrol === true ? frozenWith([trigger], []) : frozenWith([trigger]),
+    frozen: frozenWith([trigger], options.patrol === true ? [] : [trigger], options.agreements),
     memory: { items: memoryIds.map((memoryId) => ({ memoryId })) } as unknown as MemoryBundle,
     tools: [], content, messagePrincipalIds: new Set(),
   });
@@ -129,6 +134,28 @@ describe("模型决定的驳回明细", () => {
         { rule: "schema", path: "noteworthy[0].sourceRefs", issue: expect.any(String) },
         { rule: "unknown-ref", path: "noteworthy[0]", value: [], issue: expect.stringContaining("remove this item") },
       ] });
+  });
+
+  it("巡检 turn 可以引用事务段列出的当事协议，未列出的协议仍按 subject 驳回并列出可选协议", () => {
+    const agreement = {
+      agreementId: "agr-pending", proposerId: "player-1", status: "proposed" as const,
+      parties: ["player-1", self], expiresAtTick: 26,
+    };
+    const affairs = "- [ev-ledger] 证据\n- [agr-pending] 党魁[player-1] 提出的协议，当事人：党魁[player-1]、你；尚未生效，tick 26 过期。";
+    // 巡检 turn 没有触发主体：受众留空、kind 为 none，只检验 subjectRef 规则。
+    const about = (subjectRef: string) => ({
+      ...valid, dialogueIntent: { ...valid.dialogueIntent, kind: "none", audience: [], subjectRef },
+    });
+    // 巡检 turn 没有该协议的观察：只有冻结视图列出的当事协议进入可选集合。
+    expect(validate(about("agr-pending"), { patrol: true, text: affairs, agreements: [agreement] }))
+      .toEqual({ decision: about("agr-pending") });
+    expect(validate(about("agr-unlisted"), { patrol: true, text: `${affairs}\n- [agr-unlisted] 其他`, agreements: [agreement] }))
+      .toEqual({ reasons: ["J"], violations: [{ rule: "subject", path: "dialogueIntent.subjectRef", value: "agr-unlisted",
+        issue: expect.any(String), allowed: ["ev-ledger", "agr-pending"] }] });
+    // 修复前的现象：视图不列协议时可选集合里没有它，模型改正后仍会被驳回。
+    expect(validate(about("agr-pending"), { patrol: true, text: affairs }))
+      .toEqual({ reasons: ["J"], violations: [{ rule: "subject", path: "dialogueIntent.subjectRef", value: "agr-pending",
+        issue: expect.any(String), allowed: ["ev-ledger"] }] });
   });
 
   it("来源为空但本次输入里有可引用观察时，列出可选的观察 ID", () => {

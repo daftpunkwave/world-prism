@@ -1,5 +1,5 @@
 /**
- * 等待感知与记忆到达可读边界，原子封存 turn 的 frontier、观察和授权世界视图。
+ * 等待感知与记忆到达可读边界，原子封存 turn 的 frontier、观察和授权世界视图（含 Agent 已感知的当事协议）。
  * 就绪判定使用递增的观察水位、不可变记忆 revision 和到期整理记录。
  * 等待按指数退避轮询，不持事务等待后台 worker，也不以更晚的实时视图补齐已封存的输入。
  */
@@ -21,11 +21,25 @@ import { asRecord, numberValue } from "./runtime-records";
 import { TurnStopped, type ClaimedTurn, type TurnLeases } from "./turn-lease";
 import { readTurnObservations } from "./turn-observations";
 
+/** Agent 作为当事人、尚待处理或生效中的协议；只含决策视图「事务」段与引用校验需要的字段。 */
+export interface TurnAgreementView {
+  readonly agreementId: string;
+  readonly proposerId: string;
+  readonly status: "proposed" | "active";
+  readonly parties: readonly string[];
+  readonly expiresAtTick: number;
+}
+
 export interface TurnWorldRead {
   readonly nodeId: string | null;
   readonly injured: boolean;
   readonly delegations: readonly DelegationView[];
   readonly taskInvitations: DeterministicDecisionInput["taskInvitations"];
+  /**
+   * 宿主按协议端口给出 Agent 作为当事人的 proposed/active 协议；冻结时再按观察收窄为 Agent 已感知过的协议，
+   * 按 agreementId 升序。已结束的协议不列入：它们是历史而非待办，交给记忆策略决定是否回忆。
+   */
+  readonly agreements: readonly TurnAgreementView[];
   readonly principalFactions: ReadonlyMap<string, string>;
   readonly knowledge: ReadonlyMap<string, ReadonlySet<string>>;
 }
@@ -94,6 +108,32 @@ function previousObservationSeq(tx: StorageTransaction, turn: ClaimedTurn): numb
   return typeof previous === "string" ? inputFrontierSchema.parse(JSON.parse(previous)).observationSeq : 0;
 }
 
+/**
+ * 把宿主给出的当事协议收窄为 Agent 截至封存水位已感知过的协议（有观察的 refs.agreementId 指向它），按 agreementId 升序。
+ * 当事人身份来自协议聚合，但 Agent 只能谈论自己观察到的协议：感知延迟或替换的感知实现不得让它提前得知。
+ * 查询沿 (branch_id, agent_id, observation_seq) 主键做范围扫描，只在存在候选协议时执行。
+ */
+export function perceivedAgreements(
+  tx: StorageTransaction,
+  branchId: string,
+  agentId: string,
+  throughSeq: number,
+  agreements: readonly TurnAgreementView[],
+): readonly TurnAgreementView[] {
+  if (agreements.length === 0) return [];
+  const ids = [...new Set(agreements.map(({ agreementId }) => agreementId))];
+  const rows = tx.all(
+    `SELECT DISTINCT json_extract(content_json, '$.refs.agreementId') AS agreement_id
+       FROM observations
+      WHERE branch_id = ? AND agent_id = ? AND observation_seq <= ?
+        AND json_extract(content_json, '$.refs.agreementId') IN (${ids.map(() => "?").join(", ")})`,
+    [branchId, agentId, throughSeq, ...ids],
+  );
+  const perceived = new Set(rows.map((row) => row["agreement_id"]));
+  return agreements.filter(({ agreementId }) => perceived.has(agreementId))
+    .sort((left, right) => left.agreementId < right.agreementId ? -1 : left.agreementId > right.agreementId ? 1 : 0);
+}
+
 function freezeIn(
   tx: StorageTransaction,
   turn: ClaimedTurn,
@@ -144,7 +184,9 @@ function freezeIn(
     const parsed = taskInvitationIssuedPayloadSchema.safeParse(asRecord(observation.content)["facts"]);
     return parsed.success && parsed.data.inviteeId === agentId ? [parsed.data.taskId] : [];
   });
-  return { scope, frontier, observations, triggerObservations, world: readWorld(tx, scope, frontier, invitedTaskIds), degraded };
+  const world = readWorld(tx, scope, frontier, invitedTaskIds);
+  const agreements = perceivedAgreements(tx, branchId, agentId, watermark.observationSeqConsumed, world.agreements);
+  return { scope, frontier, observations, triggerObservations, world: { ...world, agreements }, degraded };
 }
 
 /** 就绪轮询的首次间隔：短等待仍按秒级以下粒度响应，不拖慢同 tick 内的水位推进。 */
