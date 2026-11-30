@@ -1,6 +1,6 @@
 /**
  * 从冻结触发与记忆构造检索查询、校验决定引用，并组装独立的对白素材。
- * 只接受 Agent 本轮已授权观察与记忆，披露由安全对白流程再次判定。
+ * 只接受 Agent 本轮已授权观察、记忆与冻结视图中的当事协议，披露由安全对白流程再次判定。
  * 禁止把决策理由、私有会话全文或全量世界事实带入对白。
  */
 import {
@@ -22,6 +22,7 @@ import type { ContentPack, ResolvedAgentProfile } from "@world-prism/contracts";
 import type { DeterministicDecisionInput, MemoryRecordView } from "@world-prism/module-sdk";
 import type { SpeechApprovalInput } from "./dialogue-flow";
 import { isDisclosable, type SpeechFact } from "./disclosure";
+import { partiesPolicy } from "./observation-renderer";
 import { asRecord } from "./runtime-records";
 import type { FrozenTurnInput } from "./turn-input";
 import type { ClaimedTurn } from "./turn-lease";
@@ -133,6 +134,7 @@ export function checkedDecision(
   const knownSubjects = new Set(frozen.observations.flatMap((item) =>
     Object.values(asRecord(asRecord(item.content)["refs"])).filter((ref): ref is string => typeof ref === "string")));
   for (const promise of prospective) if (promise.subjectRef !== null) knownSubjects.add(promise.subjectRef);
+  for (const { agreementId } of frozen.world.agreements) knownSubjects.add(agreementId);
   for (const ref of frozen.world.knowledge.get(frozen.scope.agentId) ?? []) {
     if (ref.startsWith("ev-")) knownSubjects.add(ref);
   }
@@ -190,6 +192,18 @@ export function speechInput(input: {
     ...[...content.index.characters].map(([id, character]) => [id, character.name] as const),
     [content.index.playerPrincipalId, content.locale.playerName],
   ]);
+  // 决策视图列出的当事协议也可作为对白的涉及对象；可披露范围限于协议当事人，与协议事件的观察口径一致。
+  for (const agreement of frozen.world.agreements) {
+    if (facts.has(agreement.agreementId)) continue;
+    const parties = agreement.parties.map((id) => names.get(id) ?? id).join("、");
+    facts.set(agreement.agreementId, {
+      ref: agreement.agreementId,
+      releasePolicyId: partiesPolicy(agreement.parties),
+      summaryZh: agreement.status === "active"
+        ? `生效中的协议（当事人：${parties}）`
+        : `${names.get(agreement.proposerId) ?? agreement.proposerId}提出的协议（当事人：${parties}），尚未生效`,
+    });
+  }
   const history = input.channel !== undefined || !dialogue.success ? [] : frozen.observations.flatMap((observation) => {
     const payload = dialogueSubmittedPayloadSchema.safeParse(asRecord(observation.content)["facts"]);
     if (!payload.success || payload.data.conversationId !== dialogue.data.conversationId ||

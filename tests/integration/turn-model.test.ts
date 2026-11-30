@@ -159,6 +159,51 @@ describe("确定性模型装配与角色对白", () => {
     expect(replies(host)).toHaveLength(0);
   });
 
+  it("巡检 turn 的事务段列出已感知的当事协议，且只列一次", async () => {
+    // 协议提案 turn 与巡检 turn 都只表态不说话；协议 ID 由宿主生成，引用它的决定由单元测试覆盖。
+    const silent: Json = { ...submission, dialogueIntent: { ...submission.dialogueIntent, kind: "none", audience: [] } };
+    const host = await modelHost({ configRoot: fixtureConfig([
+      { id: "silent", match: { purpose: "decision", agentId: target },
+        response: { finishReason: "tool_calls", toolCalls: [{ name: "decision_submit", arguments: silent }] } },
+    ]) });
+    const auth = runCampaign(host, 2);
+    const proposalWindowTicks = 24;
+    const proposal = host.authority.commands.execute(auth, gameCommandEnvelope("agreement.propose", {
+      parties: ["player-1", target], expiresInTicks: proposalWindowTicks, terms: [{
+        kind: "deliver", obligorId: "player-1", resource: "supply", amount: 8,
+        fromStockpileId: "sp-commons", toStockpileId: "sp-rubble", byTick: 36,
+      }],
+    }, "cmd-000000000002"));
+    expect(proposal.commandStatus).toBe("accepted");
+    const agreementId = (proposal.result as { readonly agreementId: string }).agreementId;
+    const proposalTurn = await turnFor(host, proposal.acceptedEventIds[0]!);
+    expect(proposalTurn).toMatchObject({ status: "completed" });
+    host.storage.transact((tx) => {
+      const clock = tx.branch(host.branchId).table("clock");
+      const row = clock.get({});
+      if (row === null) throw new Error("Test clock not initialized");
+      clock.put({ ...row, world_tick: 8, run_version: Number(row["run_version"]) + 1 });
+    });
+    const patrol = await vi.waitFor(() => {
+      const result = host.storage.transact((tx) => {
+        const source = tx.branch(host.branchId).table("triggers").list({ agent_id: target, kind: "patrol" })[0];
+        const turnId = source?.["consumed_by_turn_id"];
+        return typeof turnId === "string" ? tx.rows("turn_runs").get({ turn_id: turnId }) : null;
+      });
+      expect(result?.["ended_at"]).toEqual(expect.any(String));
+      return result!;
+    }, { timeout: 8_000, interval: 20 });
+    expect(patrol).toMatchObject({ status: "completed" });
+    const [decision] = requests(host, String(patrol["turn_id"]));
+    expect(decision?.context.triggerPrincipalIds).toEqual([]);
+    // 巡检 turn 没有该协议的观察；修复前事务段为空，协议 ID 不在 subjectRef 的可选集合里。
+    const input = String(decision?.messages[0]?.content);
+    const line = `- [${agreementId}] 党魁[player-1] 提出的协议，当事人：党魁[player-1]、你；尚未生效，tick ${
+      2 + proposalWindowTicks} 过期。`;
+    expect(input).toContain(line);
+    expect(input.split(line)).toHaveLength(2);
+  });
+
   it("经真实模型池执行查询并原样回放，再通过独立 speech 提交回复", async () => {
     const host = await modelHost();
     const turn = await turnFor(host, startConversation(host, "我想请你护送一趟。"));

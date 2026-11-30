@@ -46,7 +46,7 @@ export {
   recoverExpiredTurnsSql,
   visibleMemoryRecordsSql,
 } from "./agent-hot-path-sql";
-export type { ReadTurnWorld, TurnWorldRead } from "./turn-input";
+export type { FrozenTurnWorld, ReadTurnWorld, TurnAgreementView, TurnWorldRead } from "./turn-input";
 export { readTurnObservations } from "./turn-observations";
 export type { TurnObservationQuery } from "./turn-observations";
 export {
