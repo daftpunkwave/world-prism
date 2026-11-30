@@ -1,5 +1,5 @@
 /**
- * 验证受控时钟的运行、暂停、单步与乐观版本冲突。
+ * 验证受控时钟的运行、暂停、单步、乐观版本冲突，以及事务内控制随调用方事务提交或回滚。
  * 依赖真实 SQLite 分支时钟、时钟端口与测试宿主；不启动调度 worker。
  * 禁止在测试中直接改内存时钟或绕过 runVersion。
  */
@@ -43,5 +43,33 @@ describe("受控时钟", () => {
     expect(clock.step(value.branchId, 25)).toMatchObject({ ok: false, reasonCode: "invalid-params" });
     clock.pause(value.branchId);
     expect(() => clock.setTick(value.branchId, 1)).toThrow();
+  });
+
+  it("事务内控制与自开事务控制同一状态转移，并随调用方事务回滚", async () => {
+    const value = await harness();
+    const clock = createClockPort(value.storage, { secondsPerTick: 10, maxStepTicks: 24, autoPauseAfterDisconnectMs: 60_000 }, value.host.nowIso);
+    // 调用方事务提交：暂停、单步与继续各递增一次版本，与自开事务的变体一致。
+    expect(value.storage.transact((tx) => clock.pauseInTransaction(tx, value.branchId, 0)))
+      .toMatchObject({ ok: true, clock: { mode: "paused", runVersion: 1 } });
+    expect(value.storage.transact((tx) => clock.stepInTransaction(tx, value.branchId, 3, 1)))
+      .toMatchObject({ ok: true, clock: { mode: "stepping", stepTargetTick: 3, runVersion: 2 } });
+    expect(value.storage.transact((tx) => clock.startInTransaction(tx, value.branchId, 2)))
+      .toMatchObject({ ok: true, clock: { mode: "running", stepTargetTick: null, runVersion: 3 } });
+    expect(clock.read(value.branchId)).toMatchObject({ mode: "running", runVersion: 3 });
+
+    // 调用方事务回滚：时钟变更一并撤销。
+    expect(() => value.storage.transact((tx) => {
+      expect(clock.pauseInTransaction(tx, value.branchId, 3)).toMatchObject({ ok: true, clock: { mode: "paused", runVersion: 4 } });
+      throw new Error("caller rolled back");
+    })).toThrow("caller rolled back");
+    expect(clock.read(value.branchId)).toMatchObject({ mode: "running", runVersion: 3 });
+
+    // 拒绝结果不写入：版本冲突、越界步数与运行中单步都保持原状态。
+    value.storage.transact((tx) => {
+      expect(clock.pauseInTransaction(tx, value.branchId, 99)).toEqual({ ok: false, reasonCode: "version-conflict" });
+      expect(clock.stepInTransaction(tx, value.branchId, 25, 3)).toEqual({ ok: false, reasonCode: "invalid-params" });
+      expect(clock.stepInTransaction(tx, value.branchId, 1, 3)).toEqual({ ok: false, reasonCode: "invalid-params" });
+    });
+    expect(clock.read(value.branchId)).toMatchObject({ mode: "running", runVersion: 3 });
   });
 });
