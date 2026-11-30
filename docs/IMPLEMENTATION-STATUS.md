@@ -109,7 +109,7 @@ Godot C# 原生玩家端及正式 3D 美术处于规划状态。当前玩家端�
 
 ### 3.6 时钟操作原子性
 
-状态：已交付。暂停、继续与受控单步的时钟状态变更和 `operationId` 幂等结果在同一存储事务提交。时钟端口新增 `startInTransaction`、`pauseInTransaction`、`stepInTransaction`，在调用方事务内执行与自开事务变体相同的状态转移；生命周期的入口检查、章节终点处理与 worker 恢复（它们会自行开启事务）拆到提交事务之外先行完成。提交前退出或结果写入失败时时钟不变，原请求可按原版本重试；提交后重试返回首次结果。故障注入由 `tests/integration/server-operations.test.ts` 覆盖，端口的事务内变体由 `tests/integration/game-clock.test.ts` 覆盖。语义见 [operations.md — 时钟与运行状态](platform/operations.md#2-时钟与运行状态)。
+状态：已交付。暂停、继续与受控单步的时钟状态变更和 `operationId` 幂等结果在同一存储事务提交。时钟端口新增 `startInTransaction`、`pauseInTransaction`、`stepInTransaction`，在调用方事务内执行与自开事务变体相同的状态转移；生命周期的入口检查、章节终点处理与 worker 恢复（它们会自行开启事务）拆到提交事务之外先行完成。提交前退出或结果写入失败时时钟不变；结果持久化与提交阶段的非领域异常在成功回滚后记为可重试失败，故障解除后原 `operationId` 与原版本请求可以重试，无需清理失败记录。回滚失败的不可用连接保持不可重试。提交后重试返回首次结果，不再次启动时钟。`tests/integration/server-operations.test.ts` 覆盖原请求恢复、同键并发与重启重放，`tests/integration/host-lifecycle.test.ts` 覆盖恢复、提交及回滚失败与提交后计时，端口的事务内变体由 `tests/integration/game-clock.test.ts` 覆盖。语义见 [operations.md — 时钟与运行状态](platform/operations.md#2-时钟与运行状态)。
 
 ### 3.7 冻结装配能力升级
 

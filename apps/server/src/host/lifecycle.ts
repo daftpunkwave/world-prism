@@ -415,17 +415,32 @@ export function createLifecycle(input: LifecycleInput): HostLifecycle {
     steps: ClockControlSteps<T>,
   ): T => {
     prepareControl(mode, expectedRunVersion);
-    const committed = storage.transact((tx) => {
-      // 事务内再查一次已提交结果：命中时不做时钟转移，直接返回首次结果。
-      const stored = steps.replay(tx);
-      if (stored !== null) return { value: stored, applied: false };
-      const clock = requireControlled(mode === "pause"
-        ? runtime.clock.pauseInTransaction(tx, active.branchId, expectedRunVersion)
-        : mode === "step"
-          ? runtime.clock.stepInTransaction(tx, active.branchId, ticks ?? 0, expectedRunVersion)
-          : runtime.clock.startInTransaction(tx, active.branchId, expectedRunVersion));
-      return { value: steps.commit(tx, clockView(clock)), applied: true };
-    });
+    let callbackReturned = false;
+    let committed: { readonly value: T; readonly applied: boolean };
+    try {
+      committed = storage.transact((tx) => {
+        // 事务内再查一次已提交结果：命中时不做时钟转移，直接返回首次结果。
+        const stored = steps.replay(tx);
+        if (stored !== null) {
+          callbackReturned = true;
+          return { value: stored, applied: false };
+        }
+        const clock = requireControlled(mode === "pause"
+          ? runtime.clock.pauseInTransaction(tx, active.branchId, expectedRunVersion)
+          : mode === "step"
+            ? runtime.clock.stepInTransaction(tx, active.branchId, ticks ?? 0, expectedRunVersion)
+            : runtime.clock.startInTransaction(tx, active.branchId, expectedRunVersion));
+        const value = steps.commit(tx, clockView(clock));
+        callbackReturned = true;
+        return { value, applied: true };
+      });
+    } catch (error) {
+      // 回调正常返回后的异常来自存储提交；成功回滚后允许重试，回滚失败的领域错误仍保持不可重试。
+      if (!callbackReturned || error instanceof DomainError) throw error;
+      throw new DomainError("plugin-failed", "Failed to commit clock operation transaction.", {
+        retryable: true, cause: error,
+      });
+    }
     if (committed.applied) afterControl(mode);
     return committed.value;
   };

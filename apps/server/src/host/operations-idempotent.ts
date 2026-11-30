@@ -75,7 +75,17 @@ export function createIdempotentOperations(input: IdempotentOperationsInput): Id
           return stored === null ? null : journal.materialize(stored, decodeClockOutcome);
         },
         commit: (tx, clock) => {
-          journal.recordSuccess(tx, key, toJsonResult(clock));
+          const result = toJsonResult(clock);
+          try {
+            journal.recordSuccess(tx, key, result);
+          } catch (error) {
+            // 结果持久化失败会回滚整个时钟事务，允许原请求重试；领域拒绝与序列化错误不改分类。
+            // 回滚本身失败时，存储会以连接不可用的领域错误替换本错误。
+            if (error instanceof DomainError) throw error;
+            throw new DomainError("plugin-failed", "Failed to persist clock operation result.", {
+              retryable: true, cause: error,
+            });
+          }
           return clock;
         },
       });

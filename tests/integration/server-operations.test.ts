@@ -5,7 +5,7 @@
  * 依赖真实宿主、SQLite 存储与 HTTP inject；不伪造幂等记录或跳过存储事务。
  * 禁止用进程内缓存替代部署级表，也不在用例间复用数据目录。
  */
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,6 +51,8 @@ afterEach(async () => {
       failures.push(error);
     }
   }
+  // 时钟原子性用例冻结定时器；关闭运行时后恢复，避免其他文件继承该测试状态。
+  if (vi.isFakeTimers()) vi.useRealTimers();
   if (failures.length > 0) {
     throw new AggregateError(failures, `运营操作测试清理未全部完成：${failures.length} 处失败`);
   }
@@ -461,11 +463,12 @@ function pauseKey(host: RunningHost, operationId: string, expectedRunVersion: nu
 function idempotencyRow(
   host: RunningHost,
   operationId: string,
+  principalId = "player-1",
 ): Readonly<Record<string, StorageCell>> | null {
   return host.storage.transact((tx) =>
     tx.rows("operation_idempotency").get({
       world_id: host.worldId,
-      principal_id: "player-1",
+      principal_id: principalId,
       operation_id: operationId,
     }),
   );
@@ -653,6 +656,11 @@ describe("运营失败记录的重试语义", () => {
 });
 
 describe("时钟操作与幂等结果同事务提交", () => {
+  beforeEach(() => {
+    // 只冻结后台调度，不伪造 Date；请求之间不会因机器负载而推进世界 tick。
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
+  });
+
   /**
    * 在 operation_idempotency 上装一个只拒绝成功结果写入的触发器，模拟「时钟变更已写入、幂等结果写入前失败」。
    * 失败记录（status = 'failed'）照常写入，以便观察失败路径。
@@ -671,9 +679,10 @@ describe("时钟操作与幂等结果同事务提交", () => {
     });
   }
 
-  async function startedHost(): Promise<{ readonly host: RunningHost; readonly session: string }> {
+  async function startedHost(dataDir = tempDataDir()): Promise<{ readonly host: RunningHost; readonly session: string }> {
     const host = await startHost({
-      dataDir: tempDataDir(), playerToken: "player-token", consoleToken: "console-token",
+      dataDir, playerToken: "player-token", consoleToken: "console-token",
+      assemblyRef: "local-slg-test-v1", rosterRef: "core-3", modelLayoutRef: "deterministic-model-layout-v1",
       rateLimits: { read: 100_000, write: 100_000 },
     });
     hosts.push(host);
@@ -690,39 +699,55 @@ describe("时钟操作与幂等结果同事务提交", () => {
     const { host, session } = await startedHost();
     const before = clockRow(host, host.branchId);
     expect(before).toMatchObject({ mode: "paused", run_version: 0 });
+    const payload = { operationId: "op-000000000401", expectedRunVersion: 0 };
+    const requestHash = operationRequestHash("resume", { expectedRunVersion: 0 });
 
     failSuccessRecords(host);
-    const failed = await post(host, session, "/api/v1/campaign/resume", {
-      operationId: "op-000000000401",
-      expectedRunVersion: 0,
-    });
+    const failed = await post(host, session, "/api/v1/campaign/resume", payload);
     expect(failed.statusCode).toBe(500);
-    // 修复前时钟会单独提交为 running / runVersion 1，原请求重试只能得到 version-conflict。
+    const failedBody = errorResponseSchema.parse(failed.json());
+    expect(failedBody.error).toMatchObject({ code: "plugin-failed", retryable: true });
     expect(clockRow(host, host.branchId)).toEqual(before);
-    expect(idempotencyRow(host, "op-000000000401")).toMatchObject({ status: "failed", error_retryable: 0 });
+    const failedRecord = idempotencyRow(host, payload.operationId);
+    expect(failedRecord).toMatchObject({
+      status: "failed", request_hash: requestHash, result_json: null,
+      error_code: "plugin-failed", error_retryable: 1, error_safe_message: failedBody.error.safeMessage,
+    });
+    const auditSql = "SELECT seq, subject_id, payload_json, created_at FROM lifecycle_events WHERE type = 'OperationAttemptFailed' ORDER BY seq";
+    const failedAttempts = host.storage.transact((tx) => tx.all(auditSql));
+    expect(failedAttempts.map((row) => ({
+      subjectId: row["subject_id"],
+      payload: JSON.parse(String(row["payload_json"])) as unknown,
+      createdAt: row["created_at"],
+    }))).toEqual([{
+      subjectId: "player-1",
+      payload: {
+        worldId: host.worldId, operationId: payload.operationId, operationKind: "resume", requestHash,
+        errorCode: "plugin-failed", safeMessage: failedBody.error.safeMessage,
+      },
+      createdAt: failedRecord?.["created_at"],
+    }]);
 
+    // 只撤销故障触发器，不删除失败记录；同一请求必须能自行恢复并覆盖失败记录。
     allowSuccessRecords(host);
-    host.storage.transact((tx) => {
-      tx.rows("operation_idempotency").delete({
-        world_id: host.worldId, principal_id: "player-1", operation_id: "op-000000000401",
-      });
-    });
-    const retried = await post(host, session, "/api/v1/campaign/resume", {
-      operationId: "op-000000000401",
-      expectedRunVersion: 0,
-    });
+    const retried = await post(host, session, "/api/v1/campaign/resume", payload);
     expect(retried.statusCode).toBe(200);
-    expect(retried.json()).toMatchObject({ mode: "running", runVersion: 1 });
-    const replay = await post(host, session, "/api/v1/campaign/resume", {
-      operationId: "op-000000000401",
-      expectedRunVersion: 0,
+    const retriedBody = retried.json() as Json;
+    expect(retriedBody).toMatchObject({ mode: "running", runVersion: 1 });
+    const resumedClock = clockRow(host, host.branchId);
+    expect(resumedClock).toMatchObject({ mode: "running", run_version: 1, step_target_tick: null });
+    expect(idempotencyRow(host, payload.operationId)).toMatchObject({
+      status: "succeeded", request_hash: requestHash, result_json: retriedBody,
+      error_code: null, error_retryable: 0, error_safe_message: null,
     });
+    const replay = await post(host, session, "/api/v1/campaign/resume", payload);
     expect(replay.statusCode).toBe(200);
-    expect(replay.json()).toEqual(retried.json());
-    expect(clockRow(host, host.branchId)).toMatchObject({ mode: "running", run_version: 1 });
+    expect(replay.json()).toEqual(retriedBody);
+    expect(clockRow(host, host.branchId)).toEqual(resumedClock);
+    expect(host.storage.transact((tx) => tx.all(auditSql))).toEqual(failedAttempts);
   }, 30_000);
 
-  it("暂停与单步同样与幂等结果同事务：结果写入失败时时钟模式与版本不变", async () => {
+  it("暂停与单步结果写入失败后，原 ID 与原版本可重试并重放且不重复转移时钟", async () => {
     const { host, session } = await startedHost();
     const resumed = await post(host, session, "/api/v1/campaign/resume", {
       operationId: "op-000000000411",
@@ -731,33 +756,182 @@ describe("时钟操作与幂等结果同事务提交", () => {
     expect(resumed.statusCode).toBe(200);
     const running = clockRow(host, host.branchId);
     expect(running).toMatchObject({ mode: "running", run_version: 1 });
+    const pausePayload = { operationId: "op-000000000412", expectedRunVersion: 1 };
 
     failSuccessRecords(host);
-    const pause = await post(host, session, "/api/v1/campaign/pause", {
-      operationId: "op-000000000412",
-      expectedRunVersion: 1,
-    });
+    const pause = await post(host, session, "/api/v1/campaign/pause", pausePayload);
     expect(pause.statusCode).toBe(500);
+    expect(errorResponseSchema.parse(pause.json()).error).toMatchObject({ code: "plugin-failed", retryable: true });
     expect(clockRow(host, host.branchId)).toEqual(running);
+    expect(idempotencyRow(host, pausePayload.operationId)).toMatchObject({
+      status: "failed", error_code: "plugin-failed", error_retryable: 1, result_json: null,
+    });
     allowSuccessRecords(host);
 
-    const paused = await post(host, session, "/api/v1/campaign/pause", {
-      operationId: "op-000000000413",
-      expectedRunVersion: 1,
-    });
+    const paused = await post(host, session, "/api/v1/campaign/pause", pausePayload);
     expect(paused.statusCode).toBe(200);
+    const pausedBody = paused.json() as Json;
+    expect(pausedBody).toMatchObject({ mode: "paused", runVersion: 2 });
     const pausedClock = clockRow(host, host.branchId);
-    expect(pausedClock).toMatchObject({ mode: "paused", run_version: 2 });
+    expect(pausedClock).toMatchObject({ mode: "paused", run_version: 2, step_target_tick: null });
+    expect(idempotencyRow(host, pausePayload.operationId)).toMatchObject({
+      status: "succeeded", result_json: pausedBody, error_code: null, error_retryable: 0,
+    });
+    const pauseReplay = await post(host, session, "/api/v1/campaign/pause", pausePayload);
+    expect(pauseReplay.statusCode).toBe(200);
+    expect(pauseReplay.json()).toEqual(pausedBody);
+    expect(clockRow(host, host.branchId)).toEqual(pausedClock);
 
     const consoleSession = await loginSession(host, "console-token");
+    const stepPayload = { operationId: "op-000000000414", expectedRunVersion: 2, ticks: 2 };
     failSuccessRecords(host);
-    const step = await postConsole(host, consoleSession, "/api/v1/console/campaign/step", {
-      operationId: "op-000000000414",
-      expectedRunVersion: 2,
-      ticks: 2,
-    });
+    const step = await postConsole(host, consoleSession, "/api/v1/console/campaign/step", stepPayload);
     expect(step.statusCode).toBe(500);
+    expect(errorResponseSchema.parse(step.json()).error).toMatchObject({ code: "plugin-failed", retryable: true });
     expect(clockRow(host, host.branchId)).toEqual(pausedClock);
+    expect(idempotencyRow(host, stepPayload.operationId, "console-admin")).toMatchObject({
+      status: "failed", error_code: "plugin-failed", error_retryable: 1, result_json: null,
+    });
+    allowSuccessRecords(host);
+
+    const retriedStep = await postConsole(host, consoleSession, "/api/v1/console/campaign/step", stepPayload);
+    expect(retriedStep.statusCode).toBe(200);
+    const steppedBody = retriedStep.json() as Json;
+    expect(steppedBody).toMatchObject({
+      mode: "stepping", runVersion: 3, worldTick: Number(pausedClock["world_tick"]),
+    });
+    const steppingClock = clockRow(host, host.branchId);
+    expect(steppingClock).toMatchObject({
+      mode: "stepping", run_version: 3, world_tick: pausedClock["world_tick"],
+      step_target_tick: Number(pausedClock["world_tick"]) + 2,
+    });
+    expect(idempotencyRow(host, stepPayload.operationId, "console-admin")).toMatchObject({
+      status: "succeeded", result_json: steppedBody, error_code: null, error_retryable: 0,
+    });
+    const stepReplay = await postConsole(host, consoleSession, "/api/v1/console/campaign/step", stepPayload);
+    expect(stepReplay.statusCode).toBe(200);
+    expect(stepReplay.json()).toEqual(steppedBody);
+    expect(clockRow(host, host.branchId)).toEqual(steppingClock);
+  }, 30_000);
+
+  it.each(["pause", "resume", "step"] as const)("%s 同 ID 并发请求只转移一次时钟并返回首次结果，异内容仍冲突", async (kind) => {
+    const { host, session } = await startedHost();
+    if (kind === "pause") {
+      // 先真正进入 running，避免对已暂停时钟的空操作冒充一次模式转移。
+      const resumed = await post(host, session, "/api/v1/campaign/resume", {
+        operationId: "op-000000000421", expectedRunVersion: 0,
+      });
+      expect(resumed.statusCode).toBe(200);
+    }
+    const before = clockRow(host, host.branchId);
+    expect(before).toMatchObject({ mode: kind === "pause" ? "running" : "paused", run_version: kind === "pause" ? 1 : 0 });
+    const operationId = "op-000000000422";
+    const expectedRunVersion = Number(before["run_version"]);
+    const content = { expectedRunVersion, ...(kind === "step" ? { ticks: 2 } : {}) };
+    const payload = { operationId, ...content };
+    const principalId = kind === "step" ? "console-admin" : "player-1";
+    const operationSession = kind === "step" ? await loginSession(host, "console-token") : session;
+    const send = (request: Record<string, Json>) => kind === "step"
+      ? postConsole(host, operationSession, "/api/v1/console/campaign/step", request)
+      : post(host, operationSession, `/api/v1/campaign/${kind}`, request);
+
+    const [first, ...replays] = await Promise.all([send(payload), send(payload), send(payload)]);
+    expect(first.statusCode).toBe(200);
+    const firstBody = first.json() as Json;
+    const mode = kind === "pause" ? "paused" : kind === "resume" ? "running" : "stepping";
+    expect(firstBody).toEqual({
+      worldTick: Number(before["world_tick"]), day: Math.floor(Number(before["world_tick"]) / 24) + 1,
+      hour: Number(before["world_tick"]) % 24, mode, runVersion: expectedRunVersion + 1,
+    });
+    for (const replay of replays) {
+      expect(replay.statusCode).toBe(200);
+      expect(replay.json()).toEqual(firstBody);
+    }
+    const after = clockRow(host, host.branchId);
+    expect(after).toMatchObject({
+      world_tick: before["world_tick"], seconds_per_tick: before["seconds_per_tick"], mode,
+      run_version: expectedRunVersion + 1,
+      step_target_tick: kind === "step" ? Number(before["world_tick"]) + 2 : null,
+    });
+    const records = host.storage.transact((tx) => tx.rows("operation_idempotency").list().filter((row) =>
+      row["world_id"] === host.worldId && row["principal_id"] === principalId && row["operation_id"] === operationId,
+    ));
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({
+      status: "succeeded", operation_kind: kind, request_hash: operationRequestHash(kind, content), result_json: firstBody,
+    });
+
+    const conflict = await send(kind === "step"
+      ? { ...payload, ticks: 3 }
+      : { ...payload, expectedRunVersion: expectedRunVersion + 1 });
+    expect(conflict.statusCode).toBe(409);
+    expect(errorResponseSchema.parse(conflict.json()).error.code).toBe("idempotency-conflict");
+    expect(clockRow(host, host.branchId)).toEqual(after);
+    expect(idempotencyRow(host, operationId, principalId)).toEqual(records[0]);
+  }, 30_000);
+
+  it.each(["pause", "resume", "step"] as const)("%s 成功响应未确认即重启，原请求重放首次结果且不再次启动时钟", async (kind) => {
+    const dataDir = tempDataDir();
+    const { host: first, session } = await startedHost(dataDir);
+    if (kind === "pause") {
+      const resumed = await post(first, session, "/api/v1/campaign/resume", {
+        operationId: "op-000000000431", expectedRunVersion: 0,
+      });
+      expect(resumed.statusCode).toBe(200);
+    }
+    const before = clockRow(first, first.branchId);
+    expect(before).toMatchObject({ mode: kind === "pause" ? "running" : "paused", run_version: kind === "pause" ? 1 : 0 });
+    const operationId = "op-000000000432";
+    const expectedRunVersion = Number(before["run_version"]);
+    const content = { expectedRunVersion, ...(kind === "step" ? { ticks: 2 } : {}) };
+    const payload = { operationId, ...content };
+    const principalId = kind === "step" ? "console-admin" : "player-1";
+    const operationSession = kind === "step" ? await loginSession(first, "console-token") : session;
+    const response = kind === "step"
+      ? await postConsole(first, operationSession, "/api/v1/console/campaign/step", payload)
+      : await post(first, operationSession, `/api/v1/campaign/${kind}`, payload);
+    expect(response.statusCode).toBe(200);
+    const firstBody = response.json() as Json;
+    const mode = kind === "pause" ? "paused" : kind === "resume" ? "running" : "stepping";
+    expect(firstBody).toEqual({
+      worldTick: Number(before["world_tick"]), day: Math.floor(Number(before["world_tick"]) / 24) + 1,
+      hour: Number(before["world_tick"]) % 24, mode, runVersion: expectedRunVersion + 1,
+    });
+    const committedClock = clockRow(first, first.branchId);
+    expect(committedClock).toMatchObject({
+      mode, run_version: expectedRunVersion + 1, world_tick: before["world_tick"],
+      step_target_tick: kind === "step" ? Number(before["world_tick"]) + 2 : null,
+    });
+    const succeededRecord = idempotencyRow(first, operationId, principalId);
+    expect(succeededRecord).toMatchObject({
+      status: "succeeded", operation_kind: kind, request_hash: operationRequestHash(kind, content), result_json: firstBody,
+    });
+    const branchId = first.branchId;
+    // 首次响应只保留为提交证据，模拟客户端未确认结果便断开；重启后仍发送原 ID 与原 payload。
+    await first.close();
+
+    const second = await startHost({
+      dataDir, playerToken: "player-token", consoleToken: "console-token",
+      assemblyRef: "local-slg-test-v1", rosterRef: "core-3", modelLayoutRef: "deterministic-model-layout-v1",
+      rateLimits: { read: 100_000, write: 100_000 },
+    });
+    hosts.push(second);
+    expect(second.branchId).toBe(branchId);
+    // 启动会把 running/stepping 归位为 paused；重放必须返回旧结果而不重新启动，且不增加当前版本。
+    const afterRestart = clockRow(second, second.branchId);
+    expect(afterRestart).toMatchObject({
+      mode: "paused", step_target_tick: null, world_tick: committedClock["world_tick"],
+      run_version: Number(committedClock["run_version"]) + (kind === "pause" ? 0 : 1),
+    });
+    expect(idempotencyRow(second, operationId, principalId)).toEqual(succeededRecord);
+    const restartedSession = await loginSession(second, kind === "step" ? "console-token" : "player-token");
+    const replay = kind === "step"
+      ? await postConsole(second, restartedSession, "/api/v1/console/campaign/step", payload)
+      : await post(second, restartedSession, `/api/v1/campaign/${kind}`, payload);
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json()).toEqual(firstBody);
+    expect(clockRow(second, second.branchId)).toEqual(afterRestart);
+    expect(idempotencyRow(second, operationId, principalId)).toEqual(succeededRecord);
   }, 30_000);
 });
 
