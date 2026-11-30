@@ -116,6 +116,8 @@ export type {
 export { renderSafeSpeech } from "./speech-template";
 export type { SafeSpeechInput } from "./speech-template";
 export { buildSpeechCommitEnvelope, DialogueFlow, SpeechApprovalIndex } from "./dialogue-flow";
+export { SpeechWithheld } from "./speech-template-guard";
+export type { SpeechWithheldOutcome } from "./speech-template-guard";
 export type {
   DialogueFlowOptions,
   SpeechApprovalInput,

@@ -8,11 +8,7 @@ import {
   type AgentTurnStatus, type AuthContext, type CommandEnvelope, type CommandReceipt, type Json, type NormalizedToolCall,
 } from "@world-prism/contracts";
 import type { ResolvedAgentProfile } from "@world-prism/contracts";
-import type {
-  DeterministicDecisionInput,
-  DeterministicDecisionPort,
-  RunModelPort,
-} from "@world-prism/module-sdk";
+import type { DeterministicDecisionInput, DeterministicDecisionPort, RunModelPort } from "@world-prism/module-sdk";
 import { StoredAgentArtifactStore } from "@world-prism/module-sdk";
 import { DialogueFlow, messageIntentFromArguments, type SpeechApprovalIndex, type SpeechApprovalInput } from "./dialogue-flow";
 import type { MemoryHost } from "./memory-host";
@@ -356,9 +352,13 @@ export class TurnWorker {
       } else {
         this.leases.move(turn, "deciding", "speaking");
         await evidence.stage("turn.speech", async () => {
-          const approved = await this.dialogue.approve({
+          const approval = await this.dialogue.approveOrWithhold({
             ...prepareSpeech(intent), publication: "turn-reply",
           }, model?.speech("speaking"), host.ids("cmd"), model === null);
+          // 安全模板三级都未过守卫：不发布对白、按 fallback 记录逐级明细，turn 照常结算；探针记 speech-fallback。
+          if ("withheld" in approval && turn.probe) this.recordProbe(turn, frozen, "speaking", { answerText: null, decision: decision.value, invalidReason: "speech-fallback" });
+          if ("withheld" in approval) return approval.withheld;
+          const approved = approval.approved;
           const source = model === null || approved.artifact.fallback ? "safe-template" : "model";
           try {
             if (turn.probe) {
@@ -376,7 +376,7 @@ export class TurnWorker {
           } finally {
             this.execution.approvals.remove(approved.artifact.artifactId);
           }
-        }, (outcome) => ({ status: "applied", reason: outcome.fallback ? "speech-fallback" : null, effective: outcome }));
+        }, (outcome) => ({ status: "templateAttempts" in outcome ? "skipped" : "applied", reason: outcome.fallback ? "speech-fallback" : null, effective: outcome }));
         this.leases.move(turn, "speaking", "settling");
       }
       await evidence.stage("turn.settle", () => this.memory.recordUse(agentId, {
