@@ -18,6 +18,7 @@ import {
   type ToolResultReasonCode,
 } from "@world-prism/contracts";
 import type { AgentToolViewPort } from "@world-prism/module-sdk";
+import { SpeechWithheld } from "./speech-template-guard";
 import type { ToolOutcomeStore } from "./tool-outcome-store";
 import {
   dropNullFields,
@@ -171,6 +172,10 @@ export async function executeCommandTool(
   } catch (error) {
     if (error instanceof DomainError && error.code === "idempotency-conflict") {
       return deps.settleError(input, binding, argsHash, "idempotency-conflict", error.safeMessage, current, operationId);
+    }
+    // 对白被扣留时没有提交任何命令：按确定的执行失败结算，模型据此改用其他说法，而不是当作结果未知。
+    if (error instanceof SpeechWithheld) {
+      return deps.settleError(input, binding, argsHash, "execution-failed", "No approvable message text passed the speech guards.", current, operationId);
     }
     return deps.settleError(input, binding, argsHash, "execution-unknown", errorMessage(error), current, operationId, "unknown");
   }

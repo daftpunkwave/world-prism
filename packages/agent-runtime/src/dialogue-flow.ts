@@ -1,7 +1,7 @@
 /**
- * 核心职责：构建全新的 speech 请求、执行四项校验、生成安全模板并提交 speech.commit。
+ * 核心职责：构建全新的 speech 请求、执行四项校验、按守卫逐级退让生成安全模板并提交 speech.commit；无候选可批准时报告扣留。
  * 交互契约：依赖内容包模板、按受众过滤的事实、receipt 状态、artifact store 与命令 executor。
- * 约束与禁忌：不得复用 decision 会话、把秘密注入请求、绕过 authority 或提交未经批准的正文。
+ * 约束与禁忌：不得复用 decision 会话、把秘密注入请求、绕过 authority 或提交未经批准（含未过守卫的模板）的正文。
  */
 import {
   cleanJsonSchemaForModel,
@@ -33,7 +33,7 @@ import {
   type SpeechSecret,
   type SpeechValidation,
 } from "./speech-guards";
-import { renderSafeSpeech } from "./speech-template";
+import { renderGuardedTemplate, SpeechWithheld, type SpeechWithheldOutcome } from "./speech-template-guard";
 import { TurnStopped } from "./turn-lease";
 
 export interface SpeechHistoryLine {
@@ -294,21 +294,27 @@ export class DialogueFlow {
     let citedRefs: readonly string[];
     let fallback: boolean;
     let finalValidation: SpeechValidation;
+    let templateAttempts: readonly Json[] | null = null;
     if (selected === null) {
-      text = renderSafeSpeech({
-        intent: input.intent,
+      const guarded = renderGuardedTemplate({
+        template: {
+          intent: input.intent,
+          receipts: input.receipts,
+          rejectedToolCommand: input.rejectedToolCommand === true,
+          subject: subjectLine(input, new Set(preparation.allowedRefs)),
+          maxChars: input.maxChars,
+          prompts: this.options.content.prompts,
+        },
         facts: preparation.visibleFacts,
-        receipts: input.receipts,
-        subject: subjectLine(input, new Set(preparation.allowedRefs)),
-        maxChars: input.maxChars,
         prompts: this.options.content.prompts,
+        maxChars: input.maxChars,
+        validate: (utterance) => this.validate(input, preparation, { utterance, citedRefs: [] }),
       });
+      text = guarded.text;
       citedRefs = [];
       fallback = !templateOnly;
-      finalValidation = this.validate(input, preparation, { utterance: text, citedRefs });
-      if (!finalValidation.ok) {
-        throw new Error("safe speech template failed its guard checks");
-      }
+      finalValidation = guarded.validation;
+      templateAttempts = guarded.attempts;
     } else {
       text = selected.utterance;
       citedRefs = [...selected.citedRefs];
@@ -330,6 +336,7 @@ export class DialogueFlow {
         source: selected === null ? "safe-template" : "model",
         ...(input.publication === undefined ? {} : { publication: input.publication }),
         attempts,
+        ...(templateAttempts === null ? {} : { templateAttempts: [...templateAttempts] }),
         fallbackReason,
         finalValidation: finalValidation as unknown as Json,
         preparation: {
@@ -367,6 +374,24 @@ export class DialogueFlow {
       }),
       preparation,
     };
+  }
+
+  /**
+   * 与 approve 相同，但把 `SpeechWithheld` 转为结果：`withheld` 给出写入证据的 fallback 明细（`fallback`、扣留原因、逐级检查项），
+   * 其余异常照常抛出。turn 的对白阶段用它在没有可批准正文时跳过发布，而不让 turn 失败。
+   */
+  async approveOrWithhold(
+    input: SpeechApprovalInput,
+    generator?: SpeechGenerator,
+    commandId = this.options.host.ids("cmd"),
+    templateOnly = false,
+  ): Promise<{ readonly approved: SpeechApprovalResult } | { readonly withheld: SpeechWithheldOutcome }> {
+    try {
+      return { approved: await this.approve(input, generator, commandId, templateOnly) };
+    } catch (error) {
+      if (!(error instanceof SpeechWithheld)) throw error;
+      return { withheld: error.outcome() };
+    }
   }
 
   async commitWithCommandId(
