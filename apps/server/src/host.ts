@@ -223,6 +223,8 @@ export async function startHost(options: HostOptions): Promise<RunningHost> {
       }
       return lifecycle.control(mode, expectedRunVersion);
     },
+    controlInTransaction: (mode, expectedRunVersion, ticks, steps) =>
+      lifecycle.controlInTransaction(mode, expectedRunVersion, ticks, steps),
     catchUpCurrentTick: () => {
       if (lifecycle.clockState().mode === "paused") agents?.fenceTurns("snapshot");
       catchUpWorldTick({

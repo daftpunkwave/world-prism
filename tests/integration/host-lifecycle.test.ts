@@ -1,11 +1,14 @@
 /**
- * 验证宿主 worker 失败后的持久化、健康状态、运营恢复路径、受控单步入口与运营审计失败策略。
- * 依赖真实 SQLite 权威执行器、确定性宿主与内存时钟；每个用例使用独立数据目录。
+ * 验证宿主 worker 恢复、事务时钟控制的故障与提交后调度，以及运营审计失败策略。
+ * 依赖真实 SQLite 权威执行器、受控或内存时钟与确定性宿主；每个用例使用独立数据目录。
  * 禁止用真实定时器等待推进，也禁止把内存 workerFailed 当成跨重启状态。
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { DatabaseSync } from "node:sqlite";
+import { DomainError } from "@world-prism/contracts";
 import { createLifecycle, type ServerRuntime } from "@world-prism/app-server";
 import { listRuleFailures } from "@world-prism/authority";
+import { createClockPort } from "@world-prism/mod-game-clock-controlled";
 import type { ClockState, GameClockPort } from "@world-prism/module-sdk";
 import { createAuthorityHarness, createFakeHost, type AuthorityHarness } from "./authority-support";
 import { storageFailingOnLifecycleAudit } from "./lifecycle-audit-support";
@@ -563,6 +566,242 @@ describe("断线自动暂停的计时边界", () => {
     } finally {
       vi.useRealTimers();
       await lifecycle.close();
+    }
+  });
+});
+
+describe("事务时钟控制的故障与调度边界", () => {
+  async function pausedLifecycle() {
+    const harness = await createAuthorityHarness();
+    harnesses.push(harness);
+    const clock = createClockPort(harness.storage, {
+      secondsPerTick: 1, maxStepTicks: 24, autoPauseAfterDisconnectMs: 60_000,
+    }, harness.host.nowIso);
+    expect(clock.pause(harness.branchId, 0)).toMatchObject({ ok: true, clock: { mode: "paused", runVersion: 1 } });
+    return { harness, clock, lifecycle: createLifecycleFor(harness, clock) };
+  }
+
+  it("结果写入失败或控制被拒绝时不安排自动暂停，成功提交后才开始计时", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    vi.useFakeTimers();
+    try {
+      const before = clock.read(harness.branchId);
+      const timersBefore = vi.getTimerCount();
+      expect(() => lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: () => null,
+        commit: (tx) => {
+          expect(clock.readInTransaction(tx, harness.branchId)).toMatchObject({ mode: "running", runVersion: 2 });
+          expect(vi.getTimerCount()).toBe(timersBefore);
+          throw new Error("Injected result write failure");
+        },
+      })).toThrow("Injected result write failure");
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(vi.getTimerCount()).toBe(timersBefore);
+
+      const commit = vi.fn();
+      expect(() => lifecycle.controlInTransaction("start", 99, undefined, {
+        replay: () => null, commit,
+      })).toThrow("时钟版本冲突");
+      expect(commit).not.toHaveBeenCalled();
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(vi.getTimerCount()).toBe(timersBefore);
+
+      expect(lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: () => null,
+        commit: (_tx, result) => {
+          expect(vi.getTimerCount()).toBe(timersBefore);
+          return result;
+        },
+      })).toMatchObject({ mode: "running", runVersion: 2 });
+      expect(vi.getTimerCount()).toBe(timersBefore + 1);
+      vi.advanceTimersByTime(60_000);
+      expect(clock.read(harness.branchId)).toMatchObject({ mode: "paused", runVersion: 3 });
+    } finally {
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("事务内重放不再次控制时钟，也不重置首次继续操作的断线计时", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    vi.useFakeTimers();
+    try {
+      const first = lifecycle.control("start", 1);
+      const before = clock.read(harness.branchId);
+      vi.advanceTimersByTime(30_000);
+      const timersBefore = vi.getTimerCount();
+      const commit = vi.fn();
+      expect(lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: (tx) => {
+          expect(clock.readInTransaction(tx, harness.branchId)).toEqual(before);
+          return first;
+        },
+        commit,
+      })).toEqual(first);
+      expect(commit).not.toHaveBeenCalled();
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(vi.getTimerCount()).toBe(timersBefore);
+      vi.advanceTimersByTime(30_000);
+      expect(clock.read(harness.branchId)).toMatchObject({ mode: "paused", runVersion: 3 });
+    } finally {
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("事务控制拒绝缺失或越界的单步数，不写入结果或启动推进", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    vi.useFakeTimers();
+    try {
+      const before = clock.read(harness.branchId);
+      const timersBefore = vi.getTimerCount();
+      const commit = vi.fn();
+      for (const ticks of [undefined, 0, 25, Number.NaN, 1.5]) {
+        expect(() => lifecycle.controlInTransaction("step", 1, ticks, {
+          replay: () => null, commit,
+        })).toThrow("时钟控制参数非法");
+      }
+      expect(commit).not.toHaveBeenCalled();
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(vi.getTimerCount()).toBe(timersBefore);
+    } finally {
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("worker 恢复失败时不进入时钟提交事务", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    seedJob(harness, "test.transaction-recovery-failure", () => {
+      throw new Error("Injected worker recovery failure");
+    });
+    vi.useFakeTimers();
+    try {
+      lifecycle.start();
+      const before = clock.read(harness.branchId);
+      const replay = vi.fn(() => null);
+      const commit = vi.fn();
+      expect(() => lifecycle.controlInTransaction("start", 1, undefined, { replay, commit }))
+        .toThrow("worker 恢复失败");
+      expect(replay).not.toHaveBeenCalled();
+      expect(commit).not.toHaveBeenCalled();
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(lifecycle.healthStatus()).toBe("degraded");
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("时钟提交回滚不撤销已经完成的 worker 恢复，后续继续仍可推进", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    let failing = true;
+    seedJob(harness, "test.transaction-recovered-worker", () => {
+      if (failing) throw new Error("Injected worker failure");
+    });
+    vi.useFakeTimers();
+    try {
+      lifecycle.start();
+      expect(lifecycle.healthStatus()).toBe("degraded");
+      failing = false;
+      const before = clock.read(harness.branchId);
+      expect(() => lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: () => null,
+        commit: () => { throw new Error("Injected recovered control failure"); },
+      })).toThrow("Injected recovered control failure");
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(lifecycle.healthStatus()).toBe("ready");
+      expect(listRuleFailures(harness.storage, harness.branchId)).toEqual([]);
+      expect(harness.storage.transact((tx) => tx.branch(harness.branchId).table("jobs").get({ job_id: "job-worker-test" })))
+        .toMatchObject({ status: "done" });
+      // 恢复的 worker 调度独立于时钟提交；失败的继续操作没有新增断线计时。
+      expect(vi.getTimerCount()).toBe(1);
+      expect(lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: () => null, commit: (_tx, result) => result,
+      })).toMatchObject({ mode: "running", runVersion: 2 });
+      vi.advanceTimersByTime(1000);
+      expect(clock.read(harness.branchId)).toMatchObject({ worldTick: 1, mode: "running" });
+    } finally {
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it("回调完成后的 COMMIT 失败经成功回滚后可重试，且不安排提交后计时", async () => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    const originalExec = DatabaseSync.prototype.exec;
+    let failCommit = false;
+    const exec = vi.spyOn(DatabaseSync.prototype, "exec").mockImplementation(function (this: DatabaseSync, sql: string) {
+      if (sql === "COMMIT" && failCommit) {
+        failCommit = false;
+        throw new Error("Injected clock COMMIT failure");
+      }
+      originalExec.call(this, sql);
+    });
+    vi.useFakeTimers();
+    try {
+      const before = clock.read(harness.branchId);
+      const timersBefore = vi.getTimerCount();
+      let caught: unknown;
+      try {
+        lifecycle.controlInTransaction("start", 1, undefined, {
+          replay: () => null,
+          commit: (_tx, result) => { failCommit = true; return result; },
+        });
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught).toMatchObject({ code: "plugin-failed", retryable: true });
+      expect((caught as Error).cause).toMatchObject({ message: "Injected clock COMMIT failure" });
+      expect(clock.read(harness.branchId)).toEqual(before);
+      expect(vi.getTimerCount()).toBe(timersBefore);
+      expect(lifecycle.controlInTransaction("start", 1, undefined, {
+        replay: () => null, commit: (_tx, result) => result,
+      })).toMatchObject({ mode: "running", runVersion: 2 });
+    } finally {
+      exec.mockRestore();
+      await lifecycle.close();
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(["result", "commit"] as const)("%s 失败且回滚失败时连接不可用，不被归类为可重试或执行调度", async (phase) => {
+    const { harness, clock, lifecycle } = await pausedLifecycle();
+    const originalExec = DatabaseSync.prototype.exec;
+    let failCommit = false;
+    const exec = vi.spyOn(DatabaseSync.prototype, "exec").mockImplementation(function (this: DatabaseSync, sql: string) {
+      if (sql === "COMMIT" && failCommit) {
+        failCommit = false;
+        throw new Error("Injected clock COMMIT failure");
+      }
+      if (sql === "ROLLBACK") throw new Error("Injected clock ROLLBACK failure");
+      originalExec.call(this, sql);
+    });
+    vi.useFakeTimers();
+    try {
+      const timersBefore = vi.getTimerCount();
+      let caught: unknown;
+      try {
+        lifecycle.controlInTransaction("start", 1, undefined, {
+          replay: () => null,
+          commit: (_tx, result) => {
+            if (phase === "result") throw new DomainError("plugin-failed", "Injected result failure", { retryable: true });
+            failCommit = true;
+            return result;
+          },
+        });
+      } catch (error) {
+        caught = error;
+      }
+      // COMMIT 阶段回调已返回，仍必须保留存储适配器给出的不可重试分类。
+      expect(caught).toMatchObject({ code: "invalid-state", retryable: false });
+      expect(() => clock.read(harness.branchId)).toThrow("存储连接在事务回滚失败后不可用");
+      expect(vi.getTimerCount()).toBe(timersBefore);
+    } finally {
+      exec.mockRestore();
+      await lifecycle.close();
+      vi.useRealTimers();
     }
   });
 });

@@ -233,6 +233,15 @@ async function orchestration(fake: FakeSaveOptions = {}): Promise<Orchestration>
       clock = { ...clock, mode: mode === "pause" ? "paused" : "running", runVersion: clock.runVersion + 1 };
       return toView(clock);
     },
+    controlInTransaction: (mode, expectedRunVersion, _ticks, steps) => {
+      events.push({ kind: "control", mode, expectedRunVersion });
+      return harness.storage.transact((tx) => {
+        const stored = steps.replay(tx);
+        if (stored !== null) return stored;
+        clock = { ...clock, mode: mode === "pause" ? "paused" : "running", runVersion: clock.runVersion + 1 };
+        return steps.commit(tx, toView(clock));
+      });
+    },
     catchUpCurrentTick: () => {
       events.push({ kind: "catch-up" });
     },
