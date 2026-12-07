@@ -1,0 +1,35 @@
+{
+  "id": "amb.winter.city",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ambience.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "files": [
+        "impactMetal_light_000.ogg",
+        "impactMetal_light_001.ogg",
+        "impactMetal_light_002.ogg",
+        "impactMetal_light_003.ogg",
+        "impactMetal_light_004.ogg",
+        "impactPlate_medium_000.ogg",
+        "impactPlate_medium_002.ogg",
+        "impactPlate_medium_003.ogg",
+        "impactPlate_medium_004.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+      "author": "starninjas",
+      "files": [
+        "crowd_shouting_0.ogg"
+      ]
+    }
+  ]
+}

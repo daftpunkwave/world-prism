@@ -1,0 +1,12 @@
+{
+  "body": {
+    "error": {
+      "code": "unauthenticated",
+      "detailsArtifactRef": null,
+      "retryable": false,
+      "safeMessage": "缺少或无效会话",
+      "traceId": "trc-bs4rp1xdam97"
+    }
+  },
+  "status": 401
+}

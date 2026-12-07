@@ -1,0 +1,15 @@
+{
+  "body": {
+    "acceptedEventIds": [],
+    "commandId": "cmd-fk6cppsk6r85",
+    "commandStatus": "rejected",
+    "operationId": null,
+    "reasonCode": "paused",
+    "receiptId": "rcp-y66f0esqz0fk",
+    "result": null,
+    "resultingVersions": {},
+    "safeMessage": "世界时钟当前不可推进",
+    "worldTick": 0
+  },
+  "status": 200
+}

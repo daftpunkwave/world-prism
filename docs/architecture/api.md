@@ -106,7 +106,9 @@ interface ClockView { worldTick: number; day: number; hour: number; mode: "runni
 
 玩家命令按认证主体、受理时的在线分支和 `commandId` 去重。运营类 `operationId` 在世界与认证主体内跨分支保存。玩家写入口以请求处理时的在线分支为作用域，客户端无法指定目标分支。
 
-原生客户端收到响应前断线或超时时，先重新取得授权快照，再核对回执或运营结果。同一 `commandId` 在切换分支后可能失去原回执，客户端把无法确认的结果保留为待核对状态。写请求交给传输层后禁止自动补发。
+原生客户端收到响应前断线、取消或超时时，先重新取得授权快照，再核对回执或运营结果。不确定的 5xx 同样不能证明写操作未发生。同一 `commandId` 在切换分支后可能失去原回执，客户端把无法确认的结果保留为待核对状态。写请求交给传输层后禁止自动补发。
+
+`GET /api/v1/campaign/operations/{operationId}` 提供玩家运营结果的只读核对。世界和主体取自认证会话，返回 `PlayerOperationReceipt`（`operationId`、`operationKind`、`status`、`result`、`error`）。成功载荷分别为 pause/resume 的 `ClockView`、snapshot 的 `{ snapshotId, worldTick }`、restore 的 `{ branchId, clock }`、reset 的 `{ branchId }`；已记录失败为 `status: failed`、`result: null` 和安全错误。非法 ID 返回 400，未记录或不属于该主体的结果返回 404，控制台主体不能使用玩家入口。读取不会重放操作、切换在线分支或改变幂等记录。跨分支及重启仍能核对原运营结果；404 保持待核对状态。公共 schema 位于 `packages/contracts/src/api-player-operations.ts`。
 
 ### 3.1 玩家命令权限
 
@@ -178,6 +180,8 @@ interface ClockView { worldTick: number; day: number; hour: number; mode: "runni
 表中已交付的路由标记为“已实现”，其余路由定义首版目标契约。
 
 ### 5.1 运行总览与模块装配
+
+原生进程部署在健康响应中给出可选 `playerClient: godot`；省略该字段的旧响应沿用网页语义。`ports.client` 保留为 v1 兼容元数据，不代表原生模式实际监听。控制台在原生模式显示 Godot 主动连接且无监听，只以 `ports.server` 说明服务监听。
 
 `GET /api/v1/console/health` 已按运营/研究角色鉴权，返回整体健康状态、现行网页部署的端口配置、三个 realm、服务端装配 hash、各模块状态、当前时钟和有数据来源的队列摘要。原生部署切换后，v1 的 `ports.client` 保留为网页版本兼容元数据。实际监听按 [部署规格](two-endpoints.md#原生-demo-部署目标) 验收，原生模式的控制台只展示服务端监听。整体 `status` 与 `/api/v1/health` 使用同一 `lifecycle.healthStatus()` 来源；`queues` 给出 `turnsQueued` 与记忆维护的 `maintenanceQueued`、`maintenanceExhausted`；尚无数据来源的 `turnsRunning`、`modelQueue` 与 `laggingAgents` 省略，不用固定 0 冒充。`storage` 是可选的存储占用测量（主库页面与空闲页字节、内联与文件 artifact 正文字节、只追加表的行数、生效的保留天数与测量时刻），由存储适配器在后台每 5 分钟分块测量一次，健康接口只返回最近一次完成的结果，不统计行数；首轮测量完成前为 `null`，存储实现不提供测量时省略，字段口径见 [存储 — 占用测量](storage.md#66-占用测量)。`recentFailures` 最多 10 条。`budgets` 按用途聚合在线分支所属 run 的 `budget_ledger`，已结算条目取实际用量、未结算条目取预留量，与预算裁决口径一致；没有任何账本记录时才是空数组。`hotPaths` 给出宿主在进程内按 span 名称汇总的热路径耗时，目前包括玩家投影构建 `player-projection.build` 与投影发布 `player-stream.publish`（发布包含其中的投影构建、增量比对与推送）。`count`、`errors` 自进程启动累计；`lastMs`、`p50Ms`、`p95Ms`、`maxMs` 只统计最近 `samples` 个样本（每个名称最多 256 个），单位毫秒。这些数据不写库，进程重启后清零；宿主未接入耗时汇总时省略该字段。传输层没有注入控制台端口时返回 503 `not-ready`，不返回伪造的 ready 摘要。
 

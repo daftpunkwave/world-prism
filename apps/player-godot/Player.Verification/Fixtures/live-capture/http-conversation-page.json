@@ -1,0 +1,26 @@
+{
+  "body": {
+    "conversationId": "conv-ktwfj8zd3ba2",
+    "lines": [
+      {
+        "channel": "face-to-face",
+        "dialogueId": "dlg-gbdp3kzc70cc",
+        "seq": 0,
+        "speakerId": "player-1",
+        "speakerName": "player-1",
+        "text": "我们先把本周议程和三票的账算清楚。",
+        "worldTick": 1
+      },
+      {
+        "channel": "face-to-face",
+        "dialogueId": "dlg-8ew7mdm72e96",
+        "seq": 1,
+        "speakerId": "npc-wenzhao",
+        "speakerName": "闻昭",
+        "text": "我知道了。",
+        "worldTick": 1
+      }
+    ]
+  },
+  "status": 200
+}

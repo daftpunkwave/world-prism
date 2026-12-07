@@ -1,0 +1,622 @@
+keys,zh_CN
+app.title,炉边议会
+app.subtitle,灰港纪事 · 原生玩家端
+boot.server,服务端地址
+boot.token,玩家令牌
+boot.token_hint,本机部署提供的玩家令牌（只用于换取会话，不会保存）
+boot.enter,进入灰港
+boot.replay,离线回放
+boot.replay_hint,回放一段真实服务端录制的序章，只读，不连接网络
+boot.connecting,正在连接灰港……
+boot.footer,世界权威、规则与存档由本机服务端裁决；客户端只呈现授权投影
+boot.error.prefix,无法进入：
+boot.error.invalid_address,服务端地址必须是本机回环地址（127.0.0.1 或 localhost）
+boot.error.token_required,请输入玩家令牌
+boot.ended.session-expired,会话已失效，请重新登录
+boot.ended.unauthenticated,令牌无效或会话已失效，请重新登录
+boot.ended.server-unavailable,服务端不可连接
+boot.ended.protocol-mismatch,服务端协议版本不兼容
+boot.ended.user,已退出会话
+boot.ended.forbidden,当前身份没有玩家权限
+boot.ended.assembly,客户端组合不完整：
+connection.signed_out,未登录
+connection.signing_in,登录中
+connection.awaiting_campaign,等待开局
+connection.connecting,连接中
+connection.syncing,同步中
+connection.live,在线
+connection.reconnecting,重连中
+connection.session_expired,会话失效
+connection.server_unavailable,服务端不可连接
+connection.protocol_mismatch,协议不兼容
+connection.replay,离线回放 · 只读
+connection.replay_finished,回放结束
+hud.day_hour,第 {0} 日 {1:00}:00
+hud.tick,t{0}
+hud.mode.running,运行中
+hud.mode.paused,已暂停
+hud.mode.pausing,暂停中
+hud.mode.resuming,继续中
+hud.mode.stepping,单步推进
+hud.pause,暂停
+hud.resume,继续
+hud.paused_banner,已暂停 · 点击继续
+hud.replay_pause,暂停回放
+hud.replay_resume,继续回放
+hud.save,存档
+hud.settings,设置
+hud.leave,退出会话
+hud.meter.relay,中继稳定度
+hud.meter.orchard,果园水量
+hud.meter.migration,迁徙安全
+hud.level.stable,稳定
+hud.level.strained,紧张
+hud.level.critical,危急
+hud.watergate,水闸分配
+hud.delegation,公社委托余额
+hud.supply,供给
+hud.energy,能源
+hud.medical,医疗
+hud.evaluation,序章评估
+hud.outcome.equilibrium,暂时均衡
+hud.outcome.strained,局势紧张
+hud.city_resources,城市资源
+hud.res.materials,材料
+hud.res.food,食物
+hud.res.water,水
+allocation.harbor-first,优先灰港
+allocation.rotation,轮换供水
+allocation.orchard-first,优先果园
+sidebar.people,人物
+sidebar.sites,地点
+sidebar.tasks,任务
+sidebar.agreements,协议
+sidebar.notebook,证据
+sidebar.inbox,收件
+sidebar.empty,暂无记录
+people.supporters,本派支持者
+people.leaders,四派党魁
+people.frontier,外域
+people.talk,交谈
+people.locate,在地图上查看
+people.injured,受伤
+people.injured_until,受伤 · {0}
+people.claim,公开主张
+people.location,所在
+people.unknown_location,位置未知
+people.awaiting,正在回应……
+sites.facilities,设施
+sites.roads,相连道路
+sites.stockpiles,库存点
+sites.teams,在场队伍
+sites.people,在场人物
+sites.dispatch_here,派遣到此
+sites.focus,镜头飞往
+road.status.open,开放
+road.status.restricted,受限
+road.status.closed,关闭
+road.travel,行程 {0} 小时
+road.risk,风险 {0}
+stock.scarce,短缺
+stock.adequate,可维持
+stock.surplus,有余量
+stock.owner,所属
+stock.delegation_until,委托 · {0}
+team.status.idle,待命
+team.status.assigned,已派定
+team.status.traveling,在途
+team.status.working,作业中
+team.status.recovering,休整
+team.delegated,公社可派遣
+tasks.own,我派遣的任务
+tasks.other,其他在途队伍
+tasks.depart,{0} 出发
+tasks.nominal,预计完成 · {0}
+tasks.delayed,已公布延误
+tasks.cancel,撤销任务
+tasks.dispatch_new,派遣队伍
+tasks.participants,随队
+task.type.transport,运输
+task.type.escort,护送
+task.type.rescue,救援
+task.type.repair,修复
+task.type.scout,侦察
+task.status.pending,待出发
+task.status.running,在途
+task.status.completed,已完成
+task.status.failed,失败
+task.status.cancelled,已撤销
+agreements.new,提出协议
+agreements.respond,回应
+agreements.accept,接受
+agreements.reject,拒绝
+agreements.counter,还价
+agreements.parties,当事人
+agreements.expires,提案到期 · {0}
+agreements.version,第 {0} 版
+agreement.status.proposed,待回应
+agreement.status.active,生效中
+agreement.status.fulfilled,已履约
+agreement.status.rejected,已拒绝
+agreement.status.expired,已过期
+agreement.status.superseded,已被还价替代
+agreement.status.breached,已违约
+term.status.open,待履行
+term.status.fulfilled,已履行
+term.status.breached,违约
+term.kind.deliver,交付物资
+term.kind.escort,护送道路
+term.kind.rescue,救援群体
+term.kind.repair-relay,修复中继
+term.kind.share-evidence,分享证据
+term.kind.grant-passage,授予通行
+term.kind.water-allocation,水闸分配
+term.kind.delegate,委托队伍
+term.by,截止 {0}
+term.until,有效至 {0}
+term.obligor,义务人
+notebook.share,出示证据
+notebook.source.start,开局所知
+notebook.source.share,他人分享
+notebook.source.discovery,侦察发现
+inbox.message,消息
+inbox.broadcast,广播
+inbox.rumor,传闻
+inbox.from,来自 {0}
+dialogue.title,交谈
+dialogue.placeholder,对{0}说……（1–300 字）
+dialogue.send,发送
+dialogue.waiting,{0}正在回应……
+dialogue.no_reply,（对方暂未回应）
+dialogue.channel.face-to-face,当面
+dialogue.channel.relay,经中继
+dialogue.share,出示证据
+dialogue.propose,提出协议
+dialogue.close,结束交谈
+dialogue.history_more,读取更早的记录
+dialogue.you,你
+dialogue.relay_note,不在同一地点：经中继通话，延迟取决于中继状态
+action.dispatch.title,派遣队伍
+action.dispatch.team,队伍
+action.dispatch.type,任务类型
+action.dispatch.invitees,邀请随队（可选）
+action.dispatch.depart_after,出发延迟（小时）
+action.dispatch.submit,提交派遣
+action.dispatch.from,起点库存
+action.dispatch.to,终点库存
+action.dispatch.cargo,货物
+action.dispatch.road,道路
+action.dispatch.duration,巡护时长
+action.dispatch.group,救援对象
+action.dispatch.to_node,送往
+action.dispatch.medical,医疗库存
+action.dispatch.energy,能源库存
+action.dispatch.supply,供给库存
+action.dispatch.node,目标地点
+action.dispatch.note,队伍、库存与道路的合法性由服务端在受理时裁决；被拒时会显示原因
+action.agreement.title,提出协议
+action.agreement.counterparty,对方
+action.agreement.term,条款
+action.agreement.add_term,添加条款
+action.agreement.remove_term,移除
+action.agreement.expires,提案有效期（小时）
+action.agreement.grantee_faction,获准派系
+action.agreement.resource,物资与数量
+action.agreement.submit,签发提案
+action.agreement.paper_note,条款一经对方接受即生效；履约与违约由世界规则追踪
+action.respond.title,回应协议
+action.share.title,出示证据
+action.share.evidence,证据
+action.share.audience,分享对象
+action.share.submit,分享
+action.broadcast.title,公开广播
+action.broadcast.placeholder,广播内容会公开发布，无法收回（1–300 字）
+action.broadcast.submit,发布广播
+action.watergate.title,水闸分配
+action.watergate.note,公社党魁有权设置水闸分配；变化是公开事实，每日结算会据此改变中继与果园读数
+action.watergate.submit,设置分配
+action.cancel,取消
+action.close,关闭
+action.submitted,已提交，等待同步
+action.accepted,服务端已受理
+action.rejected,服务端拒绝：{0}
+action.unconfirmed,结果待核对
+action.not_sent,未提交：{0}
+action.verify,核对结果
+campaign.start.kicker,序章 · 第一周
+campaign.start.title,选择席位
+campaign.start.commission,首个委托
+campaign.start.contacts,接触人物
+campaign.start.begin,以此席位开局
+campaign.start.only_open,本切片仅开放灰港公社席；其余四席由 AI 党魁运行
+campaign.start.starting,正在开局……
+saveload.title,存档与恢复
+saveload.label,存档名
+saveload.save,保存当前进度
+saveload.list,服务端存档
+saveload.restore,恢复此存档
+saveload.restore_confirm,恢复会创建一个后继分支，当前分支保留。确认从「{0}」恢复？
+saveload.reset,重新开局
+saveload.reset_confirm,重新开局会先存一份快照，再创建新的空分支。确认重新开局？
+saveload.confirm,确认
+saveload.saved,已存档：{0}
+saveload.waiting_branch,正在切换分支，等待新快照……
+saveload.default_label,第 {0} 日 {1:00}:00 存档
+saveload.empty,还没有存档
+settings.title,设置
+settings.text_scale,字号
+settings.high_contrast,高对比度
+settings.reduce_motion,减少动效
+settings.camera_speed,镜头速度
+settings.graphics,画质
+settings.graphics.low,低
+settings.graphics.medium,中
+settings.graphics.high,高
+settings.notifications,弹出提醒
+settings.reset,恢复默认
+settings.note,设置只影响本机显示与输入，不会改变世界规则或服务端状态
+toast.dialogue_from,{0} 回话
+toast.notification.urgent,紧急
+toast.notification.deadline,即将到期
+toast.notification.invite,收到提议
+toast.notification.public,公开消息
+toast.branch_switched,已切换到新分支
+toast.reconnected,已重新连接
+toast.connection_lost,连接中断，正在重连
+toast.evaluated,序章评估已完成
+label.you_are_here,公社驻地
+legend.controlled,受控道路
+reason.unknown,未知原因
+reason.code,服务端原因码：{0}
+reason.not-ready,当前不可操作（未连接或正在同步）
+reason.replay-read-only,离线回放为只读，不能提交命令
+reason.result-unconfirmed,请求已发出但没有收到结果，请稍后核对
+reason.branch-switched,分支已切换，原请求的结果需要在旧分支核对
+reason.server-unavailable,服务端不可连接
+reason.input.text_required,请输入内容
+reason.input.text_too_long,内容超过 300 字
+reason.input.audience_required,请选择分享对象
+reason.input.parties_range,当事人需要 2–20 方
+reason.input.terms_range,条款需要 1–20 条
+reason.input.term_incomplete,条款信息不完整
+reason.input.task_params_incomplete,任务参数不完整
+reason.invalid-params,命令参数不合法
+reason.unknown-target,目标不存在
+reason.no-authority,缺少权限（队伍委托、库存额度或席位）
+reason.paused,世界时钟已暂停，先继续时间再操作
+reason.idempotency-conflict,同一请求编号对应了不同内容
+reason.version-conflict,状态已变化，请刷新后重试
+reason.budget-exhausted,请求过于频繁或预算耗尽，请稍后再试
+reason.relay-down,中继中断，远程通信不可用
+reason.evidence-not-held,你没有这份证据
+reason.secret-not-shareable,秘密不能外传
+reason.invalid-terms,条款不合法
+reason.obligor-not-party,义务人必须是当事人
+reason.deadline-out-of-range,期限超出允许范围
+reason.not-a-party,你不是这份协议的当事人
+reason.unknown-party,当事人不存在
+reason.counter-limit-reached,还价次数已达上限
+reason.agreement-not-open,协议已不在待回应状态
+reason.already-responded,你已经回应过这份协议
+reason.team-busy,队伍正在执行其他任务
+reason.capability-missing,队伍没有这类任务的能力
+reason.route-unavailable,找不到可通行的路线（受限或关闭的道路需要通行许可）
+reason.route-closed,出发时道路已关闭
+reason.insufficient-resource,库存不足
+reason.draw-limit-exceeded,超出委托余额
+reason.over-capacity,货物超出队伍运力
+reason.participant-unavailable,受邀者不在场、受伤或另有任务
+reason.team-not-at-origin,队伍不在起点库存所在地
+reason.task-not-cancellable,任务已结束，不能撤销
+reason.no-change,设置与当前值相同
+reason.unknown-policy,未知政策
+reason.campaign-exists,战役已经开始
+reason.unknown-faction,未知派系
+reason.world-tick-not-zero,世界已经开始推进
+reason.unauthenticated,未登录或会话已失效
+reason.forbidden,当前身份无权执行
+reason.validation,请求格式不正确
+reason.not-found,对象不存在
+reason.invalid-state,当前状态不允许这项操作
+reason.replay-empty,回放录像为空
+faction.human-neutral,灰港公社
+faction.human-independent,砾火同盟
+faction.human-earth-alliance,地生共约
+faction.human-pacifist,止戈议团
+faction.human-alien-accord,远星协进会
+faction.species-fauna,巡裔
+faction.species-flora,根庭
+faction.species-extraterrestrial,泊星者
+principal.player-1,你（公社党魁）
+source.src-trader,商贩
+action.agreement.clause,第 {0} 条
+action.watergate.current,当前
+settings.kicker,本机偏好
+settings.group.display,显示与可读性
+settings.group.camera,镜头与画质
+settings.text_scale.hint,界面文字三档缩放，版面随之换行
+settings.high_contrast.hint,不透明底板与加粗描边，关闭背景模糊
+settings.reduce_motion.hint,关闭界面过渡与镜头缓动，减弱粒子动画
+settings.notifications.hint,关闭后只保留紧急提醒
+settings.graphics.hint,阴影距离、环境光遮蔽、体积雾、反射与粒子密度
+boot.or,或
+boot.build,WORLD PRISM  ·  玩家客户端原型 V3
+facility.relay,中继站
+facility.field-hospital,野战医院
+facility.sluice,闸门
+facility.clinic,诊所
+facility.outpost,哨站
+facility.archive-vault,档案库
+facility.landing-anchor,降落锚
+dialogue.empty,还没有与对方的交谈记录
+source.npc-ahe,阿禾
+source.npc-guxun,谷寻
+source.npc-luchen,陆沉
+source.npc-muzhi,穆枝
+source.npc-qilu,祁录
+source.npc-shenli,沈砾
+source.npc-suhui,苏回
+source.npc-taoan,陶安
+source.npc-wenyuan,温原
+source.npc-wenzhao,闻昭
+source.npc-yinuo,伊诺
+action.watergate.kicker,公开政策
+world.site.fengxi-camp,风隙营地
+world.site.greyhorn-ferry,灰角渡口
+world.site.longtail-hollow,长尾洼地
+world.site.moss-court,苔庭
+world.site.deeproot-well,深根井
+world.site.observatory,观测塔
+world.site.rail-yard,残轨场
+world.camp.species-fauna,巡裔 · 风隙牧道
+world.camp.species-flora,根庭 · 暖谷
+world.camp.species-extraterrestrial,泊星者 · 锚区
+faction.commons,公地
+hud.planning,城市规划（地块网格）
+ring.core,核心环
+ring.inner,内环
+ring.outer,外环
+ring.edge,边环
+ring.any,任意环带
+planning.title,城市规划
+planning.kicker,街区 · 自由摆放
+planning.exit,退出规划
+planning.local_note,规划只在本机预览：服务端尚未开放建造命令，确认后不会提交，也不改变世界
+planning.hover_none,把光标移到城内街区上
+planning.buildings,建筑
+planning.choose,选一类建筑，把光标移到街区里：建筑会自动朝向最近的街并贴边；单击已放的本地规划可拿起移动
+planning.keys,左键放下 · 按住拖动成排 · R 转 90° · Q/E 微调 · Alt 不吸附 · Ctrl+Z 撤销 · 右键/Esc 取消
+planning.clear,清除本地规划
+planning.fixed,固定
+planning.footprint,{0}×{1} 格
+planning.cost,材料 {0} · 人力 {1} · 热需 {2}
+planning.plot,第 {0} 块
+planning.heat,热级修正 {0}
+planning.free,空格 {0}/{1}
+planning.vacant,空置地块
+planning.existing,现有：{0}
+planning.outside,占地超出街区边界：建筑不跨街区、不压街
+planning.outside_city,光标不在城内街区上
+planning.blocked,与现有建筑或本地规划重叠（需留 0.6 米间距）
+planning.ring_bad,{0}不适合建在{1}（文档环带建议）
+planning.owner_commons,公地：需《用地许可》（预算 3 票或工务岗位批准）
+planning.owner_other,他派地块：征用需议事会 4/5 宪制法案
+planning.owner_own,本派地块：可直接建造
+planning.added,已加入本地规划：{0}
+building.council-hall,议事厅
+building.council-hall.effect,议事、表决、公开广播
+building.relay-annex,中继附属
+building.relay-annex.effect,开放世界中继修复速度 +25%，可存 20 能源
+building.housing,居所
+building.housing.effect,住房 +40；热级 <3 时住户生病
+building.housing-dense,密集居所
+building.housing-dense.effect,住房 +70；疾病 +1/日（热级 <3 时 +3/日）
+building.shelter,收容所
+building.shelter.effect,临时住房 +60；不满 −1/日
+building.plaza,广场
+building.plaza.effect,集会、广播；不满 −1/日；可作表决集会点
+building.clinic,医务所
+building.clinic.effect,30 病床，疾病 −3/日；医疗 +4/日
+building.quarantine,隔离所
+building.quarantine.effect,疾病 −5/日，阻断传染
+building.radio-station,广播站
+building.radio-station.effect,不满 −3/日，公开消息更快
+building.memorial,纪念堂
+building.memorial.effect,不满 −5/日，公共纪念法案加成
+building.embassy,使节馆
+building.embassy.effect,每周 +1 次外务行动，关系 +1/次
+building.archive,档案室
+building.archive.effect,研究 +2/日，解锁旧图纸
+building.training-ground,训练场
+building.training-ground.effect,民兵 +10，守城 +10%
+building.watchtower,哨塔
+building.watchtower.effect,预警袭扰，边境紧张 −2/周
+building.windbreak,防风墙
+building.windbreak.effect,相邻边环地块热级 +1
+building.warehouse,仓库
+building.warehouse.effect,库存上限 +100
+building.garage,车库
+building.garage.effect,队伍行程 −1/路，可多养 1 队
+building.heat-station,热站
+building.heat-station.effect,相邻 3 地块热级 +1
+building.water-station,水站
+building.water-station.effect,水 +20/日
+building.pump-house,泵房
+building.pump-house.effect,水 +10/日，水闸效率 +10%
+building.greenhouse,温室
+building.greenhouse.effect,食物 +18/日
+building.hunting-hut,猎棚
+building.hunting-hut.effect,食物 +12/日
+building.salvage-yard,废墟回收场
+building.salvage-yard.effect,材料 +8/日
+building.quarry,采石场
+building.quarry.effect,材料 +10/日
+building.mine,矿井
+building.mine.effect,能源 +12/日，不满 +1/日
+building.workshop,工坊
+building.workshop.effect,供给 +10/日（耗材料 6）
+building.prefab-plant,预制件厂
+building.prefab-plant.effect,建造速度 +30%，材料 +4/日
+building.market,集市
+building.market.effect,供给 +5/日，贸易 +1
+building.canteen,公库食堂
+building.canteen.effect,公库与食堂：配给、排队与民意
+hover.hint,单击查看 · 单击空地取消选择
+hover.people,{0} 人在场
+time.when,第 {0} 日 {1:00}:00
+time.now,此刻
+time.hours,{0} 小时
+time.days_hours,{0} 天 {1} 小时
+time.left,还剩 {0}
+time.ago,{0}前
+priority.title,要事
+priority.calm,要事 · 暂无急事
+priority.count,要事 · {0} 件
+priority.toggle,展开/收起要事
+priority.agreement,{0}的协议提案待回应
+priority.injured,{0}受伤
+priority.awaiting,{0}正在回应你
+priority.meter,{0}{1}
+priority.scarce,{0}{1}短缺
+priority.view,查看
+priority.talk,交谈
+priority.go,飞往
+keys.title,按键
+keys.hint,1–6 页签 · 空格 暂停 · Esc 返回 · F6 区域 · H 回城 · F 聚焦 · Z/X 缩放 · ` 收起侧栏 · M 地图模式
+map.mode.heat,热区
+map.mode.owner,归属
+map.mode.title,地图
+map.legend.cold,冷
+map.legend.warm,暖
+sidebar.collapse,收起侧栏（`）
+sidebar.expand,展开侧栏（`）
+hud.leave_confirm,再次点击退出会话
+empty.tasks,还没有派出队伍
+empty.tasks.action,派遣队伍
+empty.agreements,和党魁交谈时可以直接提出协议
+empty.agreements.action,提出协议
+empty.notebook,交谈与侦察得到的证据会记在这里
+empty.inbox,消息、广播与传闻会出现在这里
+dialogue.readonly,回放 · 只读
+dialogue.empty.hint,从一个问题开始
+intent.ask,询问
+intent.ask.prefix,我想问问：
+intent.request,请求
+intent.request.prefix,能不能请你
+intent.offer,提议
+intent.offer.prefix,我有个提议：
+intent.promise,承诺
+intent.promise.prefix,我向你保证，
+intent.thanks,致谢
+intent.thanks.prefix,谢谢你，
+tasks.depart_pending,待出发
+hud.evaluation_in,评估 · {0}
+time.days,{0} 天
+hover.hint.person,单击选中并飞过去 · 双击交谈
+hover.hint.site,单击查看 · 双击拉近
+toast.close,关闭提醒
+toast.overflow,另有 {0} 条已收入收件页
+map.mode.off,常规
+map.legend.commons,公地
+map.legend.hint,M 切换地图模式
+action.discard_confirm,有未提交的改动，再按一次放弃
+people.more,另有 {0} 人
+keys.tabs,切换侧栏页签
+keys.pause,暂停 / 继续
+keys.back,关闭最上层界面
+keys.sidebar,收起 / 展开侧栏
+keys.focus,镜头飞向当前选择
+keys.home,回到城中心
+keys.zoom,拉近 / 拉远
+keys.previous,回到上一个镜头位置
+keys.pan,平移镜头
+keys.rotate,旋转镜头
+keys.rotate_building,规划时旋转建筑
+keys.double,双击人物交谈 · 双击空地返回
+keys.cap.double_click,双击
+faction.short.human-neutral,公社
+faction.short.human-independent,砾火
+faction.short.human-earth-alliance,地生
+faction.short.human-pacifist,止戈
+faction.short.human-alien-accord,远星
+dialogue.loading,正在读取交谈记录……
+planning.size,{0}×{1} 米
+planning.built,已建 {0}%
+planning.area,{0} 平方米
+planning.slope,地面高差 {0} 米：需要先平整
+planning.snap.street,贴街
+planning.snap.corner,贴街角
+planning.snap.neighbor,对齐邻屋
+planning.snap.street_neighbor,贴街 · 对齐邻屋
+planning.snap.free,自由（Alt）
+planning.undo,撤销
+planning.planned_count,本地规划 {0} 座（未提交）
+planning.category.housing,居住
+planning.category.welfare,民生
+planning.category.production,生产
+planning.category.logistics,仓储与供能
+planning.category.defense,防务
+planning.category.civic,市政
+weather.clear,晴
+weather.overcast,阴
+weather.light-snow,小雪
+weather.heavy-snow,大雪
+weather.blizzard,暴风雪
+weather.ice-fog,冰雾
+weather.next,约 {0} 小时后转{1}
+weather.turning,正在转{0}
+weather.steady,天气稳定
+weather.forced,评审固定
+weather.tooltip,天气只影响画面（光照、雾、积雪与降雪），不影响任何读数
+planning.row_title,成排
+planning.row,可放 {0} 座，被挡 {1} 座 · 材料 {2} · 工期约 {3} 小时（松开放下）
+planning.local_plan,本地规划
+planning.edit_hint,单击拿起移动 · Delete 拆除
+planning.insight.heat,热级 +1：{0}
+planning.insight.district_housing,与 {0} 座{1}相邻成街区：保温 +1
+planning.insight.district,与 {0} 座{1}相邻成街区：产出 +20%
+planning.insight.district_near,附近已有 1 座{0}，再放一座可成街区
+planning.budget,材料 {0}/{1} · 人力 {2}/{3} · 工期约 {4} 小时
+planning.budget_unpriced,{0} 座待议事定价
+planning.budget_over,超出公库材料或劳力池：需要先议事拨款、分批施工或从本派库存补
+planning.budget_hint,工期按“材料成本 ÷ 10 + 2 小时”、单队依次施工估算；公库与劳力池取开局基线（投影有城市资源时以投影为准）
+road.col.to,去向
+road.col.road,道路
+road.col.travel,行程
+road.col.risk,风险
+road.col.status,状态
+road.travel_short,{0} 小时
+road.risk.0,无
+road.risk.1,低
+road.risk.2,高
+action.dispatch.route,路程与风险
+action.dispatch.route_no_team,先选择一支队伍
+action.dispatch.route_here,队伍已在目的地，无需赶路
+action.dispatch.route_gap,{0} 与 {1} 之间没有直达道路：路线由服务端规划
+action.dispatch.route_total,直达路段合计约 {0} 小时 · 最高风险 {1}
+action.dispatch.route_closed,途经关闭的道路：派遣可能被拒绝
+action.dispatch.route_risk_rule,规则：风险每级约 15% 延误 2 小时、5% 有人受伤；护送中的道路不抽样
+dialogue.paused,时钟已暂停：暂停期间发言会被服务端拒绝
+dialogue.resume,继续时钟
+dialogue.resume_failed,未能继续时钟，请稍后再试
+keys.region,在地图、HUD、侧栏、对话与提醒之间切换焦点
+settings.audio,声音
+settings.audio.hint,音乐在交谈与表决时自动压低；窗口失去焦点时静音
+settings.volume.master,总音量
+settings.volume.music,音乐
+settings.volume.ambience,环境
+settings.volume.effects,音效与界面
+settings.audio.mute_unfocused,切到其他窗口时静音
+locate.alias.pass,隘口
+locate.alias.orchard,果园
+locate.alias.watergate,水闸
+locate.alias.archive,档案
+locate.alias.anchor,锚
+locate.alias.grayharbor,中继
+saveload.pending,结果待核对的操作
+saveload.operation_succeeded,已核对：服务端已完成操作
+operation.pause,暂停
+operation.resume,继续
+operation.snapshot,存档
+operation.restore,恢复
+operation.reset,重开

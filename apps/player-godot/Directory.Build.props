@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    核心职责：为客户端工程树统一运行时标识、锁定还原与编译严格度。
+    交互契约：Player.Core、Player.Transport、Player.Godot、Player.Verification 及 Godot ExportRelease 隐式 publish 共用同一 RID。
+    约束与禁忌：禁止在单个工程里覆盖 RuntimeIdentifier；变更依赖时只在显式解锁的会话中重新生成锁文件。
+  -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Godot 只从 .godot/mono/temp/bin/<Configuration>/ 加载程序集：固定 RID 时不得再追加 win-x64 子目录，否则脚本类全部找不到。 -->
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(RestoreLockedMode)' == ''">true</RestoreLockedMode>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Version>0.1.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

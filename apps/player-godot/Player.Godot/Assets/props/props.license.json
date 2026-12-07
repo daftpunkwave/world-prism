@@ -1,0 +1,493 @@
+{
+ "schemaVersion": 1,
+ "excluded": [
+  "fir_tree_01",
+  "pine_sapling_medium",
+  "pine_tree_01"
+ ],
+ "assets": [
+  {
+   "assetId": "prop.life.barrel-stove.a",
+   "source": "https://polyhaven.com/a/barrel_stove",
+   "sourceId": "barrel_stove",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 9216,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.59,
+    0.59,
+    0.86
+   ],
+   "file": "props/life/prop.life.barrel-stove.a.glb"
+  },
+  {
+   "assetId": "prop.industry.barrel.a",
+   "source": "https://polyhaven.com/a/Barrel_01",
+   "sourceId": "Barrel_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 2682,
+   "triangles": 2682,
+   "sizeMeters": [
+    0.56,
+    0.56,
+    0.88
+   ],
+   "file": "props/industry/prop.industry.barrel.a.glb"
+  },
+  {
+   "assetId": "prop.industry.barrel.b",
+   "source": "https://polyhaven.com/a/barrel_03",
+   "sourceId": "barrel_03",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 1473,
+   "triangles": 1473,
+   "sizeMeters": [
+    0.63,
+    0.64,
+    0.93
+   ],
+   "file": "props/industry/prop.industry.barrel.b.glb"
+  },
+  {
+   "assetId": "prop.trade.crate.a",
+   "source": "https://polyhaven.com/a/wooden_crate_01",
+   "sourceId": "wooden_crate_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 6576,
+   "triangles": 3999,
+   "sizeMeters": [
+    0.82,
+    0.41,
+    0.35
+   ],
+   "file": "props/trade/prop.trade.crate.a.glb"
+  },
+  {
+   "assetId": "prop.trade.crate.b",
+   "source": "https://polyhaven.com/a/wooden_crate_02",
+   "sourceId": "wooden_crate_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 5176,
+   "triangles": 3999,
+   "sizeMeters": [
+    0.53,
+    1.17,
+    0.46
+   ],
+   "file": "props/trade/prop.trade.crate.b.glb"
+  },
+  {
+   "assetId": "prop.military.crate.a",
+   "source": "https://polyhaven.com/a/old_military_crate",
+   "sourceId": "old_military_crate",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 20952,
+   "triangles": 4000,
+   "sizeMeters": [
+    1.82,
+    0.98,
+    0.3
+   ],
+   "file": "props/military/prop.military.crate.a.glb"
+  },
+  {
+   "assetId": "prop.military.crate.b",
+   "source": "https://polyhaven.com/a/wooden_military_crate",
+   "sourceId": "wooden_military_crate",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 22986,
+   "triangles": 4000,
+   "sizeMeters": [
+    1.24,
+    0.52,
+    0.46
+   ],
+   "file": "props/military/prop.military.crate.b.glb"
+  },
+  {
+   "assetId": "prop.medical.supply-box.a",
+   "source": "https://polyhaven.com/a/medical_box",
+   "sourceId": "medical_box",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 3718,
+   "triangles": 3718,
+   "sizeMeters": [
+    0.53,
+    0.35,
+    0.1
+   ],
+   "file": "props/medical/prop.medical.supply-box.a.glb"
+  },
+  {
+   "assetId": "prop.industry.jerrycan.a",
+   "source": "https://polyhaven.com/a/metal_jerrycan",
+   "sourceId": "metal_jerrycan",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 20022,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.35,
+    0.17,
+    0.45
+   ],
+   "file": "props/industry/prop.industry.jerrycan.a.glb"
+  },
+  {
+   "assetId": "prop.industry.gas-tank.a",
+   "source": "https://polyhaven.com/a/propane_tank",
+   "sourceId": "propane_tank",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 5238,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.34,
+    0.34,
+    0.55
+   ],
+   "file": "props/industry/prop.industry.gas-tank.a.glb"
+  },
+  {
+   "assetId": "prop.industry.generator.a",
+   "source": "https://polyhaven.com/a/portable_generator",
+   "sourceId": "portable_generator",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 26419,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.82,
+    0.57,
+    0.58
+   ],
+   "file": "props/industry/prop.industry.generator.a.glb"
+  },
+  {
+   "assetId": "prop.military.searchlight.a",
+   "source": "https://polyhaven.com/a/portable_searchlight",
+   "sourceId": "portable_searchlight",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 18802,
+   "triangles": 3999,
+   "sizeMeters": [
+    0.17,
+    0.25,
+    0.19
+   ],
+   "file": "props/military/prop.military.searchlight.a.glb"
+  },
+  {
+   "assetId": "prop.life.street-lamp.a",
+   "source": "https://polyhaven.com/a/street_lamp_01",
+   "sourceId": "street_lamp_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 30610,
+   "triangles": 1500,
+   "sizeMeters": [
+    0.71,
+    0.38,
+    3.87
+   ],
+   "file": "props/life/prop.life.street-lamp.a.glb"
+  },
+  {
+   "assetId": "prop.life.street-lamp.b",
+   "source": "https://polyhaven.com/a/street_lamp_02",
+   "sourceId": "street_lamp_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 20338,
+   "triangles": 1500,
+   "sizeMeters": [
+    0.38,
+    0.81,
+    1.67
+   ],
+   "file": "props/life/prop.life.street-lamp.b.glb"
+  },
+  {
+   "assetId": "prop.life.lantern.a",
+   "source": "https://polyhaven.com/a/wooden_lantern_01",
+   "sourceId": "wooden_lantern_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 8321,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.22,
+    0.23,
+    0.53
+   ],
+   "file": "props/life/prop.life.lantern.a.glb"
+  },
+  {
+   "assetId": "prop.life.fire-pit.a",
+   "source": "https://polyhaven.com/a/stone_fire_pit",
+   "sourceId": "stone_fire_pit",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 3887,
+   "triangles": 3887,
+   "sizeMeters": [
+    1.45,
+    1.43,
+    0.39
+   ],
+   "file": "props/life/prop.life.fire-pit.a.glb"
+  },
+  {
+   "assetId": "prop.trade.barrel-stack.a",
+   "source": "https://polyhaven.com/a/wooden_barrels_01",
+   "sourceId": "wooden_barrels_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 33142,
+   "triangles": 4000,
+   "sizeMeters": [
+    4.44,
+    3.36,
+    0.96
+   ],
+   "file": "props/trade/prop.trade.barrel-stack.a.glb"
+  },
+  {
+   "assetId": "prop.archive.metal-rack.a",
+   "source": "https://polyhaven.com/a/worn_metal_rack",
+   "sourceId": "worn_metal_rack",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 6372,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.92,
+    0.6,
+    1.9
+   ],
+   "file": "props/archive/prop.archive.metal-rack.a.glb"
+  },
+  {
+   "assetId": "prop.industry.tool-cart.a",
+   "source": "https://polyhaven.com/a/tool_cart",
+   "sourceId": "tool_cart",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 29394,
+   "triangles": 3998,
+   "sizeMeters": [
+    1.28,
+    0.76,
+    0.97
+   ],
+   "file": "props/industry/prop.industry.tool-cart.a.glb"
+  },
+  {
+   "assetId": "prop.industry.utility-box.a",
+   "source": "https://polyhaven.com/a/utility_box_01",
+   "sourceId": "utility_box_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 4404,
+   "triangles": 4000,
+   "sizeMeters": [
+    0.52,
+    0.43,
+    1.12
+   ],
+   "file": "props/industry/prop.industry.utility-box.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.dead-trunk.a",
+   "source": "https://polyhaven.com/a/dead_tree_trunk_02",
+   "sourceId": "dead_tree_trunk_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 83128,
+   "triangles": 2500,
+   "sizeMeters": [
+    4.05,
+    1.05,
+    1.06
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.dead-trunk.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.tree-stump.a",
+   "source": "https://polyhaven.com/a/tree_stump_01",
+   "sourceId": "tree_stump_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 41046,
+   "triangles": 1200,
+   "sizeMeters": [
+    1.42,
+    1.59,
+    0.57
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.tree-stump.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.rock-moss.a",
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "sourceId": "rock_moss_set_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 63127,
+   "triangles": 1600,
+   "sizeMeters": [
+    7.95,
+    6.98,
+    1.73
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.rock-moss.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.rock-moss.b",
+   "source": "https://polyhaven.com/a/rock_moss_set_02",
+   "sourceId": "rock_moss_set_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 57647,
+   "triangles": 1600,
+   "sizeMeters": [
+    8.3,
+    3.41,
+    1.37
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.rock-moss.b.glb"
+  },
+  {
+   "assetId": "env.grayharbor.boulder.a",
+   "source": "https://polyhaven.com/a/boulder_01",
+   "sourceId": "boulder_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 66122,
+   "triangles": 26145,
+   "sizeMeters": [
+    1.28,
+    1.84,
+    1.01
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.boulder.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.rock-face.a",
+   "source": "https://polyhaven.com/a/rock_face_01",
+   "sourceId": "rock_face_01",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 20174,
+   "triangles": 1799,
+   "sizeMeters": [
+    4.95,
+    3.83,
+    3.61
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.rock-face.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.rock-face.b",
+   "source": "https://polyhaven.com/a/rock_face_02",
+   "sourceId": "rock_face_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 29566,
+   "triangles": 1800,
+   "sizeMeters": [
+    2.71,
+    2.13,
+    2.48
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.rock-face.b.glb"
+  },
+  {
+   "assetId": "env.grayharbor.shrub.a",
+   "source": "https://polyhaven.com/a/shrub_02",
+   "sourceId": "shrub_02",
+   "license": "CC0 1.0 Universal",
+   "licenseEvidence": "https://polyhaven.com/license",
+   "sourceTriangles": 27254,
+   "triangles": 900,
+   "sizeMeters": [
+    6.03,
+    2.28,
+    1.7
+   ],
+   "file": "environments/grayharbor/vegetation/env.grayharbor.shrub.a.glb"
+  },
+  {
+   "assetId": "env.orchard.fruit-tree.a",
+   "license": "original work",
+   "triangles": 1013,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.orchard.fruit-tree.a.glb"
+  },
+  {
+   "assetId": "env.orchard.fruit-tree.b",
+   "license": "original work",
+   "triangles": 1441,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.orchard.fruit-tree.b.glb"
+  },
+  {
+   "assetId": "env.orchard.fruit-tree.c",
+   "license": "original work",
+   "triangles": 1395,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.orchard.fruit-tree.c.glb"
+  },
+  {
+   "assetId": "env.orchard.fruit-tree.d",
+   "license": "original work",
+   "triangles": 540,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.orchard.fruit-tree.d.glb"
+  },
+  {
+   "assetId": "env.orchard.fruit-tree.e",
+   "license": "original work",
+   "triangles": 631,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.orchard.fruit-tree.e.glb"
+  },
+  {
+   "assetId": "env.grayharbor.conifer.a",
+   "license": "original work",
+   "triangles": 1905,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.grayharbor.conifer.a.glb"
+  },
+  {
+   "assetId": "env.grayharbor.conifer.b",
+   "license": "original work",
+   "triangles": 1245,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.grayharbor.conifer.b.glb"
+  },
+  {
+   "assetId": "env.grayharbor.conifer.c",
+   "license": "original work",
+   "triangles": 865,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "environments/grayharbor/vegetation/env.grayharbor.conifer.c.glb"
+  },
+  {
+   "assetId": "veh.hauler.tracked",
+   "license": "original work",
+   "triangles": 3168,
+   "source": "ArtSource/blender/build_props.py",
+   "file": "vehicles/hauler/veh.hauler.tracked.glb"
+  }
+ ]
+}

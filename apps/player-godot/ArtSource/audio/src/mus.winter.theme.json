@@ -1,0 +1,11 @@
+{
+  "id": "mus.winter.theme",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_music.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    }
+  ]
+}

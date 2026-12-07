@@ -1,0 +1,11 @@
+{
+  "id": "ui.knell",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    }
+  ]
+}

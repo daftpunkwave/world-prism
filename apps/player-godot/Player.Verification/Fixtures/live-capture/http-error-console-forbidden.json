@@ -1,0 +1,12 @@
+{
+  "body": {
+    "error": {
+      "code": "forbidden",
+      "detailsArtifactRef": null,
+      "retryable": false,
+      "safeMessage": "控制台请求缺少 X-Active-Role",
+      "traceId": "trc-enx677tdvrvf"
+    }
+  },
+  "status": 403
+}

@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 1,
+  "kit": "frost-harbor-dispatch",
+  "generator": "ArtSource/ui/build_ui_kit.py",
+  "referenceResolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "pixelScale": "1 texture px = 1 screen px at 1080p; margins and content margins are in those pixels",
+  "alpha": "straight",
+  "stretchModes": "Godot StyleBoxTexture axis_stretch: stretch | tile | tile_fit",
+  "palette": {
+    "textLight": "#ECEFF0",
+    "inkOnAmber": "#1C1308",
+    "inkOnPaper": "#262019",
+    "amber": "#E6A651",
+    "cyan": "#7FE8FF"
+  },
+  "license": "original work derived from ambientCG CC0 1.0 sources",
+  "sources": [
+    "https://ambientcg.com/view?id=PaintedMetal006",
+    "https://ambientcg.com/view?id=MetalPlates013",
+    "https://ambientcg.com/view?id=CorrugatedSteel005",
+    "https://ambientcg.com/view?id=Metal064",
+    "https://ambientcg.com/view?id=Metal035",
+    "https://ambientcg.com/view?id=Rust009",
+    "https://ambientcg.com/view?id=Plaster001",
+    "https://ambientcg.com/view?id=Fabric086"
+  ],
+  "totalBytes": 641863,
+  "textures": [
+    {
+      "id": "panel-frame",
+      "file": "panel-frame.png",
+      "size": {
+        "width": 192,
+        "height": 192
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 40,
+        "top": 40,
+        "right": 40,
+        "bottom": 40
+      },
+      "contentMargins": {
+        "left": 24,
+        "top": 24,
+        "right": 24,
+        "bottom": 24
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": false,
+      "use": "主面板钢框：中心全透明，叠在引擎绘制的模糊烟玻璃底板之上；四角沉头螺丝与加强角片。",
+      "bytes": 26692
+    },
+    {
+      "id": "panel-frame-raised",
+      "file": "panel-frame-raised.png",
+      "size": {
+        "width": 224,
+        "height": 208
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 44,
+        "top": 56,
+        "right": 56,
+        "bottom": 44
+      },
+      "contentMargins": {
+        "left": 28,
+        "top": 46,
+        "right": 28,
+        "bottom": 28
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": false,
+      "use": "加重型面板钢框：顶部 30px 标题唇板可放标题文字，右上两颗琥珀指示灯；中心全透明。",
+      "bytes": 34785,
+      "lipHeight": 30
+    },
+    {
+      "id": "panel-header",
+      "file": "panel-header.png",
+      "size": {
+        "width": 256,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 64,
+        "top": 14,
+        "right": 24,
+        "bottom": 14
+      },
+      "contentMargins": {
+        "left": 72,
+        "top": 10,
+        "right": 30,
+        "bottom": 10
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": true,
+      "use": "横向标题条：左端模板喷涂警示斜纹块，两端螺丝；标题文字放在斜纹块右侧。",
+      "bytes": 15715,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 7.41,
+        "minimum": 7.0,
+        "region": [
+          72,
+          12,
+          228,
+          36
+        ]
+      }
+    },
+    {
+      "id": "display-inset",
+      "file": "display-inset.png",
+      "size": {
+        "width": 128,
+        "height": 128
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 24,
+        "top": 24,
+        "right": 24,
+        "bottom": 24
+      },
+      "contentMargins": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": true,
+      "use": "内嵌显示屏框：凹陷暗玻璃、内阴影与细扫描线，放读数、日志与输入类内容；不透明。",
+      "bytes": 8818,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 15.65,
+        "minimum": 7.0,
+        "region": [
+          20,
+          20,
+          108,
+          108
+        ]
+      }
+    },
+    {
+      "id": "button-normal",
+      "file": "button-normal.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "普通按钮常态：钢压板凸起倒角，坐在深色壳槽里。",
+      "bytes": 5698,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 8.36,
+        "minimum": 7.0,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-hover",
+      "file": "button-hover.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "普通按钮悬停：压板与壳槽之间的缝透出琥珀背光。",
+      "bytes": 6056,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 7.48,
+        "minimum": 7.0,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-pressed",
+      "file": "button-pressed.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 9,
+        "right": 16,
+        "bottom": 7
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "普通按钮按下：压板下沉、倒角反向、面色压暗（内容建议下移 1px）。",
+      "bytes": 5699,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 9.58,
+        "minimum": 7.0,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-disabled",
+      "file": "button-disabled.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "普通按钮禁用：去色、低起伏、哑光。",
+      "bytes": 4711,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 8.48,
+        "minimum": null,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-primary-normal",
+      "file": "button-primary-normal.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "主操作按钮常态：琥珀搪瓷压板，边缘崩漆；文字用深墨 #1C1308。",
+      "bytes": 7305,
+      "contrast": {
+        "ink": "#1C1308",
+        "ratio": 6.57,
+        "minimum": 4.5,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-primary-hover",
+      "file": "button-primary-hover.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "主操作按钮悬停：搪瓷提亮并带背光缝微光。",
+      "bytes": 7222,
+      "contrast": {
+        "ink": "#1C1308",
+        "ratio": 7.41,
+        "minimum": 4.5,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-primary-pressed",
+      "file": "button-primary-pressed.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 16,
+        "top": 9,
+        "right": 16,
+        "bottom": 7
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "主操作按钮按下：压板下沉、搪瓷压暗。",
+      "bytes": 6297,
+      "contrast": {
+        "ink": "#1C1308",
+        "ratio": 4.98,
+        "minimum": 4.5,
+        "region": [
+          18,
+          16,
+          78,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-danger-normal",
+      "file": "button-danger-normal.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 20,
+        "top": 16,
+        "right": 20,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 24,
+        "top": 8,
+        "right": 24,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "危险操作按钮常态：旧红丹漆压板，两端警示斜纹（位于切片边距内）。",
+      "bytes": 8172,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 7.98,
+        "minimum": 7.0,
+        "region": [
+          24,
+          16,
+          72,
+          32
+        ]
+      }
+    },
+    {
+      "id": "button-danger-hover",
+      "file": "button-danger-hover.png",
+      "size": {
+        "width": 96,
+        "height": 48
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 20,
+        "top": 16,
+        "right": 20,
+        "bottom": 16
+      },
+      "contentMargins": {
+        "left": 24,
+        "top": 8,
+        "right": 24,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "危险操作按钮悬停：背光缝透出橙色光。",
+      "bytes": 7965,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 7.37,
+        "minimum": 7.0,
+        "region": [
+          24,
+          16,
+          72,
+          32
+        ]
+      }
+    },
+    {
+      "id": "icon-plate",
+      "file": "icon-plate.png",
+      "size": {
+        "width": 64,
+        "height": 64
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+      },
+      "contentMargins": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "图标按钮底座常态：方形凹槽钢座，四角小铆钉；图标放在凹槽内（建议 ≤36px）。",
+      "bytes": 5622,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 11.57,
+        "minimum": 7.0,
+        "region": [
+          18,
+          18,
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "id": "icon-plate-hover",
+      "file": "icon-plate-hover.png",
+      "size": {
+        "width": 64,
+        "height": 64
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+      },
+      "contentMargins": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "图标按钮底座悬停：凹槽底缘一圈琥珀背光。",
+      "bytes": 6392,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 10.76,
+        "minimum": 7.0,
+        "region": [
+          18,
+          18,
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "id": "icon-plate-pressed",
+      "file": "icon-plate-pressed.png",
+      "size": {
+        "width": 64,
+        "height": 64
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+      },
+      "contentMargins": {
+        "left": 14,
+        "top": 15,
+        "right": 14,
+        "bottom": 13
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "图标按钮底座按下：凹槽更深更暗，背光减弱。",
+      "bytes": 5957,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 13.51,
+        "minimum": 7.0,
+        "region": [
+          18,
+          18,
+          46,
+          46
+        ]
+      }
+    },
+    {
+      "id": "tab-normal",
+      "file": "tab-normal.png",
+      "size": {
+        "width": 112,
+        "height": 40
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 12,
+        "right": 16,
+        "bottom": 12
+      },
+      "contentMargins": {
+        "left": 14,
+        "top": 8,
+        "right": 14,
+        "bottom": 10
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "页签常态：上沿切角钢片，底部灯槽熄灭；页签底边与面板相接。",
+      "bytes": 5594,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 9.98,
+        "minimum": 7.0,
+        "region": [
+          16,
+          10,
+          96,
+          30
+        ]
+      }
+    },
+    {
+      "id": "tab-selected",
+      "file": "tab-selected.png",
+      "size": {
+        "width": 112,
+        "height": 40
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 16,
+        "top": 12,
+        "right": 16,
+        "bottom": 12
+      },
+      "contentMargins": {
+        "left": 14,
+        "top": 8,
+        "right": 14,
+        "bottom": 10
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "页签选中：面色提亮，底部琥珀灯条点亮。",
+      "bytes": 5435,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 7.41,
+        "minimum": 7.0,
+        "region": [
+          16,
+          10,
+          96,
+          30
+        ]
+      }
+    },
+    {
+      "id": "chip",
+      "file": "chip.png",
+      "size": {
+        "width": 48,
+        "height": 24
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 14,
+        "top": 10,
+        "right": 10,
+        "bottom": 10
+      },
+      "contentMargins": {
+        "left": 15,
+        "top": 3,
+        "right": 8,
+        "bottom": 3
+      },
+      "axisStretch": {
+        "horizontal": "stretch",
+        "vertical": "stretch"
+      },
+      "drawCenter": true,
+      "use": "小标签牌：中性灰，左端穿孔；用 modulate 染色（深色染色配浅字，浅色染色配深字）。",
+      "bytes": 2164
+    },
+    {
+      "id": "input-field",
+      "file": "input-field.png",
+      "size": {
+        "width": 128,
+        "height": 40
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "contentMargins": {
+        "left": 12,
+        "top": 8,
+        "right": 12,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": true,
+      "use": "输入框常态：凹陷暗色字段，钢边框。",
+      "bytes": 3858,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 14.52,
+        "minimum": 7.0,
+        "region": [
+          12,
+          10,
+          116,
+          30
+        ]
+      }
+    },
+    {
+      "id": "input-field-focus",
+      "file": "input-field-focus.png",
+      "size": {
+        "width": 128,
+        "height": 40
+      },
+      "kind": "nine-slice",
+      "sliceMargins": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "contentMargins": {
+        "left": 12,
+        "top": 8,
+        "right": 12,
+        "bottom": 8
+      },
+      "axisStretch": {
+        "horizontal": "tile_fit",
+        "vertical": "tile_fit"
+      },
+      "drawCenter": true,
+      "use": "输入框聚焦：内缘一圈琥珀灯边。",
+      "bytes": 3518,
+      "contrast": {
+        "ink": "#ECEFF0",
+        "ratio": 14.49,
+        "minimum": 7.0,
+        "region": [
+          14,
+          12,
+          114,
+          28
+        ]
+      }
+    },
+    {
+      "id": "hazard-stripe",
+      "file": "hazard-stripe.png",
+      "size": {
+        "width": 128,
+        "height": 16
+      },
+      "kind": "tile-x",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "警示斜纹带：横向无缝平铺（琥珀/黑 45° 斜纹，带磨损），用于危险区分隔条，克制使用。",
+      "bytes": 4544,
+      "tileAxes": [
+        "x"
+      ]
+    },
+    {
+      "id": "scanlines",
+      "file": "scanlines.png",
+      "size": {
+        "width": 64,
+        "height": 64
+      },
+      "kind": "tile",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "扫描线叠加层：白色低 alpha，双向无缝；以普通 alpha 混合平铺在显示区之上。",
+      "bytes": 2054,
+      "tileAxes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "grime-overlay",
+      "file": "grime-overlay.png",
+      "size": {
+        "width": 512,
+        "height": 512
+      },
+      "kind": "tile",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "污垢划痕叠加层：黑色带 alpha，双向无缝；以 30–60% 不透明度平铺在大面板上增加质感。",
+      "bytes": 161773,
+      "tileAxes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "corner-bracket",
+      "file": "corner-bracket.png",
+      "size": {
+        "width": 32,
+        "height": 32
+      },
+      "kind": "sprite",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "装饰角码（左上朝向，引擎镜像得到其余三角）：L 形钢角片带螺丝与对称接触暗影。",
+      "bytes": 1904
+    },
+    {
+      "id": "led-amber",
+      "file": "led-amber.png",
+      "size": {
+        "width": 16,
+        "height": 16
+      },
+      "kind": "sprite",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "琥珀指示灯：16×16 发光点与柔和光晕（直通 alpha）。",
+      "bytes": 396
+    },
+    {
+      "id": "led-cyan",
+      "file": "led-cyan.png",
+      "size": {
+        "width": 16,
+        "height": 16
+      },
+      "kind": "sprite",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "冷青指示灯：16×16 发光点与柔和光晕，少量使用。",
+      "bytes": 371
+    },
+    {
+      "id": "paper-texture",
+      "file": "paper-texture.png",
+      "size": {
+        "width": 512,
+        "height": 512
+      },
+      "kind": "tile",
+      "sliceMargins": null,
+      "contentMargins": null,
+      "axisStretch": null,
+      "drawCenter": true,
+      "use": "旧纸纹理：暖色纸纤维、水渍、折痕与霉点，双向无缝；用于契约/档案纸面层，墨色 #262019。",
+      "bytes": 287146,
+      "tileAxes": [
+        "x",
+        "y"
+      ],
+      "contrast": {
+        "ink": "#262019",
+        "ratio": 9.33,
+        "minimum": 7.0,
+        "region": [
+          0,
+          0,
+          512,
+          512
+        ]
+      }
+    }
+  ]
+}

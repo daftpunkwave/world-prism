@@ -1,0 +1,31 @@
+{
+  "body": {
+    "snapshots": [
+      {
+        "createdAt": "2026-11-30T06:55:06.512Z",
+        "createdBy": "player-1",
+        "day": 1,
+        "label": "probe save",
+        "snapshotId": "snap-kd5aktx5zxrw",
+        "worldTick": 2
+      },
+      {
+        "createdAt": "2026-11-30T07:12:15.405Z",
+        "createdBy": "player-1",
+        "day": 1,
+        "label": "reset-6",
+        "snapshotId": "snap-j7547naq08pc",
+        "worldTick": 6
+      },
+      {
+        "createdAt": "2026-11-30T07:28:43.907Z",
+        "createdBy": "player-1",
+        "day": 3,
+        "label": "day 3 checkpoint",
+        "snapshotId": "snap-ty4mpjfn7kdr",
+        "worldTick": 50
+      }
+    ]
+  },
+  "status": 200
+}

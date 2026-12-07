@@ -1,0 +1,18 @@
+{
+  "assetId": "bld.landing-anchor",
+  "license": "original work",
+  "materials": [
+    "mat.bld.landing-anchor.hull",
+    "mat.bld.landing-anchor.pad",
+    "mat.bld.landing-anchor.frame",
+    "mat.bld.landing-anchor.signal"
+  ],
+  "pivot": "base center",
+  "sockets": [
+    "socket.signal.top",
+    "socket.signal.mid",
+    "socket.signal.base"
+  ],
+  "source": "ArtSource/blender/build_landmarks.py",
+  "triangles": 5632
+}

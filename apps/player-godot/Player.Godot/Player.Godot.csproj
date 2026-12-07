@@ -1,0 +1,27 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!--
+    核心职责：Godot 入口工程，承载组合根、功能界面、3D 场景 provider 与打包资源。
+    交互契约：功能模块只依赖 Player.Core 的端口；只有 Host 组合根使用 Player.Transport 的具体适配器。
+    约束与禁忌：禁止在功能模块中直接引用 Player.Transport；Verification 场景与脚本不进入 ExportRelease 程序集。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <AssemblyName>Player.Godot</AssemblyName>
+    <RootNamespace>WorldPrism.Player.Godot</RootNamespace>
+  </PropertyGroup>
+  <!--
+    Godot.NET.Sdk 只在 Debug 配置隐式引用 GodotSharpEditor，因此编辑器构建与导出构建的依赖图不同：
+    两类配置各用一份锁文件，ExportDebug / ExportRelease 的隐式 publish 同样在锁定模式下还原。
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportDebug' Or '$(Configuration)' == 'ExportRelease'">
+    <NuGetLockFilePath>packages.export.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Player.Core\Player.Core.csproj" />
+    <ProjectReference Include="..\Player.Transport\Player.Transport.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <Compile Remove="Verification\**\*.cs" />
+  </ItemGroup>
+</Project>

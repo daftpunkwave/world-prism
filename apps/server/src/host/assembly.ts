@@ -35,7 +35,7 @@ import {
   type CanonicalHasher,
   type ResolvedRealmPlan,
 } from "@world-prism/kernel";
-import { deploymentDefaults } from "../deployment-defaults";
+import { deploymentDefaults, type PlayerClientKind } from "../deployment-defaults";
 import { canonicalHasher } from "../host-services";
 import { clientRequiredCapabilities, serverAgentRequiredCapabilities, serverRequiredCapabilities } from "./module-catalog";
 
@@ -216,6 +216,8 @@ export interface ResolveServerAssemblyOptions {
   readonly hash?: CanonicalHasher;
   readonly configOverrides?: Readonly<Record<string, Json>>;
   readonly content?: ContentPack;
+  /** 原生装配由 Godot 发布物拥有，浏览器握手只返回空的 client 模块集。 */
+  readonly playerClient?: PlayerClientKind;
 }
 
 /** 接收内容包工具描述的能力；宿主按能力而不是具体模块 ID 选择注入对象。 */
@@ -410,21 +412,25 @@ export async function resolveSessionAssemblies(
     registry.register(definition);
   }
   const catalog = registry.snapshot();
+  // 只投影会话层的浏览器段，不改冻结 server 装配、目录或历史存档摘要。
+  const sessionAssembly = options.playerClient === "godot"
+    ? { ...assembly, realms: { ...assembly.realms, client: { ...assembly.realms.client, bindings: [] } } }
+    : assembly;
   const resolveRealm = async (realm: "client" | "console"): Promise<ResolvedModuleSet> => {
     const plan = resolveRealmPlan({
-      assembly,
+      assembly: sessionAssembly,
       realm,
       catalog,
-      ...(realm === "client" ? { requiredCapabilities: clientRequiredCapabilities } : {}),
+      ...(realm === "client" && options.playerClient !== "godot" ? { requiredCapabilities: clientRequiredCapabilities } : {}),
     });
     const modules = await moduleRefs(plan, hash, true);
     return {
       realm,
       protocolVersion,
       modules,
-      capabilities: boundCapabilities(assembly, plan, realm),
+      capabilities: boundCapabilities(sessionAssembly, plan, realm),
       remoteCapabilities: [...serverBoundCapabilities(assembly)],
-      assemblyHash: await computeAssemblyHash({ assembly, realm, plan, hash }),
+      assemblyHash: await computeAssemblyHash({ assembly: sessionAssembly, realm, plan, hash }),
     };
   };
   return { client: await resolveRealm("client"), console: await resolveRealm("console") };

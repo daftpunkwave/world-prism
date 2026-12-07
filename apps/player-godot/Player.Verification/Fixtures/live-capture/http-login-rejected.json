@@ -1,0 +1,12 @@
+{
+  "body": {
+    "error": {
+      "code": "unauthenticated",
+      "detailsArtifactRef": null,
+      "retryable": false,
+      "safeMessage": "登录令牌无效",
+      "traceId": "trc-gkv34yxsyxkc"
+    }
+  },
+  "status": 401
+}

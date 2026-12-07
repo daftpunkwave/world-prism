@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><title>Grayharbor relay furnace</title><desc>Application icon: a stylized relay furnace tower with an antenna ring over a cold sea.</desc>
+<rect width="128" height="128" rx="22" fill="#11161b"/>
+<path d="M20 98h88" stroke="#3b4a52" stroke-width="4" stroke-linecap="round"/>
+<path d="M46 98V56l18-8 18 8v42" fill="#2a3338" stroke="#c8a050" stroke-width="3" stroke-linejoin="round"/>
+<path d="M52 66h24M52 76h24M52 86h24" stroke="#e08a3c" stroke-width="3" stroke-linecap="round"/>
+<path d="M64 48V22" stroke="#9fb8c4" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="64" cy="32" rx="20" ry="5" fill="none" stroke="#9fb8c4" stroke-width="2.5"/>
+<path d="M78 40c6-4 6-10 2-14" stroke="#d8dde0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+</svg>

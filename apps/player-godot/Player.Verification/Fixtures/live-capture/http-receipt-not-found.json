@@ -1,0 +1,12 @@
+{
+  "body": {
+    "error": {
+      "code": "not-found",
+      "detailsArtifactRef": null,
+      "retryable": false,
+      "safeMessage": "回执不存在",
+      "traceId": "trc-ew54dwrakmtv"
+    }
+  },
+  "status": 404
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sfx.door.metal",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_world.py",
+      "author": "world-prism",
+      "role": "edit"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "files": [
+        "impactMetal_heavy_003.ogg",
+        "impactPlate_heavy_002.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "files": [
+        "creak2.ogg",
+        "metalClick.ogg",
+        "metalLatch.ogg"
+      ]
+    }
+  ]
+}

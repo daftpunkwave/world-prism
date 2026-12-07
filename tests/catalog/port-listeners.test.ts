@@ -28,8 +28,8 @@ describe("macOS 端口监听解析", () => {
         "n[::1]:3000",
       ].join("\n")),
     ).toEqual([
-      { pid: 123, port: 5173 },
-      { pid: 456, port: 3000 },
+      { pid: 123, port: 5173, address: "127.0.0.1" },
+      { pid: 456, port: 3000, address: "[::1]" },
     ]);
   });
 

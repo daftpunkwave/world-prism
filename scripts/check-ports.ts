@@ -1,20 +1,22 @@
 /**
- * 启动开发或生产双端，枚举本次进程树实际监听的端口，并验证只存在 5173 与 3000。
- * 依赖 Node 子进程、网络探针与操作系统进程/监听查询；不修改应用装配。
- * 禁止把机器上的无关监听算作通过，也禁止在失败后遗留本次启动的进程。
+ * 核心职责：启动开发或生产部署，核对本次进程树的实际监听；原生只有 3000，网页兼容模式另有 5173。
+ * 交互契约：依赖 Node 子进程、网络探针与系统进程/监听查询；--web 显式选择网页模式，不修改应用装配。
+ * 约束与禁忌：不把机器上的无关监听算作通过，不自动改端口，不在失败后遗留本次启动的进程。
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { createServer } from "node:net";
 import { resolve } from "node:path";
 import { projectRoot, systemCommandPath } from "./processes";
+import { isDirectExecution } from "./direct-execution";
 import {
   macOSListenerArgs,
   parseMacOSListeners,
   type ListenerRecord,
 } from "./port-listeners";
 
-const expectedPorts = [3000, 5173] as const;
+const webPlayer = process.argv.includes("--web");
+const expectedPorts: readonly number[] = webPlayer ? [3000, 5173] : [3000];
 // 项目只允许本机 HTTP，这两个地址不会承载远端或凭据流量。
 const healthUrl = "http://127.0.0.1:3000/api/v1/health";
 const clientUrl = "http://127.0.0.1:5173/";
@@ -24,7 +26,7 @@ interface ProcessRecord {
   readonly parentPid: number;
 }
 
-interface ProcessSnapshot {
+export interface ProcessSnapshot {
   readonly processes: readonly ProcessRecord[];
   readonly listeners: readonly ListenerRecord[];
 }
@@ -51,7 +53,7 @@ function descendantsOf(rootPid: number, processes: readonly ProcessRecord[]): Re
 function windowsSnapshot(rootPid: number): ProcessSnapshot {
   const script = [
     "$processes = Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId",
-    "$listeners = Get-NetTCPConnection -State Listen | Select-Object LocalPort,OwningProcess",
+    "$listeners = Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess",
     "[pscustomobject]@{ processes = $processes; listeners = $listeners } | ConvertTo-Json -Depth 5 -Compress",
   ].join("; ");
   const output = execFileSync(
@@ -61,7 +63,7 @@ function windowsSnapshot(rootPid: number): ProcessSnapshot {
   );
   const parsed = JSON.parse(output) as {
     readonly processes?: readonly { readonly ProcessId?: number; readonly ParentProcessId?: number }[];
-    readonly listeners?: readonly { readonly LocalPort?: number; readonly OwningProcess?: number }[];
+    readonly listeners?: readonly { readonly LocalAddress?: string; readonly LocalPort?: number; readonly OwningProcess?: number }[];
   };
   const processes = parsed.processes ?? [];
   const listeners = parsed.listeners ?? [];
@@ -73,11 +75,13 @@ function windowsSnapshot(rootPid: number): ProcessSnapshot {
     })),
   );
   return {
-    processes: [...processTree].map((pid) => ({ pid, parentPid: 0 })),
+    processes: processes.filter((item) => processTree.has(Number(item.ProcessId)))
+      .map((item) => ({ pid: Number(item.ProcessId), parentPid: Number(item.ParentProcessId) })),
     listeners: listeners
       .map((item) => ({
         pid: Number(item.OwningProcess),
         port: Number(item.LocalPort),
+        address: item.LocalAddress ?? "",
       }))
       .filter((item) => processTree.has(item.pid)),
   };
@@ -109,7 +113,7 @@ function linuxListeners(): readonly ListenerRecord[] {
       continue;
     }
     for (const match of pidMatches) {
-      records.push({ port: Number(portMatch[1]), pid: Number(match[1]) });
+      records.push({ port: Number(portMatch[1]), pid: Number(match[1]), address: line.trim().split(/\s+/)[3]?.replace(/:\d+$/, "") ?? "" });
     }
   }
   return records;
@@ -123,7 +127,7 @@ function macOSListeners(): readonly ListenerRecord[] {
   return parseMacOSListeners(output);
 }
 
-function snapshot(rootPid: number): ProcessSnapshot {
+export function snapshot(rootPid: number): ProcessSnapshot {
   if (process.platform === "win32") {
     return windowsSnapshot(rootPid);
   }
@@ -131,16 +135,18 @@ function snapshot(rootPid: number): ProcessSnapshot {
   const tree = descendantsOf(rootPid, processes);
   const listeners = process.platform === "darwin" ? macOSListeners() : linuxListeners();
   return {
-    processes: [...tree].map((pid) => ({ pid, parentPid: 0 })),
+    processes: processes.filter((item) => tree.has(item.pid)),
     listeners: listeners.filter((item) => tree.has(item.pid)),
   };
 }
 
 function childEnvironment(): NodeJS.ProcessEnv {
-  const dataDir = resolve(projectRoot, "data/port-check");
-  rmSync(dataDir, { recursive: true, force: true });
+  const base = resolve(projectRoot, "data");
+  mkdirSync(base, { recursive: true });
+  const dataDir = mkdtempSync(resolve(base, "port-check-"));
   return {
     ...process.env,
+    WORLD_PRISM_PLAYER_CLIENT: webPlayer ? "web" : "godot",
     WORLD_PRISM_SERVER_HOST: "127.0.0.1",
     WORLD_PRISM_SERVER_PORT: "3000",
     WORLD_PRISM_CLIENT_PORT: "5173",
@@ -201,11 +207,11 @@ async function waitForReady(child: ChildProcess): Promise<void> {
       // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
       const health = await fetch(healthUrl);
       // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
-      const client = await fetch(clientUrl);
-      if (health.ok && client.ok) {
+      const client = webPlayer ? await fetch(clientUrl) : null;
+      if (health.ok && (client === null || client.ok)) {
         return;
       }
-      lastError = `health=${health.status}, client=${client.status}`;
+      lastError = `health=${health.status}, client=${client?.status ?? "native"}`;
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error);
     }
@@ -247,7 +253,9 @@ async function verifyMode(mode: "dev" | "start", env: NodeJS.ProcessEnv): Promis
     if (pid === undefined) {
       throw new Error(`${mode} 没有子进程 PID`);
     }
-    const ports = [...new Set(snapshot(pid).listeners.map((item) => item.port))].sort((a, b) => a - b);
+    const listeners = snapshot(pid).listeners;
+    const ports = [...new Set(listeners.map((item) => item.port))].sort((a, b) => a - b);
+    if (listeners.some((item) => item.address !== "127.0.0.1")) throw new Error("本应用存在非 127.0.0.1 监听");
     const expected = [...expectedPorts].sort((a, b) => a - b);
     if (ports.length !== expected.length || ports.some((port, index) => port !== expected[index])) {
       throw new Error(`pnpm ${mode} 的监听端口为 [${ports.join(", ")}]，期望 [${expected.join(", ")}]`);
@@ -293,8 +301,8 @@ async function verifyOccupiedPortFailure(env: NodeJS.ProcessEnv): Promise<void> 
 
 async function main(): Promise<void> {
   const env = childEnvironment();
-  process.stdout.write("[ports] 构建浏览器产物\n");
-  const build = spawnPnpm(["build"], env);
+  process.stdout.write("[ports] 构建当前部署产物\n");
+  const build = spawnPnpm([webPlayer ? "build:web" : "build"], env);
   const buildCode = await new Promise<number | null>((resolveBuild) => {
     build.once("exit", resolveBuild);
   });
@@ -307,7 +315,9 @@ async function main(): Promise<void> {
   process.stdout.write("[ports] 双端监听与占用失败行为通过\n");
 }
 
-main().catch((error: unknown) => {
-  console.error(`[ports] 检查失败：${error instanceof Error ? error.message : String(error)}`);
-  process.exitCode = 1;
-});
+if (isDirectExecution(import.meta.url)) {
+  main().catch((error: unknown) => {
+    console.error(`[ports] 检查失败：${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  });
+}

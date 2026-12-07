@@ -1,0 +1,22 @@
+{
+  "body": {
+    "acceptedEventIds": [
+      "evt-zemj50hzdtrs"
+    ],
+    "commandId": "cmd-h7rjraj8r2jm",
+    "commandStatus": "accepted",
+    "operationId": null,
+    "reasonCode": null,
+    "receiptId": "rcp-yjw9rjf4gxfx",
+    "result": {
+      "newValue": "rotation",
+      "oldValue": "harbor-first"
+    },
+    "resultingVersions": {
+      "meters:meters": 3
+    },
+    "safeMessage": null,
+    "worldTick": 26
+  },
+  "status": 200
+}

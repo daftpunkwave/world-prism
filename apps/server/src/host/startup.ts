@@ -99,7 +99,9 @@ export async function createHostStartup(options: HostOptions): Promise<HostStart
   const transportConfig = parseTransportConfig({
     host: options.transportHost ?? "127.0.0.1",
     port: options.transportPort ?? 3000,
-    ...(options.allowedOrigins === undefined ? {} : { allowedOrigins: options.allowedOrigins }),
+    ...(options.allowedOrigins === undefined
+      ? options.playerClient === "godot" ? { allowedOrigins: ["http://127.0.0.1:3000"] } : {}
+      : { allowedOrigins: options.allowedOrigins }),
   });
 
   /** 部署期参数由宿主并入模块配置：数据目录、保留天数与监听设置不写进装配，也不参与冻结摘要。 */
@@ -190,7 +192,8 @@ export async function createHostStartup(options: HostOptions): Promise<HostStart
     }
     assertStorageCompatible(startup.plan, requestedStartup.plan, storageModuleId);
     // 浏览器两段与 server 段同属在线装配：requiresRemote 缺口等装配不兼容要在启动其余模块之前拒绝。
-    sessionAssemblies = await resolveSessionAssemblies(chosen.assembly, allModuleDefinitions);
+    sessionAssemblies = await resolveSessionAssemblies(chosen.assembly, allModuleDefinitions,
+      options.playerClient === undefined ? {} : { playerClient: options.playerClient });
     activeStartup = startup;
     active = chosen;
     // 在线装配确定后再启动其余模块；存储实例作为部署级 provider 复用，不重复创建。

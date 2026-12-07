@@ -1,0 +1,89 @@
+{
+  "id": "amb.winter.life",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ambience.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "files": [
+        "footstep_snow_000.ogg",
+        "footstep_snow_001.ogg",
+        "footstep_snow_002.ogg",
+        "footstep_snow_003.ogg",
+        "footstep_snow_004.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "files": [
+        "metalPot1.ogg",
+        "metalPot2.ogg",
+        "metalPot3.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/4-dry-snow-steps",
+      "author": "qubodup",
+      "files": [
+        "snow_step_dry-01.flac",
+        "snow_step_dry-02.flac",
+        "snow_step_dry-03.flac",
+        "snow_step_dry-04.flac"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/children-voices",
+      "author": "yaroslavnovikov",
+      "files": [
+        "children.wav"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+      "author": "starninjas",
+      "files": [
+        "crowd_shouting_0.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/dog-sounds",
+      "author": "pauliuw",
+      "files": [
+        "Dog 2.wav"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/door-open-door-close-set",
+      "author": "qubodup",
+      "files": [
+        "qubodup-DoorClose04.flac",
+        "qubodup-DoorClose09.flac",
+        "qubodup-DoorOpen03.flac",
+        "qubodup-DoorOpen07.flac"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://opengameart.org/content/general-household-sound-effects",
+      "author": "bretbernhoft",
+      "files": [
+        "clangingglass01.wav",
+        "forkonplate01.wav",
+        "fryingpan01.wav"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    核心职责：无引擎的契约、架构与真服务联调验证入口。
+    交互契约：依赖 Player.Core、Player.Transport 与 .NET 基础库；以 suite 参数（contract、architecture、live）运行，失败返回非零退出码。
+    约束与禁忌：禁止引用 Godot；禁止把凭据写入代码、日志或样本。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Player.Verification</AssemblyName>
+    <RootNamespace>WorldPrism.Player.Verification</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Player.Core\Player.Core.csproj" />
+    <ProjectReference Include="..\Player.Transport\Player.Transport.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Fixtures\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

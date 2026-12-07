@@ -4,6 +4,7 @@
  * 禁止在装配已冻结的在线 run 上按这些入参重建运行规格，也禁止把它们写进模块装配配置或冻结摘要。
  */
 import type { AssemblyDescriptor, ModuleDefinition } from "@world-prism/contracts";
+import type { PlayerClientKind } from "../deployment-defaults";
 
 export interface HostOptions {
   readonly dataDir: string;
@@ -43,6 +44,8 @@ export interface HostOptions {
   readonly transportPort?: number;
   /** 玩家浏览器端口；只用于健康摘要与 Origin 白名单，不启动第二个服务端监听。 */
   readonly clientPort?: number;
+  /** 进程部署显式指定玩家类型；未指定的嵌入式宿主沿用浏览器会话装配兼容语义。 */
+  readonly playerClient?: PlayerClientKind;
   readonly allowedOrigins?: readonly string[];
   /**
    * 在线 run 的冻结 manifest 无法按当前模块目录复算（能力闭包升级）时执行显式迁移：

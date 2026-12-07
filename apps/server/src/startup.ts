@@ -66,6 +66,8 @@ export async function startServer(options: StartServerOptions): Promise<StartupH
       transportHost: config.serverHost,
       transportPort: config.serverPort,
       clientPort: config.clientPort,
+      playerClient: config.playerClient,
+      ...(config.playerClient === "godot" ? { allowedOrigins: [`http://${config.serverHost}:${config.serverPort}`] } : {}),
       migrateOnlineRun: config.migrateOnlineRun,
       ...(config.traceSpansRetentionDays === null ? {} : { traceSpansRetentionDays: config.traceSpansRetentionDays }),
     });

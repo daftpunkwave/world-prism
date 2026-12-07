@@ -1,0 +1,12 @@
+{
+  "body": {
+    "error": {
+      "code": "version-conflict",
+      "detailsArtifactRef": null,
+      "retryable": false,
+      "safeMessage": "时钟版本冲突",
+      "traceId": "trc-jxanrvbfj74j"
+    }
+  },
+  "status": 409
+}
