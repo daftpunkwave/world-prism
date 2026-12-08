@@ -176,7 +176,6 @@ public sealed partial class TeamActor : Node3D
         var t = segment > 0 ? (distance - cumulative[index - 1]) / segment : 0f;
         return (route[index - 1].Lerp(route[index], t), route[index] - route[index - 1]);
     }
-
 }
 
 /// <summary>派系旗随风摆动，减少动效时由宿主暂停处理节点即可停止。</summary>

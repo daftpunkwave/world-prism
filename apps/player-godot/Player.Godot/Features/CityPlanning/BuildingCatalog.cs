@@ -25,7 +25,6 @@ public static class BuildingCatalog
     private const string B = "res://Assets/buildings/";
 
     /// <summary>没有模型的建筑：按文档格数估算占地，四边各留 0.75 米。</summary>
-
     public static IReadOnlyList<BuildingType> All { get; } =
     [
         new("housing", BuildingCategory.Housing, 2, 1, new(12.5f, 6.5f), ["inner", "outer"], 20, 4, 3, B + "housing/bld.housing-a.t1.lod0.glb", 6.8f),

@@ -54,7 +54,7 @@ public static class LiveWorkflowSuite
         var teamId = team!.TeamId;
         var from = projection.Stockpiles.First(item => item.Delegation is not null);
         var to = projection.Stockpiles.First(item => item.NodeId != from.NodeId && projection.Map.Roads.Any(road => road.Status == RoadStatus.Open
-            && (road.FromNodeId == from.NodeId && road.ToNodeId == item.NodeId || road.ToNodeId == from.NodeId && road.FromNodeId == item.NodeId)));
+            && ((road.FromNodeId == from.NodeId && road.ToNodeId == item.NodeId) || (road.ToNodeId == from.NodeId && road.FromNodeId == item.NodeId))));
         await Accepted(session, new DispatchTaskIntent(TaskType.Transport, teamId,
             new TaskParamsView(FromStockpileId: from.StockpileId, ToStockpileId: to.StockpileId, Cargo: new ResourceAmounts(1, 0, 0)), null, 3), "transport dispatch");
         await Wait(() => session.Store.Current!.Projection.Tasks.Any(task => task.Kind == TaskKind.Own && task.TeamId == teamId), "task projection");

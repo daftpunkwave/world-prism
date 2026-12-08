@@ -22,12 +22,13 @@ afterEach(async () => {
   if (failures.length > 0) throw new AggregateError(failures, "原生联调宿主清理失败");
 });
 
-async function create(dataDir?: string) {
+async function create(dataDir?: string, readLimit?: number) {
   const directory = dataDir ?? mkdtempSync(join(tmpdir(), "world-prism-native-test-"));
   if (dataDir === undefined) dirs.push(directory);
   const host = await startHost({ dataDir: directory, assemblyRef: "local-slg-test-v1",
     modelLayoutRef: "deterministic-model-layout-v1", rosterRef: "standard-15",
-    playerClient: "godot", playerToken: "native-player-test", consoleToken: "native-console-test" });
+    playerClient: "godot", playerToken: "native-player-test", consoleToken: "native-console-test",
+    ...(readLimit === undefined ? {} : { rateLimits: { read: readLimit } }) });
   hosts.push(host);
   return { host, directory };
 }
@@ -93,6 +94,18 @@ describe("原生玩家和服务端", () => {
       headers: { authorization: `Bearer ${consoleToken}`, "x-active-role": "operator", origin: "http://127.0.0.1:3000" } });
     expect(health.statusCode).toBe(200);
     expect(health.json<{ playerClient: string }>().playerClient).toBe("godot");
+  });
+
+  it("运营查询默认受统一主体读取配额保护，超限返回 429 且不改变世界", async () => {
+    const { host } = await create(undefined, 2);
+    const token = await login(host);
+    const before = footprint(host);
+    expect((await query(host, token, "op-000000000009")).statusCode).toBe(404);
+    expect((await query(host, token, "op-000000000009")).statusCode).toBe(404);
+    const limited = await query(host, token, "op-000000000009");
+    expect(limited.statusCode).toBe(429);
+    expect(limited.json()).toMatchObject({ error: { code: "budget-exhausted", retryable: true } });
+    expect(footprint(host)).toEqual(before);
   });
 
   it("玩家核对暂停和快照结果只读取原记录，不重放或再次写入", async () => {

@@ -342,7 +342,7 @@ public sealed partial class DialoguePanelProvider : IClientProvider
             return;
         }
         foreach (var line in value.Lines) Add(line);
-        if (replaceExhaustion || before is null && _lines.Count == value.Lines.Count) _historyExhausted = value.Lines.Count < PageSize;
+        if (replaceExhaustion || (before is null && _lines.Count == value.Lines.Count)) _historyExhausted = value.Lines.Count < PageSize;
         if (value.Lines.Count > 0 && value.Lines[^1].SpeakerId == _target && _status.Text == _text.T("action.submitted")) SetStatus(string.Empty);
         Render();
     }

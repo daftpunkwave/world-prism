@@ -142,5 +142,4 @@ public sealed class TasksTab(SidebarContext context) : SidebarTab(context)
         Context.Selection.Select(new SelectionTarget(SelectionKind.Team, teamId));
         if (Context.Scene.ActorPosition(new SelectionTarget(SelectionKind.Team, teamId)) is { } position) Context.Camera.FocusOn(position, 60f);
     }
-
 }

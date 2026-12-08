@@ -16,6 +16,12 @@ describe("原生完整日志门禁", () => {
     expect(hasNativeEngineErrors(log)).toBe(true);
   });
 
+  it("大型重复警告按行判定，仍能保留真正泄漏", () => {
+    const repeated = "WARNING:".repeat(100_000);
+    expect(hasNativeEngineErrors(repeated)).toBe(false);
+    expect(hasNativeEngineErrors(repeated + "\nWARNING: 1 RID was leaked")).toBe(true);
+  });
+
   it("不把正常诊断或普通警告当成引擎错误", () => {
     expect(hasNativeEngineErrors("[smoke] PASS\n[benchmark] frames=300\nWARNING: optional setting unavailable")).toBe(false);
   });

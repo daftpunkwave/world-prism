@@ -27,7 +27,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+    return Object.fromEntries(Object.keys(value).sort((left, right) => left < right ? -1 : left > right ? 1 : 0).map((key) => [key, canonical(value[key])]));
   }
   return value;
 }
@@ -75,7 +75,9 @@ function recordHttp(label, request, response) {
 async function openStream() {
   const ticket = await player.post("/streams/ticket", {});
   writeFixture("http-stream-ticket.json", { status: ticket.status, body: { ...ticket.body, ticket: "<redacted>" } });
-  socket = new WebSocket(`ws://127.0.0.1:3000/api/v1/streams?ticket=${encodeURIComponent(ticket.body.ticket)}`);
+  const streamUrl = new URL("ws://127.0.0.1:3000/api/v1/streams");
+  streamUrl.searchParams.set("ticket", ticket.body.ticket);
+  socket = new WebSocket(streamUrl);
   socket.onmessage = (event) => {
     const frame = JSON.parse(event.data);
     frames.push({ atMs: Date.now() - startedAt, frame });
@@ -91,7 +93,7 @@ async function command(type, payload) {
   const envelope = { commandId: runtimeId("cmd"), type, schemaVersion: 1, payload };
   const result = await player.post("/commands", envelope);
   recordHttp(`command:${type}`, envelope, result);
-  console.log(`${type} -> ${result.body.commandStatus ?? result.status} ${result.body.reasonCode ?? ""}`);
+  console.log(JSON.stringify({ commandType: type, status: result.status, commandStatus: result.body.commandStatus, reasonCode: result.body.reasonCode }));
   return result;
 }
 
@@ -123,7 +125,7 @@ async function runTo(targetTick) {
     await sleep(2000);
     clock = await currentClock();
   }
-  console.log(`tick ${clock.worldTick}`);
+  console.log(JSON.stringify({ worldTick: clock.worldTick }));
   return clock;
 }
 

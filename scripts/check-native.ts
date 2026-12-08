@@ -16,9 +16,11 @@ import { projectRoot, terminateProcess } from "./processes";
 const nativeRoot = resolve(projectRoot, "apps/player-godot");
 const godotRoot = join(nativeRoot, "Player.Godot");
 const verification = join(nativeRoot, "Player.Verification/Player.Verification.csproj");
-const engineError = /(?:^|\n)(?:ERROR:|SCRIPT ERROR:)|(?:WARNING:.*leaked)|resources still in use|RID allocations/;
-
-export function hasNativeEngineErrors(output: string): boolean { return engineError.test(output); }
+export function hasNativeEngineErrors(output: string): boolean {
+  return output.split(/\r?\n/u).some((line) => line.startsWith("ERROR:") || line.startsWith("SCRIPT ERROR:")
+    || (line.startsWith("WARNING:") && line.includes("leaked"))
+    || line.includes("resources still in use") || line.includes("RID allocations"));
+}
 
 interface CheckStep {
   readonly name: string;
