@@ -24,7 +24,7 @@ _GRIDS: dict | None = None
 
 def signature() -> str:
     data = (_HERE / "world_layout.py").read_bytes() + (_HERE / "world_erosion.py").read_bytes()
-    return hashlib.sha1(data).hexdigest()[:12]
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 def _bilinear(grid: np.ndarray, fx: np.ndarray, fy: np.ndarray) -> np.ndarray:

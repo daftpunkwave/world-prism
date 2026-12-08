@@ -47,10 +47,12 @@ def at(x: float, y: float, z: float = 0.0, yaw: float = 0.0) -> Matrix:
 def faceted(p: Piece):
     """块内新建的硬表面基元改为自带削角（不倒角），用于调用共享套件时省面。"""
     before = set(p.bm.faces)
-    yield
-    for f in p.bm.faces:
-        if f not in before and f[p.soft] == 0:
-            f[p.soft] = FACETED
+    try:
+        yield
+    finally:
+        for f in p.bm.faces:
+            if f not in before and f[p.soft] == 0:
+                f[p.soft] = FACETED
 
 
 def solid(p: Piece, ring_a, ring_b, slot: str, facet: bool = True) -> list:

@@ -202,8 +202,8 @@ def far_tiles() -> list:
             x0, x1, y0, y1 = x_edges[xi], x_edges[xi + 1], y_edges[yi], y_edges[yi + 1]
             if x0 >= wl.TERRAIN_MIN_X and x1 <= wl.TERRAIN_MAX_X and y0 >= wl.TERRAIN_MIN_Y and y1 <= wl.TERRAIN_MAX_Y:
                 continue
-            cc = np.where((xs >= x0 - 0.01) & (xs <= x1 + 0.01))[0]
-            rr = np.where((ys >= y0 - 0.01) & (ys <= y1 + 0.01))[0]
+            cc = np.nonzero((xs >= x0 - 0.01) & (xs <= x1 + 0.01))[0]
+            rr = np.nonzero((ys >= y0 - 0.01) & (ys <= y1 + 0.01))[0]
             sub = (np.ix_(rr, cc))
             tx, ty, tz = gx[sub], gy[sub], gz[sub]
             colors = surface_weights(tx, ty, tz, normals[sub])

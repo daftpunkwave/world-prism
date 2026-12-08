@@ -126,7 +126,7 @@ def render_all(obj, arm, cid: str, out_dir: Path, clips: dict, side_cam_extra: f
     bpy.data.objects.remove(man)
     side = _cam_side("cam_side", lo, hi, 1.1, side_cam_extra)
     for clip, frames in clips.items():
-        count = 8 if clip == "walk" else 8
+        count = 8
         out.append(_strip(obj, arm, cid, out_dir, clip, frames, side, count))
     scene.render.resolution_x, scene.render.resolution_y = 768, 512
     out.append(contact_sheet(out[:4], 2, out_dir / f"{cid}_sheet.png"))

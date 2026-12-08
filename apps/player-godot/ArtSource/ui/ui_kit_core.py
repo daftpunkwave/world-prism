@@ -238,18 +238,18 @@ class Surf:
         self.period = period
         full = period is not None and period[0] == 0 and period[1] == 0
         self.wrap = (bool(full and period[3] == h), bool(full and period[2] == w))
-        self.H, self.W = h * SS, w * SS
-        self.yy, self.xx = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
+        self.height_px, self.width_px = h * SS, w * SS
+        self.yy, self.xx = np.mgrid[0:self.height_px, 0:self.width_px].astype(np.float32)
         self.xx = (self.xx + 0.5) / SS
         self.yy = (self.yy + 0.5) / SS
-        self.height = np.zeros((self.H, self.W), np.float32)
-        self.alpha = np.zeros((self.H, self.W), np.float32)
-        self.albedo = np.zeros((self.H, self.W, 3), np.float32)
-        self.rough = np.full((self.H, self.W), 0.6, np.float32)
-        self.metal = np.zeros((self.H, self.W), np.float32)
-        self.ao = np.ones((self.H, self.W), np.float32)
-        self.emissive = np.zeros((self.H, self.W, 3), np.float32)
-        self.detail = np.zeros((self.H, self.W, 2), np.float32)
+        self.height = np.zeros((self.height_px, self.width_px), np.float32)
+        self.alpha = np.zeros((self.height_px, self.width_px), np.float32)
+        self.albedo = np.zeros((self.height_px, self.width_px, 3), np.float32)
+        self.rough = np.full((self.height_px, self.width_px), 0.6, np.float32)
+        self.metal = np.zeros((self.height_px, self.width_px), np.float32)
+        self.ao = np.ones((self.height_px, self.width_px), np.float32)
+        self.emissive = np.zeros((self.height_px, self.width_px, 3), np.float32)
+        self.detail = np.zeros((self.height_px, self.width_px, 2), np.float32)
         self.shadow_strength = 0.75
 
     def rng(self, salt: int):
@@ -257,18 +257,18 @@ class Surf:
 
     def _field(self, make, native_periodic):
         if self.period is None:
-            return make(self.H, self.W)
+            return make(self.height_px, self.width_px)
         x0, y0, nx, ny = self.period
-        ph = ny * SS if ny else self.H
-        pw = nx * SS if nx else self.W
+        ph = ny * SS if ny else self.height_px
+        pw = nx * SS if nx else self.width_px
         m = make(ph, pw)
         if not native_periodic:
             if nx:
                 m = periodize(m, 1)
             if ny:
                 m = periodize(m, 0)
-        ys = (np.arange(self.H) - (y0 * SS if ny else 0)) % ph
-        xs = (np.arange(self.W) - (x0 * SS if nx else 0)) % pw
+        ys = (np.arange(self.height_px) - (y0 * SS if ny else 0)) % ph
+        xs = (np.arange(self.width_px) - (x0 * SS if nx else 0)) % pw
         return m[ys][:, xs]
 
     def sample(self, source, channel, salt, scale=1.0, scale_y=None, post=None, accept=None):
@@ -319,7 +319,7 @@ class Surf:
         hp = np.pad(self.height, pad, mode="edge")
         for k in range(1, steps + 1):
             sx, sy = int(round(k * dx)), int(round(k * dy))
-            shifted = hp[pad + sy:pad + sy + self.H, pad + sx:pad + sx + self.W]
+            shifted = hp[pad + sy:pad + sy + self.height_px, pad + sx:pad + sx + self.width_px]
             occ = np.maximum(occ, shifted - self.height - (k / SS) * rise)
         return 1 - self.shadow_strength * np.clip(occ / soft, 0, 1)
 

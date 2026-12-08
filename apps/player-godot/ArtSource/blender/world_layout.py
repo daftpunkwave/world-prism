@@ -427,7 +427,7 @@ _GRID: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None
 def _layout_signature() -> str:
     here = Path(__file__).parent
     source = Path(__file__).read_bytes() + (here / "world_erosion.py").read_bytes() + (here / "world_biomes.py").read_bytes()
-    return hashlib.sha1(source).hexdigest()[:12]
+    return hashlib.sha256(source).hexdigest()[:12]
 
 
 def height_grid() -> tuple[np.ndarray, np.ndarray, np.ndarray]:

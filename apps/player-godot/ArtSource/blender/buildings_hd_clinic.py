@@ -65,8 +65,9 @@ def _openings():
         return Opening(o, w, 0.7, 1.85)
 
     bay = [1.3 + 1.9 * k for k in range(7)]
-    south = ([win(o) for o in bay if o != 7.0] + [Opening(7.0, 1.7, 0.0, 2.55, "door")],
-             [Opening(1.3, 0.9, 0.95, 1.5)] + [up(o) for o in bay[1:] if o != 7.0])
+    # 第四跨是门道；计算出的 1.3 + 1.9 * 3 并不精确等于 7.0，按序号选择而非比较浮点坐标。
+    south = ([win(o) for index, o in enumerate(bay) if index != 3] + [Opening(7.0, 1.7, 0.0, 2.55, "door")],
+             [Opening(1.3, 0.9, 0.95, 1.5)] + [up(o) for index, o in enumerate(bay[1:], 1) if index != 3])
     east = ([Opening(2.2, 1.2, 0.0, 2.3, "door"), win(5.4)], [up(1.8), up(3.7), up(5.6)])
     north = ([win(1.3), win(3.2), Opening(5.1, 1.2, 0.0, 2.3, "door"), win(7.0)], [up(o) for o in bay])
     west = ([win(1.9), win(4.4)], [up(1.9), up(4.1), Opening(6.3, 0.9, 0.95, 1.5)])

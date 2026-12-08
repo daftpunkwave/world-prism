@@ -21,12 +21,26 @@ ART_SOURCE_DIR = PIPELINE_DIR.parent
 DOWNLOAD_DIR = ART_SOURCE_DIR / "downloads"
 
 
+def require_https(url: str) -> None:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+        raise ValueError("asset downloads require HTTPS without credentials")
+
+
+class HttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, file, code, message, headers, new_url):
+        require_https(new_url)
+        return super().redirect_request(request, file, code, message, headers, new_url)
+
+
 def http_get(url: str, user_agent: str, attempts: int = 3) -> bytes:
+    require_https(url)
+    opener = urllib.request.build_opener(HttpsRedirectHandler())
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": user_agent})
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with opener.open(request, timeout=120) as response:
                 return response.read()
         except Exception as error:  # 网络抖动时按次数重试，最终失败再抛出
             last_error = error

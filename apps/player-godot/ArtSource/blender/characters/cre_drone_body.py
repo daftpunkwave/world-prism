@@ -22,8 +22,8 @@ from cre_core import TAU, faces, taper_tube, verts
 
 C = hex_lin
 CYAN = (0.21, 0.81, 1.0)
-PAL = dict(shell=C("CDD1D3"), shell_b=C("C3C8CB"), seam=C("2E3338"), band=C("5C6A78"), alloy=C("2A2D31"),
-           metal=C("6A7078"), lens=C("0D1418"), rim=C("3A4048"))
+PAL = {"shell": C("CDD1D3"), "shell_b": C("C3C8CB"), "seam": C("2E3338"), "band": C("5C6A78"), "alloy": C("2A2D31"),
+       "metal": C("6A7078"), "lens": C("0D1418"), "rim": C("3A4048")}
 HULL_Z = 1.8
 DUCT_Z = 1.84
 DUCTS = {"F.L": Vector((0.585, -0.22, DUCT_Z)), "F.R": Vector((-0.585, -0.22, DUCT_Z)), "B": Vector((0.0, 0.74, DUCT_Z))}
