@@ -182,6 +182,8 @@ public static partial class ArchitectureSuite
         var props = File.ReadAllText(Path.Combine(Root(), "Directory.Build.props"));
         Assert.True(props.Contains("<RuntimeIdentifier>win-x64</RuntimeIdentifier>") && props.Contains("<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>")
                     && props.Contains("RestoreLockedMode"), "Directory.Build.props pins RID and locked restore");
+        Assert.True(props.Contains("<RestorePackagesPath>$(MSBuildThisFileDirectory)artifacts/nuget-packages</RestorePackagesPath>"),
+                    "package cache is isolated from editor-injected global packages");
         foreach (var project in AllowedProjectReferences.Keys)
             Assert.True(File.Exists(Path.Combine(Root(), project, "packages.lock.json")), project + " has packages.lock.json");
         var godot = XDocument.Load(Path.Combine(Root(), "Player.Godot", "Player.Godot.csproj"));

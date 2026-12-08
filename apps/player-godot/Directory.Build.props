@@ -8,6 +8,8 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <!-- Godot 只从 .godot/mono/temp/bin/<Configuration>/ 加载程序集：固定 RID 时不得再追加 win-x64 子目录，否则脚本类全部找不到。 -->
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- 项目内缓存只从 NuGet.Config 的唯一公共源还原，避免复用编辑器附带的同版本未签名包。 -->
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)artifacts/nuget-packages</RestorePackagesPath>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <RestoreLockedMode Condition="'$(RestoreLockedMode)' == ''">true</RestoreLockedMode>
     <Nullable>enable</Nullable>

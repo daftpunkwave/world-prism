@@ -5,7 +5,7 @@
 ## 工具链与启动
 
 - Windows x64；Godot `4.7.2-stable` .NET 编辑器与同版本 .NET 导出模板。
-- .NET SDK `11.0.100`，目标 `net11.0`，`global.json` 禁止自动换版。
+- .NET SDK `11.0.100`，目标 `net11.0`，`global.json` 禁止自动换版。包还原缓存位于本工程 `artifacts/nuget-packages/`，唯一源仍为 `nuget.org`；锁文件使用官方签名包，不能复用编辑器附带的同版本未签名包哈希。
 - Node 与 pnpm 版本见仓库根 `package.json`；Windows CI 使用 Node `26.13.1`。
 - 环境变量 `WORLD_PRISM_GODOT` 指向本机 Godot 的 `_console.exe`。不使用远程调试或远端文件系统。
 
