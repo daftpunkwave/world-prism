@@ -176,7 +176,11 @@ describe("确定性模型装配与角色对白", () => {
     }, "cmd-000000000002"));
     expect(proposal.commandStatus).toBe("accepted");
     const agreementId = (proposal.result as { readonly agreementId: string }).agreementId;
-    const proposalTurn = await turnFor(host, proposal.acceptedEventIds[0]!);
+    const proposalEventId = proposal.acceptedEventIds[0];
+    if (proposalEventId === undefined) {
+      throw new Error("Accepted agreement proposal has no event ID");
+    }
+    const proposalTurn = await turnFor(host, proposalEventId);
     expect(proposalTurn).toMatchObject({ status: "completed" });
     host.storage.transact((tx) => {
       const clock = tx.branch(host.branchId).table("clock");
@@ -190,8 +194,10 @@ describe("确定性模型装配与角色对白", () => {
         const turnId = source?.["consumed_by_turn_id"];
         return typeof turnId === "string" ? tx.rows("turn_runs").get({ turn_id: turnId }) : null;
       });
-      expect(result?.["ended_at"]).toEqual(expect.any(String));
-      return result!;
+      if (result === null || result === undefined || typeof result["ended_at"] !== "string") {
+        throw new Error("Patrol turn has not completed");
+      }
+      return result;
     }, { timeout: 8_000, interval: 20 });
     expect(patrol).toMatchObject({ status: "completed" });
     const [decision] = requests(host, String(patrol["turn_id"]));
