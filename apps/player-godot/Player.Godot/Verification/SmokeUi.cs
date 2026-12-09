@@ -23,77 +23,70 @@ public sealed partial class Smoke
     /// <summary>界面评审镜头：HUD 与六个页签、对话、各类面板、设置、存档与提醒栈；面板之间用关闭动作复位。</summary>
     private void QueueUiShots(ICameraPort camera, IWorldStage stage)
     {
-        T? Shell<T>(string id) where T : class => _host.ShellCapabilities?.TryGet(id, out var instance) == true ? instance as T : null;
-        T? Sess<T>(string id) where T : class => _host.SessionCapabilities?.TryGet(id, out var instance) == true ? instance as T : null;
-        // 直接移除已挂载的模态（不经输入事件，避免关闭事件晚一帧把新打开的面板一并关掉）。
-        void CloseModals()
-        {
-            // 模态层的槽根节点本身也叫 Modal：只移除挂在槽根下的面板。
-            foreach (var node in _host.FindChildren("Modal", "Control", true, false))
-            {
-                if (node.GetParent() is not { Name: var parent } || parent != "Modal") continue;
-                node.GetParent().RemoveChild(node);
-                node.QueueFree();
-            }
-        }
-        void Tab(string key)
-        {
-            if (_host.FindChild("Tab_" + key.Replace('.', '_'), true, false) is Button button)
-            {
-                button.ButtonPressed = true;
-                button.EmitSignal(BaseButton.SignalName.Pressed);
-            }
-        }
+        QueueUiOverviewShots(camera, stage);
+        QueueUiPlanningShots(camera, stage);
+        QueueUiToastShot();
+        QueueUiHotkeyShots(camera, stage);
+        QueueUiDispatchShots();
+        QueueUiAgreementShots();
+    }
+
+    private void QueueUiOverviewShots(ICameraPort camera, IWorldStage stage)
+    {
         _shots.Enqueue(("u01-hud-people", () => camera.FocusOn(stage.Sites["grayharbor"].Focus, 170f), 180));
         _shots.Enqueue(("u02-dialogue", () =>
         {
-            var selection = Sess<ISelectionPort>(CapabilityIds.Selection);
+            var selection = SessionCapability<ISelectionPort>(CapabilityIds.Selection);
             selection?.Select(new SelectionTarget(SelectionKind.Character, "human-independent"));
             selection?.OpenConversation("human-independent");
         }, 160));
         _shots.Enqueue(("u03-sites", () =>
         {
-            var selection = Sess<ISelectionPort>(CapabilityIds.Selection);
+            var selection = SessionCapability<ISelectionPort>(CapabilityIds.Selection);
             selection?.OpenConversation(null);
             selection?.Select(new SelectionTarget(SelectionKind.Node, "pass"));
             camera.FocusOn(stage.Sites["pass"].Focus, stage.Sites["pass"].HitRadius * 2.4f);
         }, 160));
-        _shots.Enqueue(("u04-tasks", () => Tab("sidebar.tasks"), 60));
-        _shots.Enqueue(("u05-agreements", () => Tab("sidebar.agreements"), 60));
-        _shots.Enqueue(("u06-notebook", () => Tab("sidebar.notebook"), 60));
-        _shots.Enqueue(("u07-inbox", () => Tab("sidebar.inbox"), 60));
+        _shots.Enqueue(("u04-tasks", () => SelectUiTab("sidebar.tasks"), 60));
+        _shots.Enqueue(("u05-agreements", () => SelectUiTab("sidebar.agreements"), 60));
+        _shots.Enqueue(("u06-notebook", () => SelectUiTab("sidebar.notebook"), 60));
+        _shots.Enqueue(("u07-inbox", () => SelectUiTab("sidebar.inbox"), 60));
         _shots.Enqueue(("u08-dispatch", () =>
         {
             // 世界提示已经显示、鼠标不再移动：打开弹窗后仍须自动清掉，不能压在表单上方。
             if (_host.FindChild("HoverTip", true, false) is HoverTip tip)
                 tip.Show(new SelectionTarget(SelectionKind.Node, "pass"), new Vector2(300, 360));
-            Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenDispatch(null, "orchard");
+            SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenDispatch(null, "orchard");
         }, 70));
         _shots.Enqueue(("u09-agreement", () =>
         {
             // 焦点困住（game-ui-ux）：上一张派遣弹窗打开期间，焦点应在弹窗内、侧栏页签不可聚焦也不收鼠标。
             CheckFocusTrap();
-            Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenAgreement("species-flora");
+            SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenAgreement("species-flora");
         }, 70));
-        _shots.Enqueue(("u10-watergate", () => Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenWatergate(), 70));
-        _shots.Enqueue(("u11-broadcast", () => Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenBroadcast(), 70));
+        _shots.Enqueue(("u10-watergate", () => SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenWatergate(), 70));
+        _shots.Enqueue(("u11-broadcast", () => SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenBroadcast(), 70));
         _shots.Enqueue(("u12-settings", () =>
         {
-            CloseModals();
-            Shell<ISettingsUi>(CapabilityIds.Settings)?.Open();
+            CloseUiModals();
+            ShellCapability<ISettingsUi>(CapabilityIds.Settings)?.Open();
         }, 70));
         _shots.Enqueue(("u13-saveload", () =>
         {
-            CloseModals();
-            Sess<ICampaignOperationsUi>(CapabilityIds.CampaignOperations)?.OpenSaveLoad();
+            CloseUiModals();
+            SessionCapability<ICampaignOperationsUi>(CapabilityIds.CampaignOperations)?.OpenSaveLoad();
         }, 90));
+    }
+
+    private void QueueUiPlanningShots(ICameraPort camera, IWorldStage stage)
+    {
         // 自由摆放：在边环一块空置公地上沿外环街成排放三座居所（贴街 + 对齐邻屋），再试一次重叠摆放（应被拒绝），
         // 最后把光标停在第四个位置上截图（显示幽灵、足迹、吸附街边与光标小签）。
         CityPlot? demoPlot = null;
         _shots.Enqueue(("u15a-planning-row", () =>
         {
-            CloseModals();
-            if (Sess<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || stage.City is not { } city) return;
+            CloseUiModals();
+            if (SessionCapability<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || stage.City is not { } city) return;
             demoPlot = city.Plots.First(p => p.Id == "plot-edge-1");
             planning.SetActive(true);
             planning.ChooseBuilding("housing");
@@ -103,7 +96,7 @@ public sealed partial class Smoke
             for (var i = 0; i < steps.Length; i++)
             {
                 var t = steps[i];
-                GetTree().CreateTimer(0.6 + i * 0.5).Timeout += () =>
+                GetTree().CreateTimer(0.6 + (i * 0.5)).Timeout += () =>
                 {
                     planning.SetCursorOverride(demoPlot.PointAt(t, 0.9f));
                     GetTree().CreateTimer(0.25).Timeout += () => { if (planning.ConfirmPlacement()) placed++; };
@@ -124,7 +117,7 @@ public sealed partial class Smoke
         // 成排拖放：沿内环街边一次放下一整排居所（整排一个批次），再拆掉其中一座；最后预览热站的热级覆盖（相邻地块染暖）。
         _shots.Enqueue(("u15b-planning-drag", () =>
         {
-            if (Sess<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || demoPlot is null) return;
+            if (SessionCapability<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || demoPlot is null) return;
             planning.ChooseBuilding("housing");
             var row = planning.PlaceRow(demoPlot.PointAt(0.12f, 0.1f), demoPlot.PointAt(0.88f, 0.1f));
             if (row < 3) Fail($"drag row placed {row} (expected ≥ 3)");
@@ -136,44 +129,47 @@ public sealed partial class Smoke
         }, 120));
         _shots.Enqueue(("u15-planning", () =>
         {
-            if (Sess<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || demoPlot is null) return;
+            if (SessionCapability<ICityPlanningUi>(CapabilityIds.CityPlanning) is not { } planning || demoPlot is null) return;
             planning.ChooseBuilding("clinic");
             planning.SetCursorOverride(demoPlot.PointAt(0.7f, 0.35f));
         }, 90));
+    }
+
+    private void QueueUiToastShot()
+    {
         _shots.Enqueue(("u14-toasts", () =>
         {
-            CloseModals();
-            if (Sess<ICityPlanningUi>(CapabilityIds.CityPlanning) is { } planningUi)
+            CloseUiModals();
+            if (SessionCapability<ICityPlanningUi>(CapabilityIds.CityPlanning) is { } planningUi)
             {
                 planningUi.SetCursorOverride(null);
                 planningUi.SetActive(false);
             }
-            Tab("sidebar.people");
-            var notifications = Shell<INotificationPort>(CapabilityIds.Notifications);
+            SelectUiTab("sidebar.people");
+            var notifications = ShellCapability<INotificationPort>(CapabilityIds.Notifications);
             notifications?.Show(ToastLevel.Info, "岑雁 回话", "隘口主路这几天能保持开放吗？公社可以出护送。", () => { });
             notifications?.Show(ToastLevel.Success, "服务端已受理", "已提交，等待同步");
             notifications?.Show(ToastLevel.Warning, "即将到期", "果园与水闸的轮灌协议还剩 11 小时到期。");
         }, 50));
+    }
+
+    private void QueueUiHotkeyShots(ICameraPort camera, IWorldStage stage)
+    {
         // 热键与收起：模拟按键事件走真实输入路径（HotkeyListener → 各功能），验证 ` 收起侧栏、M 地图模式、5 号页签。
-        void Press(Key key)
-        {
-            foreach (var pressed in new[] { true, false })
-                Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = key, Keycode = key, Pressed = pressed });
-        }
         _shots.Enqueue(("u16-collapsed-heatmap", () =>
         {
             camera.FocusOn(stage.City?.Center ?? Vector3.Zero, 520f);
-            Press(Key.Quoteleft);
-            Press(Key.M);
-            Press(Key.M);
+            PressUiKey(Key.Quoteleft);
+            PressUiKey(Key.M);
+            PressUiKey(Key.M);
         }, 150));
         _shots.Enqueue(("u17-hotkey-tab", () =>
         {
             // 收起态与热区图例应已生效（上一步的按键已在之前的帧里派发）。
             if (_host.FindChild("SidebarRail", true, false) is Control { Visible: false }) Fail("` did not collapse the sidebar");
             if (_host.FindChild("MapModeLegend", true, false) is Control { Visible: false }) Fail("M did not switch to a map mode");
-            Press(Key.M);
-            Press(Key.Key5);
+            PressUiKey(Key.M);
+            PressUiKey(Key.Key5);
             // 输入事件在下一帧才派发：延后检查。
             GetTree().CreateTimer(0.4).Timeout += () =>
             {
@@ -181,11 +177,15 @@ public sealed partial class Smoke
                 if (_host.FindChild("MapModeLegend", true, false) is Control { Visible: true }) Fail("map mode did not cycle back to neutral");
             };
         }, 60));
+    }
+
+    private void QueueUiDispatchShots()
+    {
         // 放弃改动确认：打开派遣表单，改一个字段，按 Esc 一次——表单应保留并在脚部提示“再按一次放弃”；再按一次才关闭。
         // 同时验证 F6 区域轮转把焦点移进界面、地点页的道路与库存表、派遣表单的路程与风险区。
         _shots.Enqueue(("u18-dispatch-route", () =>
         {
-            Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenDispatch(null, "orchard");
+            SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenDispatch(null, "orchard");
             GetTree().CreateTimer(0.5).Timeout += () =>
             {
                 if (_host.FindChild("Modal", true, false) is not Control modal) return;
@@ -223,21 +223,25 @@ public sealed partial class Smoke
                 && (tab.GetFocusModeWithOverride() == Control.FocusModeEnum.None || tab.GetMouseFilterWithOverride() == Control.MouseFilterEnum.Ignore))
                 Fail("focus trap: sidebar did not become interactive again after the modals closed");
             ReportAudio();
-            var selection = Sess<ISelectionPort>(CapabilityIds.Selection);
+            var selection = SessionCapability<ISelectionPort>(CapabilityIds.Selection);
             selection?.Select(new SelectionTarget(SelectionKind.Node, "grayharbor"));
-            Tab("sidebar.sites");
+            SelectUiTab("sidebar.sites");
         }, 70));
+    }
+
+    private void QueueUiAgreementShots()
+    {
         _shots.Enqueue(("u21-keyboard-scroll", () =>
         {
             CheckTabSelection("sites");
-            CloseModals();
-            Sess<IActionLauncher>(CapabilityIds.Actions)?.OpenAgreement("species-flora");
+            CloseUiModals();
+            SessionCapability<IActionLauncher>(CapabilityIds.Actions)?.OpenAgreement("species-flora");
             GetTree().CreateTimer(0.4).Timeout += () =>
             {
                 if (ActiveModal() is not { } modal) { Fail("keyboard scroll: modal missing"); return; }
                 var body = ModalFrame.Body(modal);
                 var add = body.FindChildren("*", "Button", true, false).OfType<Button>()
-                    .First(button => button.Text == Shell<ILocalizer>(CapabilityIds.Localization)!.T("action.agreement.add_term"));
+                    .First(button => button.Text == ShellCapability<ILocalizer>(CapabilityIds.Localization)!.T("action.agreement.add_term"));
                 for (var i = 0; i < 3; i++) add.EmitSignal(BaseButton.SignalName.Pressed);
                 GetTree().CreateTimer(0.25).Timeout += () =>
                 {
@@ -277,6 +281,37 @@ public sealed partial class Smoke
                 CheckSidebarReadingPosition();
             };
         }, 80));
+    }
+
+    private T? ShellCapability<T>(string id) where T : class =>
+        _host.ShellCapabilities?.TryGet(id, out var instance) == true ? instance as T : null;
+
+    private T? SessionCapability<T>(string id) where T : class =>
+        _host.SessionCapabilities?.TryGet(id, out var instance) == true ? instance as T : null;
+
+    // 直接移除已挂载的模态，避免关闭事件晚一帧把新打开的面板一并关掉。
+    private void CloseUiModals()
+    {
+        // 模态层的槽根节点本身也叫 Modal：只移除挂在槽根下的面板。
+        foreach (var node in _host.FindChildren("Modal", "Control", true, false))
+        {
+            if (node.GetParent() is not { Name: var parent } || parent != "Modal") continue;
+            node.GetParent().RemoveChild(node);
+            node.QueueFree();
+        }
+    }
+
+    private void SelectUiTab(string key)
+    {
+        if (_host.FindChild("Tab_" + key.Replace('.', '_'), true, false) is not Button button) return;
+        button.ButtonPressed = true;
+        button.EmitSignal(BaseButton.SignalName.Pressed);
+    }
+
+    private void PressUiKey(Key key)
+    {
+        foreach (var pressed in new[] { true, false })
+            Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = key, Keycode = key, Pressed = pressed });
     }
 
     private Control? ActiveModal() => _host.FindChildren("Modal", "Control", true, false).OfType<Control>()

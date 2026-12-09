@@ -25,105 +25,135 @@ public sealed partial class Smoke
             return;
         }
         var character = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--character=", StringComparison.Ordinal))?["--character=".Length..];
-        if (character is not null)
+        if (TryQueueCharacterShots(camera, stage, character)) return;
+        if (TryQueueRequestedShots(camera, stage)) return;
+        QueueDefaultShots(camera, stage, nodes);
+    }
+
+    private bool TryQueueCharacterShots(ICameraPort camera, IWorldStage stage, string? character)
+    {
+        if (character is null) return false;
+        void ReviewCharacter(bool rear)
         {
-            void ReviewCharacter(bool rear)
+            if (_host.SessionCapabilities?.TryGet(CapabilityIds.ScenePresentation, out var instance) != true || instance is not IScenePresentation scene
+                || scene.ActorPosition(new SelectionTarget(SelectionKind.Character, character)) is not { } position)
             {
-                if (_host.SessionCapabilities?.TryGet(CapabilityIds.ScenePresentation, out var instance) != true || instance is not IScenePresentation scene
-                    || scene.ActorPosition(new SelectionTarget(SelectionKind.Character, character)) is not { } position)
-                {
-                    Fail("character review: actor missing " + character);
-                    return;
-                }
-                var pick = _host.FindChildren("Pick", "StaticBody3D", true, false).OfType<StaticBody3D>()
-                    .FirstOrDefault(node => node.HasMeta(PickMeta.AgentId) && node.GetMeta(PickMeta.AgentId).AsString() == character);
-                if (pick?.GetParent() is not Node3D actor) { Fail("character review: pick root missing"); return; }
-                foreach (var layer in stage.Root.GetTree().Root.FindChildren("*", "CanvasLayer", true, false)) ((CanvasLayer)layer).Visible = false;
-                // 玩家镜头有 28 米缩放下限：评审模式暂时停掉轨道驱动，直接给相机近景机位，不改变正式镜头约束。
-                camera.Camera.GetParent().SetProcess(false);
-                camera.Camera.Attributes = null;
-                camera.Camera.HOffset = 0;
-                camera.Camera.VOffset = 0;
-                var basis = actor.GlobalTransform.Basis;
-                var target = position + Vector3.Up * 1.15f;
-                camera.Camera.GlobalPosition = target + basis.X * (rear ? 2.6f : -2.6f) + basis.Z * (rear ? -4.2f : 4.2f) + Vector3.Up * 1.1f;
-                camera.Camera.LookAt(target, Vector3.Up);
+                Fail("character review: actor missing " + character);
+                return;
             }
-            _shots.Enqueue(("C-" + character + "-front", () => ReviewCharacter(false), 120));
-            _shots.Enqueue(("C-" + character + "-back", () => ReviewCharacter(true), 100));
-            return;
+            var pick = _host.FindChildren("Pick", "StaticBody3D", true, false).OfType<StaticBody3D>()
+                .FirstOrDefault(node => node.HasMeta(PickMeta.AgentId) && node.GetMeta(PickMeta.AgentId).AsString() == character);
+            if (pick?.GetParent() is not Node3D actor) { Fail("character review: pick root missing"); return; }
+            foreach (var layer in stage.Root.GetTree().Root.FindChildren("*", "CanvasLayer", true, false)) ((CanvasLayer)layer).Visible = false;
+            // 玩家镜头有 28 米缩放下限：评审模式暂时停掉轨道驱动，直接给相机近景机位，不改变正式镜头约束。
+            camera.Camera.GetParent().SetProcess(false);
+            camera.Camera.Attributes = null;
+            camera.Camera.HOffset = 0;
+            camera.Camera.VOffset = 0;
+            var basis = actor.GlobalTransform.Basis;
+            var target = position + (Vector3.Up * 1.15f);
+            camera.Camera.GlobalPosition = target + (basis.X * (rear ? 2.6f : -2.6f)) + basis.Z * (rear ? -4.2f : 4.2f) + Vector3.Up * 1.1f;
+            camera.Camera.LookAt(target, Vector3.Up);
         }
-        if (OS.GetCmdlineUserArgs().Contains("--buildings"))
+        _shots.Enqueue(("C-" + character + "-front", () => ReviewCharacter(false), 120));
+        _shots.Enqueue(("C-" + character + "-back", () => ReviewCharacter(true), 100));
+        return true;
+    }
+
+    private bool TryQueueRequestedShots(ICameraPort camera, IWorldStage stage)
+    {
+        var arguments = OS.GetCmdlineUserArgs();
+        if (arguments.Contains("--buildings"))
         {
             QueueBuildingGallery(camera, stage);
-            return;
+            return true;
         }
-        if (OS.GetCmdlineUserArgs().Contains("--frontier"))
+        if (arguments.Contains("--frontier"))
         {
             QueueFrontierShots(camera, stage);
-            return;
+            return true;
         }
-        if (OS.GetCmdlineUserArgs().Contains("--hd"))
+        if (arguments.Contains("--hd"))
         {
-            // 高精度建筑评审：按城区占地记录找到每类重建建筑的第一座，近景各拍一张（含地标）。
-            string[] assets =
-            [
-                "relay-furnace", "council-hall", "clinic", "canteen", "radio-station", "heat-station", "embassy", "workshop", "greenhouse",
-                "warehouse", "pump-house", "watchtower", "archive", "bld.housing-a.t1", "bld.housing-b.t2",
-            ];
-            foreach (var key in assets)
+            QueueHighDefinitionShots(camera, stage);
+            return true;
+        }
+        if (arguments.Contains("--weather-tour"))
+        {
+            QueueWeatherTour(camera);
+            return true;
+        }
+        if (arguments.Contains("--light"))
+        {
+            QueueLightTour(camera, stage);
+            return true;
+        }
+        return false;
+    }
+
+    private void QueueHighDefinitionShots(ICameraPort camera, IWorldStage stage)
+    {
+        // 高精度建筑评审：按城区占地记录找到每类重建建筑的第一座，近景各拍一张（含地标）。
+        string[] assets =
+        [
+            "relay-furnace", "council-hall", "clinic", "canteen", "radio-station", "heat-station", "embassy", "workshop", "greenhouse",
+            "warehouse", "pump-house", "watchtower", "archive", "bld.housing-a.t1", "bld.housing-b.t2",
+        ];
+        foreach (var key in assets)
+        {
+            _shots.Enqueue(($"HD-{key.Replace("bld.", string.Empty)}", () =>
             {
-                _shots.Enqueue(($"HD-{key.Replace("bld.", string.Empty)}", () =>
-                {
-                    // 评审近景不需要界面：隐藏全部画布层（侧栏的遮挡边距也随之不再把焦点挤偏）。
-                    foreach (var node in stage.Root.GetTree().Root.FindChildren("*", "CanvasLayer", true, false)) ((CanvasLayer)node).Visible = false;
-                    camera.SetObstruction("sidebar", Side.Right, 0);
-                    camera.SetObstruction("hud", Side.Top, 0);
-                    camera.SetObstruction("dialogue", Side.Bottom, 0);
-                    var footprint = stage.City?.Footprints.FirstOrDefault(f => f.Asset.Contains(key, StringComparison.Ordinal));
-                    var center = footprint is null ? Vector3.Zero : new Vector3(footprint.Center.X, 0, footprint.Center.Y);
-                    var reach = footprint is null ? 30f : Math.Max(footprint.Size.X, footprint.Size.Y);
-                    var lift = 4f;
-                    if (key == "relay-furnace") (reach, lift) = (30f, 16f);
-                    if (key is "council-hall" or "radio-station") lift = 9f;
-                    // GroundHeight 会打到建筑碰撞盒（屋顶）：取占地外侧一点的地面高度。
-                    center.Y = stage.GroundHeight(center + new Vector3(reach * 0.5f + 3f, 0, reach * 0.5f + 3f)) + lift;
-                    camera.FocusOn(center, Math.Clamp(reach * 2.6f, 28f, 90f));
-                    GD.Print($"[smoke] hd {key}: {footprint?.Asset ?? "none"} at {center}");
-                }, 150));
-            }
-            _shots.Enqueue(("HD-0-core", () => camera.FocusOn(stage.City?.Center ?? Vector3.Zero, 160f), 120));
-            return;
+                // 评审近景不需要界面：隐藏全部画布层（侧栏的遮挡边距也随之不再把焦点挤偏）。
+                foreach (var node in stage.Root.GetTree().Root.FindChildren("*", "CanvasLayer", true, false)) ((CanvasLayer)node).Visible = false;
+                camera.SetObstruction("sidebar", Side.Right, 0);
+                camera.SetObstruction("hud", Side.Top, 0);
+                camera.SetObstruction("dialogue", Side.Bottom, 0);
+                var footprint = stage.City?.Footprints.FirstOrDefault(f => f.Asset.Contains(key, StringComparison.Ordinal));
+                var center = footprint is null ? Vector3.Zero : new Vector3(footprint.Center.X, 0, footprint.Center.Y);
+                var reach = footprint is null ? 30f : Math.Max(footprint.Size.X, footprint.Size.Y);
+                var lift = 4f;
+                if (key == "relay-furnace") (reach, lift) = (30f, 16f);
+                if (key is "council-hall" or "radio-station") lift = 9f;
+                // GroundHeight 会打到建筑碰撞盒（屋顶）：取占地外侧一点的地面高度。
+                center.Y = stage.GroundHeight(center + new Vector3((reach * 0.5f) + 3f, 0, (reach * 0.5f) + 3f)) + lift;
+                camera.FocusOn(center, Math.Clamp(reach * 2.6f, 28f, 90f));
+                GD.Print($"[smoke] hd {key}: {footprint?.Asset ?? "none"} at {center}");
+            }, 150));
         }
-        if (OS.GetCmdlineUserArgs().Contains("--weather-tour"))
+        _shots.Enqueue(("HD-0-core", () => camera.FocusOn(stage.City?.Center ?? Vector3.Zero, 160f), 120));
+    }
+
+    private void QueueWeatherTour(ICameraPort camera)
+    {
+        // 天气评审：六种天气各拍全城与街区两个机位（固定天气，等平滑过渡完成后再拍）。
+        foreach (var kind in Enum.GetValues<WeatherKind>())
         {
-            // 天气评审：六种天气各拍全城与街区两个机位（固定天气，等平滑过渡完成后再拍）。
-            foreach (var kind in Enum.GetValues<WeatherKind>())
+            var name = WorldPrism.Player.Godot.Features.Shared.ProjectionText.Kebab(kind);
+            _shots.Enqueue(($"W-{name}-city", () =>
             {
-                var name = WorldPrism.Player.Godot.Features.Shared.ProjectionText.Kebab(kind);
-                _shots.Enqueue(($"W-{name}-city", () =>
-                {
-                    WeatherPort()?.Force(kind);
-                    camera.FocusOn(new Vector3(0, 10, -20), 420f);
-                }, 260));
-                _shots.Enqueue(($"W-{name}-street", () => camera.FocusOn(new Vector3(-40, 9, -70), 90f), 170));
-            }
-            return;
+                WeatherPort()?.Force(kind);
+                camera.FocusOn(new Vector3(0, 10, -20), 420f);
+            }, 260));
+            _shots.Enqueue(($"W-{name}-street", () => camera.FocusOn(new Vector3(-40, 9, -70), 90f), 170));
         }
-        if (OS.GetCmdlineUserArgs().Contains("--light"))
-        {
-            // 光照评审：同一组机位，按 --hour 固定时段，便于比较。
-            var tag = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--hour=", StringComparison.Ordinal))?["--hour=".Length..] ?? "live";
-            _shots.Enqueue(($"L-{tag}-city", () => camera.FocusOn(new Vector3(0, 10, -20), 420f), 200));
-            _shots.Enqueue(($"L-{tag}-district", () => camera.FocusOn(new Vector3(-40, 9, -70), 120f), 150));
-            _shots.Enqueue(($"L-{tag}-orchard", () => camera.FocusOn(stage.Sites["orchard"].Focus, 200f), 150));
-            _shots.Enqueue(($"L-{tag}-wide", () => camera.FocusOn(new Vector3(-300, 20, -200), 1100f), 180));
-            // 地表复核：南岸沙丘与旧堤、西岭脚下的碎石坡、北部冻原草甸（Blender (x, y) → Godot (x, −y)）。
-            _shots.Enqueue(($"L-{tag}-coast", () => camera.FocusOn(new Vector3(-120, 6, 930), 260f), 160));
-            _shots.Enqueue(($"L-{tag}-scree", () => camera.FocusOn(new Vector3(-820, 113, -300), 240f), 160));
-            _shots.Enqueue(($"L-{tag}-tundra", () => camera.FocusOn(new Vector3(300, 14, -620), 300f), 160));
-            return;
-        }
+    }
+
+    private void QueueLightTour(ICameraPort camera, IWorldStage stage)
+    {
+        // 光照评审：同一组机位，按 --hour 固定时段，便于比较。
+        var tag = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--hour=", StringComparison.Ordinal))?["--hour=".Length..] ?? "live";
+        _shots.Enqueue(($"L-{tag}-city", () => camera.FocusOn(new Vector3(0, 10, -20), 420f), 200));
+        _shots.Enqueue(($"L-{tag}-district", () => camera.FocusOn(new Vector3(-40, 9, -70), 120f), 150));
+        _shots.Enqueue(($"L-{tag}-orchard", () => camera.FocusOn(stage.Sites["orchard"].Focus, 200f), 150));
+        _shots.Enqueue(($"L-{tag}-wide", () => camera.FocusOn(new Vector3(-300, 20, -200), 1100f), 180));
+        // 地表复核：南岸沙丘与旧堤、西岭脚下的碎石坡、北部冻原草甸（Blender (x, y) → Godot (x, −y)）。
+        _shots.Enqueue(($"L-{tag}-coast", () => camera.FocusOn(new Vector3(-120, 6, 930), 260f), 160));
+        _shots.Enqueue(($"L-{tag}-scree", () => camera.FocusOn(new Vector3(-820, 113, -300), 240f), 160));
+        _shots.Enqueue(($"L-{tag}-tundra", () => camera.FocusOn(new Vector3(300, 14, -620), 300f), 160));
+    }
+
+    private void QueueDefaultShots(ICameraPort camera, IWorldStage stage, List<string> nodes)
+    {
         _shots.Enqueue(("00-world-map", () => camera.FocusOn(new Vector3(0, 10, -80), 2100f), 220));
         _shots.Enqueue(("01-city-overview", () => camera.FocusOn(new Vector3(0, 10, -20), 520f), 150));
         _shots.Enqueue(("02-grayharbor", () => camera.FocusOn(stage.Sites["grayharbor"].Focus, 170f), 150));
@@ -216,18 +246,18 @@ public sealed partial class Smoke
                 {
                     var id = group[i];
                     var point = plot.PointAt((i + 0.5f) / group.Length, 0.5f);
-                    GetTree().CreateTimer(0.3 * i + 0.05).Timeout += () =>
+                    GetTree().CreateTimer((0.3 * i) + 0.05).Timeout += () =>
                     {
                         planning.ChooseBuilding(id);
                         planning.SetCursorOverride(point);
                     };
-                    GetTree().CreateTimer(0.3 * i + 0.25).Timeout += () =>
+                    GetTree().CreateTimer((0.3 * i) + 0.25).Timeout += () =>
                     {
                         if (planning.ConfirmPlacement()) placed.Add(id);
                         else GD.Print($"[smoke] gallery could not place {id} in {plotId}");
                     };
                 }
-                GetTree().CreateTimer(0.3 * group.Length + 0.1).Timeout += () =>
+                GetTree().CreateTimer((0.3 * group.Length) + 0.1).Timeout += () =>
                 {
                     planning.ChooseBuilding(null);
                     planning.SetCursorOverride(null);
