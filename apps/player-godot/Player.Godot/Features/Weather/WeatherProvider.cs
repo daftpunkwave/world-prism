@@ -131,7 +131,7 @@ public sealed class WeatherProvider : IClientProvider, IWeatherPort
         // 评审固定天气时没有降雪历史：按“这种天气已经持续半天”的积雪量呈现。
         var forcedHistory = _forced switch { WeatherKind.LightSnow => 0.45f, WeatherKind.HeavySnow => 0.85f, WeatherKind.Blizzard => 1f, _ => 0f };
         var history = _forced is null ? _history : forcedHistory;
-        return Mathf.Clamp(baseline + 0.38f * history - melt, 0.35f, 0.97f);
+        return Mathf.Clamp(baseline + (0.38f * history) - melt, 0.35f, 0.97f);
     }
 
     private (Vector3 Focus, float Distance) Focus(Camera3D camera)
@@ -140,7 +140,7 @@ public sealed class WeatherProvider : IClientProvider, IWeatherPort
         var forward = -camera.GlobalBasis.Z;
         var ground = _stage.GroundHeight(new Vector3(origin.X, 0, origin.Z));
         var hit = new Plane(Vector3.Up, ground).IntersectsRay(origin, forward);
-        var focus = hit ?? origin + forward * 300f;
+        var focus = hit ?? origin + (forward * 300f);
         return (focus, origin.DistanceTo(focus));
     }
 

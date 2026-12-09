@@ -84,7 +84,7 @@ public sealed partial class Pedestrian : Node3D
         _cullTimer -= delta;
         if (_cullTimer <= 0)
         {
-            _cullTimer = 0.5 + _random.Randf() * 0.2;
+            _cullTimer = 0.5 + (_random.Randf() * 0.2);
             var visible = GlobalPosition.DistanceSquaredTo(_camera.Camera.GlobalPosition) < CullDistance * CullDistance;
             if (visible != Visible)
             {
@@ -156,7 +156,7 @@ public sealed partial class Pedestrian : Node3D
     {
         "creature" => 0.45f,
         "drone" => 0.4f,
-        _ => 0.45f + 0.2f * _night(),
+        _ => 0.45f + (0.2f * _night()),
     };
 
     private bool Accepts(string kind)
@@ -236,15 +236,15 @@ public sealed partial class Pedestrian : Node3D
         var position = center;
         if (spot.Kind == "gather")
         {
-            var angle = yaw + Mathf.Pi + (_slot - 1.5f) * 0.55f;
-            position = center + new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) * 1.1f;
+            var angle = yaw + Mathf.Pi + ((_slot - 1.5f) * 0.55f);
+            position = center + (new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) * 1.1f);
             yaw = angle + Mathf.Pi;
         }
         else if (spot.Kind == "door" && _slot > 0)
         {
             // 0 号站正中，1、2 号在两侧各让开 0.75 米（沿门的左右方向）。
             var side = (_slot % 2 == 1 ? 1f : -1f) * 0.75f * ((_slot + 1) / 2);
-            position = center + new Vector3(Mathf.Cos(yaw), 0, -Mathf.Sin(yaw)) * side;
+            position = center + (new Vector3(Mathf.Cos(yaw), 0, -Mathf.Sin(yaw)) * side);
         }
         GlobalPosition = position;
         Rotation = new Vector3(0, yaw, 0);
@@ -261,7 +261,7 @@ public sealed partial class Pedestrian : Node3D
             _ => ("idle", 10f, 30f),
         };
         // 夜里围火待得更久；值守一班也站得久。
-        var linger = spot.Kind is "gather" or "seat" ? 1f + _night() * 0.8f : spot.Kind == "watch" ? 1f + _night() * 0.5f : 1f;
+        var linger = spot.Kind is "gather" or "seat" ? 1f + (_night() * 0.8f) : spot.Kind == "watch" ? 1f + (_night() * 0.5f) : 1f;
         _stay = _random.RandfRange(minimum, maximum) * linger;
         SetMeta("wp_activity", spot.Kind);
         Play(_animation?.HasAnimation(clip) == true ? clip : "idle");
@@ -293,7 +293,7 @@ public sealed partial class Pedestrian : Node3D
         var side = new Vector3(-tangent.Z, 0, tangent.X);
         // 进出活动点的支路上不走侧移车道，免得坐偏。
         var lane = _graph.IsSpotEdge(_edge) ? 0f : _lane;
-        GlobalPosition = position + side * lane;
+        GlobalPosition = position + (side * lane);
         _trail = GlobalPosition;
         Turn(tangent, dt);
     }
@@ -311,7 +311,7 @@ public sealed partial class Pedestrian : Node3D
         {
             // 初始或掉队太远：直接排到排头身后。
             var back = -leader.Basis.Z;
-            GlobalPosition = target - back * _gap;
+            GlobalPosition = target - (back * _gap);
             distance = _gap;
             offset = GlobalPosition - target;
         }
@@ -320,7 +320,7 @@ public sealed partial class Pedestrian : Node3D
         {
             var step = Mathf.Min(distance - _gap, leader._speed * dt * 1.15f);
             var direction = -offset / distance;
-            var next = GlobalPosition + direction * step;
+            var next = GlobalPosition + (direction * step);
             next.Y = Mathf.Lerp(GlobalPosition.Y, target.Y, Mathf.Min(1f, dt * 4f));
             GlobalPosition = next;
             Turn(direction, dt);

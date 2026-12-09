@@ -69,7 +69,7 @@ public sealed partial class PresenterClock : Node
     public override void _Process(double delta)
     {
         if (_running && !ReduceMotion)
-            _visualTick = Mathf.Min(_visualTick + delta / _secondsPerTick, _authoritativeTick + 0.999);
+            _visualTick = Mathf.Min(_visualTick + (delta / _secondsPerTick), _authoritativeTick + 0.999);
         else if (ReduceMotion)
             _visualTick = _authoritativeTick;
         ApplyDaylight(HourOverride ?? (float)(_visualTick % 24.0));
@@ -82,7 +82,7 @@ public sealed partial class PresenterClock : Node
         var daylight = Mathf.Clamp(Mathf.SmoothStep(6.0f, 8.0f, hour) - Mathf.SmoothStep(16.6f, 18.4f, hour), 0f, 1f);
         var night = 1f - daylight;
         // 低角暖光：日出后与日落前各约两小时，太阳贴着地平线，阴影拉长，雪面一侧泛琥珀；阴雪天被云层吞掉。
-        var golden = Mathf.Max(BellCurve(hour, 7.4f, 1.0f), BellCurve(hour, 16.7f, 1.0f)) * (1f - weather.Storm * 0.9f) * Mathf.Lerp(1f, 0.55f, weather.CloudCover);
+        var golden = Mathf.Max(BellCurve(hour, 7.4f, 1.0f), BellCurve(hour, 16.7f, 1.0f)) * (1f - (weather.Storm * 0.9f)) * Mathf.Lerp(1f, 0.55f, weather.CloudCover);
         var sun = _stage.Sun;
         var progress = Mathf.Clamp((hour - 6.2f) / 11.6f, 0f, 1f);
         var elevation = Mathf.Lerp(6f, 28f, Mathf.Sin(progress * Mathf.Pi));
@@ -102,10 +102,10 @@ public sealed partial class PresenterClock : Node
         environment.AmbientLightEnergy = ambient * weather.AmbientScale;
         // 雾色：天气雾（雪粉、冰雾）白天是亮灰白，夜里沉成暗蓝灰，按风暴程度盖过时段雾色。
         var weatherFog = weather.FogTint * Mathf.Lerp(1f, 0.28f, night);
-        environment.FogLightColor = fog.Lerp(weatherFog, Mathf.Clamp(weather.Storm * 0.9f + weather.FogAmount * 0.4f, 0f, 0.9f));
+        environment.FogLightColor = fog.Lerp(weatherFog, Mathf.Clamp((weather.Storm * 0.9f) + (weather.FogAmount * 0.4f), 0f, 0.9f));
         environment.FogSunScatter = Mathf.Lerp(0.12f, 0.3f, golden);
         environment.VolumetricFogAlbedo = new Color(0.82f, 0.85f, 0.88f).Lerp(new Color(0.92f, 0.86f, 0.8f), golden * 0.5f);
-        environment.TonemapExposure = exposure + weather.ExposureOffset * daylight;
+        environment.TonemapExposure = exposure + (weather.ExposureOffset * daylight);
         RenderingServer.GlobalShaderParameterSet("gh_night", night);
         RenderingServer.GlobalShaderParameterSet("gh_golden", golden);
         _stage.Atmosphere.SetNight(night);

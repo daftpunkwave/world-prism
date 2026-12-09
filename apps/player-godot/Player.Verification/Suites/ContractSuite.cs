@@ -100,7 +100,7 @@ public static class ContractSuite
 
     private static JsonObject ClockSet(int tick) => new()
     {
-        ["clock"] = new JsonObject { ["worldTick"] = tick, ["day"] = tick / 24 + 1, ["hour"] = tick % 24, ["mode"] = "running", ["runVersion"] = 1 },
+        ["clock"] = new JsonObject { ["worldTick"] = tick, ["day"] = (tick / 24) + 1, ["hour"] = tick % 24, ["mode"] = "running", ["runVersion"] = 1 },
     };
 
     private static ProjectionStore ReadyStore(long seq = 10, long version = 10)

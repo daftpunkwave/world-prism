@@ -89,7 +89,7 @@ public static class UiTokens
     {
         var display = theme.DisplayScale <= 0f ? 1f : theme.DisplayScale;
         var text = theme.Scale / display;
-        return (int)System.MathF.Round((SidebarWidth + (text - 1f) * 200f) * display);
+        return (int)System.MathF.Round((SidebarWidth + ((text - 1f) * 200f)) * display);
     }
 
     /// <summary>HUD 底边：侧栏与提醒栈从这里往下排。</summary>

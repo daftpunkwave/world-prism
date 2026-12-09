@@ -365,7 +365,7 @@ public sealed class GrayharborStageProvider : IClientProvider, IWorldStage
                 rotor.AddChild(new SpinRotator
                 {
                     Axis = mine ? Vector3.Right : pylon ? Vector3.Up : Vector3.Back,
-                    RadiansPerSecond = (mine ? 2.6f : pylon ? 0.14f : 0.8f) + (instance.Position.X % 7f + 7f) % 7f * (pylon ? 0.01f : 0.08f),
+                    RadiansPerSecond = (mine ? 2.6f : pylon ? 0.14f : 0.8f) + ((instance.Position.X % 7f) + 7f) % 7f * (pylon ? 0.01f : 0.08f),
                 });
             }
             if (instance.Kind is "landmark" or "checkpoint")

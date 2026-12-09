@@ -65,7 +65,7 @@ public sealed partial class UiSlots : Node
         var count = FocusRegions.Length + 1;
         for (var step = 1; step <= count; step++)
         {
-            var position = ((current + (backwards ? -step : step)) % count + count) % count;
+            var position = (((current + (backwards ? -step : step)) % count) + count) % count;
             if (position == 0)
             {
                 viewport.GuiReleaseFocus();

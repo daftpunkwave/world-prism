@@ -262,7 +262,7 @@ public sealed partial class Smoke
                     ProjectionVersion = state.ProjectionVersion + step,
                     Projection = state.Projection with
                     {
-                        Clock = clock with { WorldTick = clock.WorldTick + step, Day = clock.Day + (clock.Hour + step) / 24,
+                        Clock = clock with { WorldTick = clock.WorldTick + step, Day = clock.Day + ((clock.Hour + step) / 24),
                             Hour = (clock.Hour + step) % 24 },
                     },
                 });

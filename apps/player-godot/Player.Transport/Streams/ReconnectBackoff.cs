@@ -27,7 +27,7 @@ public sealed class ReconnectBackoff
         Attempt++;
         var ceiling = Math.Min(MaxDelay.TotalMilliseconds, BaseDelay.TotalMilliseconds * Math.Pow(2, exponent));
         // 等比抖动：在 [ceiling/2, ceiling) 之间取值，既避免同步重连，又保持单调增长的期望。
-        return TimeSpan.FromMilliseconds(ceiling / 2 + _jitter.NextUnit() * ceiling / 2);
+        return TimeSpan.FromMilliseconds((ceiling / 2) + (_jitter.NextUnit() * ceiling / 2));
     }
 
     public void Reset() => Attempt = 0;

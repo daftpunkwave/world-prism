@@ -379,7 +379,7 @@ public sealed partial class LightFlicker : Node
     {
         _time += delta;
         if (GetParent() is not Light3D light) return;
-        var noise = Mathf.Sin((float)_time * 13f) * 0.12f + Mathf.Sin((float)_time * 7.3f + 1.3f) * 0.1f + Mathf.Sin((float)_time * 23f) * 0.05f;
+        var noise = Mathf.Sin((float)_time * 13f) * 0.12f + Mathf.Sin(((float)_time * 7.3f) + 1.3f) * 0.1f + Mathf.Sin((float)_time * 23f) * 0.05f;
         light.LightEnergy = BaseEnergy * (0.85f + noise);
     }
 }

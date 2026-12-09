@@ -128,7 +128,7 @@ public sealed partial class PickingNode(ICameraPort camera, IWorldStage stage, I
             if (stage.Sites.TryGetValue(target.Id, out var site)) camera.FocusOn(site.Focus);
             return;
         }
-        if (presentation.ActorPosition(target) is { } position) camera.FocusOn(position + Vector3.Up * 1.4f, target.Kind == SelectionKind.Character ? 70f : 110f);
+        if (presentation.ActorPosition(target) is { } position) camera.FocusOn(position + (Vector3.Up * 1.4f), target.Kind == SelectionKind.Character ? 70f : 110f);
     }
 
     public bool OnHotkey(Key key)
@@ -167,7 +167,7 @@ public sealed partial class PickingNode(ICameraPort camera, IWorldStage stage, I
         var cam = camera.Camera;
         var space = cam.GetWorld3D().DirectSpaceState;
         var origin = cam.ProjectRayOrigin(screen);
-        var end = origin + cam.ProjectRayNormal(screen) * RayLength;
+        var end = origin + (cam.ProjectRayNormal(screen) * RayLength);
 
         var actors = space.IntersectRay(PhysicsRayQueryParameters3D.Create(origin, end, StageCollisionLayers.Actors));
         if (actors.Count > 0 && actors["collider"].AsGodotObject() is Node actor)

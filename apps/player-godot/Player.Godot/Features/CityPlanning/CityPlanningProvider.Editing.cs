@@ -87,7 +87,7 @@ public sealed partial class CityPlanningProvider
         var snap = !Input.IsKeyPressed(Key.Alt);
         for (var i = 0; i < count; i++)
         {
-            var point = from + direction * step * i;
+            var point = from + (direction * step * i);
             var obstacles = Obstacles(new Vector2(point.X, point.Z));
             obstacles.AddRange(accepted);
             var result = _solver.Solve(point, type.Size, _rotation, obstacles, snap);

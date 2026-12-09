@@ -36,7 +36,7 @@ public sealed partial class ShadowLod(DirectionalLight3D sun, global::Godot.Envi
         if (far != _far) Apply(far);
         if (_far && _quality == GraphicsQuality.High) return;
         var (minimum, maximum) = _quality switch { GraphicsQuality.Low => (150f, 200f), GraphicsQuality.Medium => (160f, 280f), _ => (170f, 360f) };
-        var wanted = Mathf.Clamp(height * 2.2f + 60f, minimum, maximum);
+        var wanted = Mathf.Clamp((height * 2.2f) + 60f, minimum, maximum);
         if (Mathf.Abs(wanted - sun.DirectionalShadowMaxDistance) > 12f) sun.DirectionalShadowMaxDistance = wanted;
     }
 

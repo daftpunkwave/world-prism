@@ -211,7 +211,7 @@ public sealed partial class TopBarProvider : IClientProvider
     {
         _fitQueued = false;
         if (!GodotObject.IsInstanceValid(_bar) || !_bar.IsInsideTree()) return;
-        var available = _root.Size.X - UiTokens.SafeMargin * 2;
+        var available = _root.Size.X - (UiTokens.SafeMargin * 2);
         _bar.AddThemeConstantOverride("separation", S(12));
         for (var i = 0; i < _plates.Count; i++) _plates[i].SetPadding(S(_platePadding[i].Left), 0, S(_platePadding[i].Right), 0);
         _chapterBlock.Visible = _chapterRule.Visible = true;

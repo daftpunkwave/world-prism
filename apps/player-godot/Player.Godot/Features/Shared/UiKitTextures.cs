@@ -72,10 +72,10 @@ public static class UiKitTextures
         }
         if (spec.TryGetProperty("contentMargins", out var content) && content.ValueKind == JsonValueKind.Object)
         {
-            box.ContentMarginLeft = content.GetProperty("left").GetSingle() * contentScale + extraPadH;
-            box.ContentMarginRight = content.GetProperty("right").GetSingle() * contentScale + extraPadH;
-            box.ContentMarginTop = content.GetProperty("top").GetSingle() * contentScale + extraPadV;
-            box.ContentMarginBottom = content.GetProperty("bottom").GetSingle() * contentScale + extraPadV;
+            box.ContentMarginLeft = (content.GetProperty("left").GetSingle() * contentScale) + extraPadH;
+            box.ContentMarginRight = (content.GetProperty("right").GetSingle() * contentScale) + extraPadH;
+            box.ContentMarginTop = (content.GetProperty("top").GetSingle() * contentScale) + extraPadV;
+            box.ContentMarginBottom = (content.GetProperty("bottom").GetSingle() * contentScale) + extraPadV;
         }
         if (spec.TryGetProperty("axisStretch", out var stretch) && stretch.ValueKind == JsonValueKind.Object)
         {

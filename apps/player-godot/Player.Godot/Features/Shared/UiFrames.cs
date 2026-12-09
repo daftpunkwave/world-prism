@@ -274,7 +274,7 @@ public sealed partial class FrameDecor : Control
 
     private void DrawCorner(Vector2 corner, Vector2 dir, float arm, Color color, float thickness)
     {
-        var inset = corner + dir * (thickness * 0.5f);
+        var inset = corner + (dir * (thickness * 0.5f));
         DrawLine(inset, inset + new Vector2(dir.X * arm, 0), color, thickness);
         DrawLine(inset, inset + new Vector2(0, dir.Y * arm), color, thickness);
     }
@@ -337,7 +337,7 @@ public sealed partial class StatusMark : Control
     public override void _Draw()
     {
         var center = Size / 2;
-        var radius = Mathf.Min(Size.X, Size.Y) / 2 - 1;
+        var radius = (Mathf.Min(Size.X, Size.Y) / 2) - 1;
         switch (_level)
         {
             case StatusLevel.Stable:

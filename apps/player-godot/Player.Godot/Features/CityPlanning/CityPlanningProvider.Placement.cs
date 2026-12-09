@@ -308,7 +308,7 @@ public sealed partial class CityPlanningProvider
         {
             var plot = overlay.Plot;
             var center = new Vector2(plot.Center.X, plot.Center.Z);
-            var reach = plot.Depth + Mathf.DegToRad(plot.HalfAngleDegrees) * plot.OuterRadius + 12f;
+            var reach = plot.Depth + (Mathf.DegToRad(plot.HalfAngleDegrees) * plot.OuterRadius) + 12f;
             var rects = _planned.Select(p => (Box: p.Footprint, Planned: true))
                 .Concat(_existing.Select(b => (Box: b, Planned: false)))
                 .Where(r => r.Box.Center.DistanceTo(center) < reach)

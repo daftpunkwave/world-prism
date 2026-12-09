@@ -78,8 +78,8 @@ public sealed partial class Precipitation : Node3D
         var forward = -camera.GlobalBasis.Z;
         var wind = new Vector3(look.WindDirection.X, 0f, look.WindDirection.Y);
         // 近景层：镜头前 24 米、略高于视线处成片落下；风越大，雪越斜。
-        _near.GlobalPosition = camera.GlobalPosition + forward * 24f + Vector3.Up * 8f;
-        _nearProcess.Gravity = wind * Mathf.Lerp(0.4f, 9f, look.Wind) + Vector3.Down * 0.8f;
+        _near.GlobalPosition = camera.GlobalPosition + (forward * 24f) + Vector3.Up * 8f;
+        _nearProcess.Gravity = (wind * Mathf.Lerp(0.4f, 9f, look.Wind)) + (Vector3.Down * 0.8f);
         _near.AmountRatio = Mathf.Clamp(look.Snowfall, 0f, 1f);
         _near.Emitting = look.Snowfall > 0.01f;
 
@@ -97,13 +97,13 @@ public sealed partial class Precipitation : Node3D
             _driftMesh.Size = new Vector2(3.2f, 1.1f) * Mathf.Max(1f, k * 0.8f);
         }
         var scale = span / 320f;
-        _far.GlobalPosition = focus + Vector3.Up * (0.11f * span);
+        _far.GlobalPosition = focus + (Vector3.Up * (0.11f * span));
         _farProcess.Gravity = wind * Mathf.Lerp(0.3f, 7f, look.Wind) * scale;
         _far.AmountRatio = Mathf.Clamp(look.Snowfall, 0f, 1f);
         _far.Emitting = look.Snowfall > 0.01f;
 
         // 贴地雪流：只在风大时出现，沿风向横扫，表现风吹雪而不是降雪。
-        _drift.GlobalPosition = focus + Vector3.Up * Mathf.Max(1.2f, 0.004f * span);
+        _drift.GlobalPosition = focus + (Vector3.Up * Mathf.Max(1.2f, 0.004f * span));
         _driftProcess.Direction = new Vector3(wind.X, 0.04f, wind.Z);
         _driftProcess.InitialVelocityMin = Mathf.Lerp(4f, 10f, look.Wind) * Mathf.Max(1f, scale * 0.7f);
         _driftProcess.InitialVelocityMax = Mathf.Lerp(7f, 16f, look.Wind) * Mathf.Max(1f, scale * 0.7f);

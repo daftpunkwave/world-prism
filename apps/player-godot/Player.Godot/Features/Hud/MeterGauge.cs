@@ -97,7 +97,7 @@ public sealed partial class MeterGauge
         public override void _Draw()
         {
             const float gap = 2f;
-            var width = (Size.X - gap * (Segments - 1)) / Segments;
+            var width = (Size.X - (gap * (Segments - 1))) / Segments;
             if (width <= 0) return;
             var filled = Mathf.Max(0f, _shown) * Segments;
             for (var i = 0; i < Segments; i++)
@@ -106,11 +106,11 @@ public sealed partial class MeterGauge
                 var rect = new Rect2(x, 1, width, Size.Y - 2);
                 DrawRect(rect, new Color(1, 1, 1, 0.08f));
                 var amount = Mathf.Clamp(filled - i, 0f, 1f);
-                if (amount > 0f) DrawRect(rect, _color with { A = 0.35f + 0.65f * amount });
+                if (amount > 0f) DrawRect(rect, _color with { A = 0.35f + (0.65f * amount) });
             }
             foreach (var threshold in new[] { 0.2f, 0.4f })
             {
-                var x = Segments * threshold * (width + gap) - gap / 2f;
+                var x = (Segments * threshold * (width + gap)) - (gap / 2f);
                 DrawLine(new Vector2(x, -2), new Vector2(x, Size.Y + 2), new Color(1, 1, 1, 0.55f), 1f);
             }
         }

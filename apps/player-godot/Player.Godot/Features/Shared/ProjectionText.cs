@@ -49,8 +49,8 @@ public sealed class ProjectionText(ILocalizer text)
     /// <summary>世界 tick → “第 N 日 HH:00”：以投影时钟当前的日与时为基准换算（1 tick = 1 小时），不假设 t0 的钟点。</summary>
     public string When(ClockView clock, int tick)
     {
-        var absolute = System.Math.Max(0, (clock.Day - 1) * 24 + clock.Hour + (tick - clock.WorldTick));
-        return text.Format("time.when", absolute / 24 + 1, absolute % 24);
+        var absolute = System.Math.Max(0, ((clock.Day - 1) * 24) + clock.Hour + (tick - clock.WorldTick));
+        return text.Format("time.when", (absolute / 24) + 1, absolute % 24);
     }
 
     /// <summary>相对时间：“还剩 5 小时” / “还剩 1 天 3 小时” / “3 小时前” / “已到期”。</summary>

@@ -84,7 +84,7 @@ public static class PlanningInsights
             if (type.Cost is { } cost)
             {
                 materials += cost;
-                hours += cost / 10 + 2;
+                hours += (cost / 10) + 2;
             }
             else
             {

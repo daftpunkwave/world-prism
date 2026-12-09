@@ -60,7 +60,7 @@ public sealed partial class PlotOverlay : MeshInstance3D
         {
             for (var i = 0; i < segments; i++)
             {
-                var a = j * stride + i;
+                var a = (j * stride) + i;
                 var b = a + 1;
                 var c = a + stride;
                 var d = c + 1;

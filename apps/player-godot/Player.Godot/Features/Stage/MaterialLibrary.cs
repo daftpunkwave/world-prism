@@ -265,7 +265,7 @@ public sealed class MaterialLibrary
         var channels = new byte[cyclesPerTile.Length][];
         for (var c = 0; c < cyclesPerTile.Length; c++)
         {
-            var noise = new FastNoiseLite { Frequency = cyclesPerTile[c] / size, FractalOctaves = 4, Seed = seed + c * 101, NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
+            var noise = new FastNoiseLite { Frequency = cyclesPerTile[c] / size, FractalOctaves = 4, Seed = seed + (c * 101), NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
             var image = noise.GetSeamlessImage(size, size, false, false, 0.1f, true);
             image.Convert(Image.Format.L8);
             channels[c] = image.GetData();
@@ -273,7 +273,7 @@ public sealed class MaterialLibrary
         var data = new byte[size * size * 4];
         for (var i = 0; i < size * size; i++)
             for (var c = 0; c < 4; c++)
-                data[i * 4 + c] = channels[Mathf.Min(c, channels.Length - 1)][i];
+                data[(i * 4) + c] = channels[Mathf.Min(c, channels.Length - 1)][i];
         var packed = Image.CreateFromData(size, size, false, Image.Format.Rgba8, data);
         packed.GenerateMipmaps();
         return ImageTexture.CreateFromImage(packed);

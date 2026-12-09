@@ -39,7 +39,7 @@ public readonly record struct Obb(Vector2 Center, float YawDegrees, float HalfWi
     }
 
     /// <summary>在方向 axis 上的投影半径。</summary>
-    public float Extent(Vector2 axis) => HalfWidth * Mathf.Abs(AxisX.Dot(axis)) + HalfDepth * Mathf.Abs(AxisZ.Dot(axis));
+    public float Extent(Vector2 axis) => (HalfWidth * Mathf.Abs(AxisX.Dot(axis))) + (HalfDepth * Mathf.Abs(AxisZ.Dot(axis)));
 
     /// <summary>分离轴测试：两矩形在四条轴上的投影都相交（再留 clearance 米间距）时视为重叠。</summary>
     public bool Overlaps(Obb other, float clearance)
@@ -196,9 +196,9 @@ public sealed class PlacementSolver(CityGrid city, Func<Vector3, float> groundHe
         switch (edge)
         {
             case 0:
-                return center + offset / radius * (radius - amount);
+                return center + (offset / radius * (radius - amount));
             case 1:
-                return center + offset / radius * (radius + amount);
+                return center + (offset / radius * (radius + amount));
             default:
                 var angle = amount / radius * (edge == 3 ? 1f : -1f);
                 return center + offset.Rotated(angle);
@@ -217,7 +217,7 @@ public sealed class PlacementSolver(CityGrid city, Func<Vector3, float> groundHe
             var lateral = offset.Dot(obb.AxisX);
             var gap = Mathf.Abs(lateral) - obb.HalfWidth - other.Extent(obb.AxisX);
             if (gap > NeighborSnapDistance || gap < -1.5f) continue;
-            var center = obb.Center - obb.AxisX * Mathf.Sign(lateral) * (NeighborGap - gap);
+            var center = obb.Center - (obb.AxisX * Mathf.Sign(lateral) * (NeighborGap - gap));
             if (alignFront)
             {
                 // 正面对齐：两者正面（沿本建筑 +Z）相差 1.5 米内时拉平。

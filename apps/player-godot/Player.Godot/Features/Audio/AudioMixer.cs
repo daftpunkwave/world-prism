@@ -91,7 +91,7 @@ public sealed class AudioMixer
     {
         var index = AudioServer.GetBusIndex(Music);
         if (index < 0) return;
-        AudioServer.SetBusVolumeDb(index, _musicBaseDb + DuckDb * _duckCurrent);
+        AudioServer.SetBusVolumeDb(index, _musicBaseDb + (DuckDb * _duckCurrent));
         if (_musicLowPass is not null) _musicLowPass.CutoffHz = Mathf.Lerp(20000f, 2400f, _duckCurrent);
     }
 

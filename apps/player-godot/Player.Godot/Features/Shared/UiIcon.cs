@@ -117,22 +117,22 @@ public static class UiIcons
         var h = source.GetHeight();
         var alpha = new float[w * h];
         for (var y = 0; y < h; y++)
-            for (var x = 0; x < w; x++) alpha[y * w + x] = source.GetPixel(x, y).A;
+            for (var x = 0; x < w; x++) alpha[(y * w) + x] = source.GetPixel(x, y).A;
         var radius = Mathf.Max(1, w / 18);
         var halo = Blur(Blur(alpha, w, h, radius), w, h, radius);
         var offset = Mathf.Max(1, w / 24);
-        float A(int x, int y) => x < 0 || y < 0 || x >= w || y >= h ? 0f : alpha[y * w + x];
+        float A(int x, int y) => x < 0 || y < 0 || x >= w || y >= h ? 0f : alpha[(y * w) + x];
         var output = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
         for (var y = 0; y < h; y++)
         {
             for (var x = 0; x < w; x++)
             {
-                var a = alpha[y * w + x];
+                var a = alpha[(y * w) + x];
                 var bevel = (A(x + 1, y) - A(x - 1, y) + A(x, y + 1) - A(x, y - 1)) * 0.5f;
-                var sheen = 0.1f * (1f - (float)y / h);
-                var tone = Mathf.Clamp(0.8f + 0.5f * bevel + sheen, 0.38f, 1f);
+                var sheen = 0.1f * (1f - ((float)y / h));
+                var tone = Mathf.Clamp(0.8f + (0.5f * bevel) + sheen, 0.38f, 1f);
                 var shadow = A(x - offset, y - offset) * 0.55f;
-                var glow = halo[y * w + x] * 0.42f;
+                var glow = halo[(y * w) + x] * 0.42f;
                 // 自下而上按 “投影 → 辉光 → 字形” 做直通 alpha 的叠加。
                 var color = new Color(0f, 0f, 0f, shadow);
                 color = Over(color, new Color(1f, 1f, 1f, glow));
@@ -145,11 +145,11 @@ public static class UiIcons
 
     private static Color Over(Color under, Color over)
     {
-        var a = over.A + under.A * (1f - over.A);
+        var a = over.A + (under.A * (1f - over.A));
         if (a <= 0.0001f) return new Color(0, 0, 0, 0);
-        var r = (over.R * over.A + under.R * under.A * (1f - over.A)) / a;
-        var g = (over.G * over.A + under.G * under.A * (1f - over.A)) / a;
-        var b = (over.B * over.A + under.B * under.A * (1f - over.A)) / a;
+        var r = ((over.R * over.A) + (under.R * under.A * (1f - over.A))) / a;
+        var g = ((over.G * over.A) + (under.G * under.A * (1f - over.A))) / a;
+        var b = ((over.B * over.A) + (under.B * under.A * (1f - over.A))) / a;
         return new Color(r, g, b, a);
     }
 
@@ -161,15 +161,15 @@ public static class UiIcons
             for (var x = 0; x < w; x++)
             {
                 var sum = 0f;
-                for (var k = -radius; k <= radius; k++) sum += values[y * w + Mathf.Clamp(x + k, 0, w - 1)];
-                horizontal[y * w + x] = sum / (radius * 2 + 1);
+                for (var k = -radius; k <= radius; k++) sum += values[(y * w) + Mathf.Clamp(x + k, 0, w - 1)];
+                horizontal[(y * w) + x] = sum / ((radius * 2) + 1);
             }
         for (var y = 0; y < h; y++)
             for (var x = 0; x < w; x++)
             {
                 var sum = 0f;
-                for (var k = -radius; k <= radius; k++) sum += horizontal[Mathf.Clamp(y + k, 0, h - 1) * w + x];
-                output[y * w + x] = sum / (radius * 2 + 1);
+                for (var k = -radius; k <= radius; k++) sum += horizontal[(Mathf.Clamp(y + k, 0, h - 1) * w) + x];
+                output[(y * w) + x] = sum / ((radius * 2) + 1);
             }
         return output;
     }

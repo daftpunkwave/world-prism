@@ -26,7 +26,7 @@ public sealed record CityPlot(string Id, string Ring, int Sector, string Owner, 
     public float Depth => OuterRadius - InnerRadius;
 
     /// <summary>地块面积（平方米）。</summary>
-    public float Area => Mathf.DegToRad(HalfAngleDegrees) * (OuterRadius * OuterRadius - InnerRadius * InnerRadius);
+    public float Area => Mathf.DegToRad(HalfAngleDegrees) * ((OuterRadius * OuterRadius) - (InnerRadius * InnerRadius));
 
     /// <summary>世界点 → 极坐标：到城心的半径与相对地块中线方位的角度差（弧度，−π..π）。</summary>
     public (float Radius, float Delta) ToPolar(Vector3 point)
@@ -35,7 +35,7 @@ public sealed record CityPlot(string Id, string Ring, int Sector, string Owner, 
         var dz = point.Z - CityCenter.Z;
         var angle = Mathf.Atan2(dz, dx);
         var delta = Mathf.Wrap(angle - Mathf.DegToRad(AngleDegrees), -Mathf.Pi, Mathf.Pi);
-        return (Mathf.Sqrt(dx * dx + dz * dz), delta);
+        return (Mathf.Sqrt((dx * dx) + (dz * dz)), delta);
     }
 
     /// <summary>点到地块边界的有符号距离（米，内部为正）：取四条边（内弧、外弧、两条径向边）距离的最小值。</summary>
@@ -53,7 +53,7 @@ public sealed record CityPlot(string Id, string Ring, int Sector, string Owner, 
     public Vector3 PolarToWorld(float radius, float delta)
     {
         var angle = Mathf.DegToRad(AngleDegrees) + delta;
-        return new Vector3(CityCenter.X + Mathf.Cos(angle) * radius, CityCenter.Y, CityCenter.Z + Mathf.Sin(angle) * radius);
+        return new Vector3(CityCenter.X + (Mathf.Cos(angle) * radius), CityCenter.Y, CityCenter.Z + (Mathf.Sin(angle) * radius));
     }
 
     /// <summary>按比例取地块内一点：t 沿弧（0 → 1），s 沿径向（0 内缘 → 1 外缘）。</summary>

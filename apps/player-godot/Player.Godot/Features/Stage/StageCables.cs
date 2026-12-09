@@ -92,7 +92,7 @@ public static class StageCables
     {
         var basis = new Basis(Vector3.Up, Mathf.DegToRad(tower.YawDegrees));
         var list = new List<Vector3>();
-        foreach (var anchor in tower.Anchors) list.Add(tower.Position + basis * anchor);
+        foreach (var anchor in tower.Anchors) list.Add(tower.Position + (basis * anchor));
         return list;
     }
 
@@ -105,13 +105,13 @@ public static class StageCables
         for (var i = 0; i <= Segments; i++)
         {
             var t = (float)i / Segments;
-            points[i] = a.Lerp(b, t) + Vector3.Down * (4f * sag * t * (1f - t));
+            points[i] = a.Lerp(b, t) + (Vector3.Down * (4f * sag * t * (1f - t)));
         }
         var direction = (b - a).Normalized();
         var side = direction.Cross(Vector3.Up).Normalized();
         if (side.LengthSquared() < 0.01f) side = Vector3.Right;
         var up = side.Cross(direction).Normalized();
-        var ring = new[] { up * Radius, (side * 0.87f - up * 0.5f) * Radius, (-side * 0.87f - up * 0.5f) * Radius };
+        var ring = new[] { up * Radius, ((side * 0.87f) - (up * 0.5f)) * Radius, ((-side * 0.87f) - (up * 0.5f)) * Radius };
         for (var i = 0; i < Segments; i++)
         {
             for (var k = 0; k < 3; k++)

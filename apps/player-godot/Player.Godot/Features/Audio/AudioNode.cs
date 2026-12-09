@@ -93,8 +93,8 @@ public sealed partial class AudioNode(AudioCatalog catalog, AudioMixer mixer, IW
         var close = 1f - Mathf.SmoothStep(90f, 320f, height);
         // 冷是安静：暴风雪与深夜先抽掉生活层，再压城市中层，最后只剩风与金属。
         var cold = Mathf.Max(weather.Storm, night * 0.6f);
-        Fade("amb.winter.base", Mathf.Lerp(0.55f, 1f, Mathf.Max(weather.Wind, weather.Snowfall * 0.7f)) * (1f - weather.Storm * 0.45f), delta);
-        Fade("amb.winter.city", Mathf.Lerp(0.35f, 1f, Mathf.Clamp(Relay, 0f, 1f)) * cityNear * Mathf.Lerp(0.45f, 1f, close) * (1f - Mathf.SmoothStep(0.35f, 0.9f, cold) * 0.75f), delta);
+        Fade("amb.winter.base", Mathf.Lerp(0.55f, 1f, Mathf.Max(weather.Wind, weather.Snowfall * 0.7f)) * (1f - (weather.Storm * 0.45f)), delta);
+        Fade("amb.winter.city", Mathf.Lerp(0.35f, 1f, Mathf.Clamp(Relay, 0f, 1f)) * cityNear * Mathf.Lerp(0.45f, 1f, close) * (1f - (Mathf.SmoothStep(0.35f, 0.9f, cold) * 0.75f)), delta);
         Fade("amb.winter.life", close * cityNear * (1f - Mathf.SmoothStep(0.15f, 0.55f, cold)), delta);
         Fade("amb.weather.blizzard", Mathf.SmoothStep(0.2f, 0.85f, weather.Storm), delta);
         Fade("mus.winter.theme", 1f, delta);
@@ -115,7 +115,7 @@ public sealed partial class AudioNode(AudioCatalog catalog, AudioMixer mixer, IW
         player.Bus = cueId.StartsWith("ui.", StringComparison.Ordinal) ? AudioMixer.Ui : AudioMixer.Effects;
         player.Stream = stream;
         player.VolumeDb = volumeDb;
-        player.PitchScale = 1f + (GD.Randf() - 0.5f) * 0.04f;
+        player.PitchScale = 1f + ((GD.Randf() - 0.5f) * 0.04f);
         player.Play();
     }
 
@@ -126,7 +126,7 @@ public sealed partial class AudioNode(AudioCatalog catalog, AudioMixer mixer, IW
         player.GlobalPosition = position;
         player.Stream = stream;
         player.VolumeDb = volumeDb;
-        player.PitchScale = 1f + (GD.Randf() - 0.5f) * 0.06f;
+        player.PitchScale = 1f + ((GD.Randf() - 0.5f) * 0.06f);
         player.Play();
     }
 

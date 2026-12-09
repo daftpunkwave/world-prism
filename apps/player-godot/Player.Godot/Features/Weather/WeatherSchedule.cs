@@ -46,7 +46,7 @@ public sealed class WeatherSchedule
         var look = Look(current.Kind) with { WindDirection = current.Wind };
         var window = Math.Min(TransitionHours, current.Length * 0.4);
         if (left > window) return look;
-        var t = Mathf.SmoothStep(0f, 1f, (float)(1.0 - left / window));
+        var t = Mathf.SmoothStep(0f, 1f, (float)(1.0 - (left / window)));
         return WeatherLook.Lerp(look, Look(next.Kind) with { WindDirection = next.Wind }, t);
     }
 

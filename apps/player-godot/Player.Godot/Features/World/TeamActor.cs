@@ -141,7 +141,7 @@ public sealed partial class TeamActor : Node3D
             if (_patrol)
             {
                 _patrolTime += delta;
-                progress = 0.5f - 0.5f * Mathf.Cos((float)_patrolTime * 0.05f);
+                progress = 0.5f - (0.5f * Mathf.Cos((float)_patrolTime * 0.05f));
             }
             else
             {

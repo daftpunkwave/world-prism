@@ -46,7 +46,7 @@ public sealed partial class Smoke
             var walk = stage.WalkZones.FirstOrDefault(z => z.Id == zone);
             if (walk is null || walk.Nodes.Count == 0) return Vector3.Zero;
             var sum = walk.Nodes.Aggregate(Vector3.Zero, (a, b) => a + b);
-            return sum / walk.Nodes.Count + new Vector3(0, 3f, 0);
+            return (sum / walk.Nodes.Count) + new Vector3(0, 3f, 0);
         }
 
         var only = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--frontier-only=", StringComparison.Ordinal))?

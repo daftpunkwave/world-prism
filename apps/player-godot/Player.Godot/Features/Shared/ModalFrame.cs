@@ -79,10 +79,10 @@ public static partial class ModalFrame
             {
                 var viewport = root.IsInsideTree() ? root.GetViewportRect().Size : new Vector2(1920, 1080);
                 var chrome = card.GetCombinedMinimumSize().Y - scroll.GetCombinedMinimumSize().Y;
-                var limit = Mathf.Max(0, Mathf.Min(MaxBodyHeight * theme.Scale, viewport.Y - 2 * UiTokens.SafeMargin - chrome));
+                var limit = Mathf.Max(0, Mathf.Min(MaxBodyHeight * theme.Scale, viewport.Y - (2 * UiTokens.SafeMargin) - chrome));
                 var height = Mathf.Min(bodyMargin.GetCombinedMinimumSize().Y, limit);
                 if (!Mathf.IsEqualApprox(scroll.CustomMinimumSize.Y, height)) scroll.CustomMinimumSize = new Vector2(0, height);
-                var cardWidth = Mathf.Min(UiKit.Scaled(theme, (int)width), Mathf.Max(1, viewport.X - 2 * UiTokens.SafeMargin));
+                var cardWidth = Mathf.Min(UiKit.Scaled(theme, (int)width), Mathf.Max(1, viewport.X - (2 * UiTokens.SafeMargin)));
                 if (!Mathf.IsEqualApprox(card.CustomMinimumSize.X, cardWidth)) card.CustomMinimumSize = new Vector2(cardWidth, 0);
             }
             finally

@@ -212,7 +212,7 @@ public sealed partial class CameraRig : Node3D
                 break;
             case InputEventMouseMotion motion when _dragRotate:
                 _yawTarget -= motion.Relative.X * 0.3f;
-                _pitchTarget = Mathf.Clamp(_pitchTarget + motion.Relative.Y * 0.2f, MinPitch, MaxPitch);
+                _pitchTarget = Mathf.Clamp(_pitchTarget + (motion.Relative.Y * 0.2f), MinPitch, MaxPitch);
                 break;
         }
     }
@@ -224,7 +224,7 @@ public sealed partial class CameraRig : Node3D
         {
             _attractTime += delta;
             _yawTarget -= dt * 2.2f;
-            _distanceTarget = 520f + 90f * Mathf.Sin((float)_attractTime * 0.12f);
+            _distanceTarget = 520f + (90f * Mathf.Sin((float)_attractTime * 0.12f));
             _focusTarget = new Vector3(0, 8, 0);
         }
         else if (!AttractMode && !_slots.TypingFocus)
@@ -259,7 +259,7 @@ public sealed partial class CameraRig : Node3D
         var yaw = Mathf.DegToRad(_yaw);
         var right = new Vector3(Mathf.Cos(yaw), 0, -Mathf.Sin(yaw));
         var forward = new Vector3(Mathf.Sin(yaw), 0, Mathf.Cos(yaw));
-        var target = _focusTarget + right * screenDelta.X + forward * screenDelta.Y;
+        var target = _focusTarget + (right * screenDelta.X) + forward * screenDelta.Y;
         var clamped = ClampToBounds(new Vector2(target.X, target.Z));
         target.X = clamped.X;
         target.Z = clamped.Y;
@@ -301,7 +301,7 @@ public sealed partial class CameraRig : Node3D
         {
             var perPixel = 2f * _distance * Mathf.Tan(Mathf.DegToRad(Camera.Fov * 0.5f)) / viewport.Y;
             var center = clear.GetCenter();
-            target = new Vector2((viewport.X * 0.5f - center.X) * perPixel, (center.Y - viewport.Y * 0.5f) * perPixel);
+            target = new Vector2(((viewport.X * 0.5f) - center.X) * perPixel, (center.Y - (viewport.Y * 0.5f)) * perPixel);
         }
         _offset = _reduceMotion ? target : _offset.Lerp(target, 0.12f);
         Camera.HOffset = _offset.X;
