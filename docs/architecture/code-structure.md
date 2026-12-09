@@ -4,7 +4,7 @@
 
 ## 1. 目录树
 
-下列目录树记录 TypeScript 工程。原生玩家端的目标目录见 [Godot 玩家端目录](#godot-玩家端目录)。
+下列目录树记录 TypeScript 工程。原生玩家端的独立源码目录见 [Godot 玩家端目录](#godot-玩家端目录)。
 
 模块目录与包名的映射规则见 [技术栈](../delivery/tech-stack.md) 第 2 节：server 模块在 `modules/server/<group>/<family>/<impl>/`，浏览器模块在 `modules/<client|console>/<family>/<impl>/`，每个目录是一个 workspace 源码包。
 
@@ -105,7 +105,7 @@ world-prism/
   docs/
 ```
 
-首版的场景渲染不需要美术资源：节点、道路、角色、队伍都用 PixiJS 的矢量图元绘制（见 [客户端](client-and-rendering.md) 第 8 节）。
+保留的网页灰盒不需要正式美术资源：节点、道路、角色、队伍用 PixiJS 的矢量图元绘制（见 [客户端](client-and-rendering.md) 第 8 节）。
 
 每个模块目录都是一个 workspace 源码包（不单独构建），包内按职责拆文件；不为零逻辑的转发层新建包。应用组合根只装配，packages 只提供机制，modules 按 realm/能力/实现承载职能，config 选择组合，content 保存内容，tests 提供验证。routes/workers/sessions 不能成为隐藏业务规则、认知策略或平台功能的容器。
 
@@ -241,7 +241,7 @@ modules/server/agent/memory/ledger/
 
 ## Godot 玩家端目录
 
-目标工程独立落在 `apps/player-godot/`。现有 TypeScript workspace 继续承载服务端与控制台。客户端的入口、测试和资产在独立目录构建。
+原生工程已落在 `apps/player-godot/`，包含 Core、Transport、Godot、验证工程与美术制作脚本。现有 TypeScript workspace 继续承载服务端与控制台。客户端的入口、测试和资产在独立目录构建。
 
 ```text
 apps/player-godot/
@@ -250,9 +250,10 @@ apps/player-godot/
   Player.Core/         public wire DTOs, projection state, intent ports
   Player.Transport/    loopback HTTP and WebSocket adapters
   Player.Godot/        project.godot, composition root, UI and 3D providers
-  Player.Verification/ contract and lifecycle checks
+  Player.Verification/ contract, transport, architecture and live workflow checks
+  ArtSource/           reproducible art scripts and provenance ledger
 ```
 
 `Player.Transport` 依赖 `Player.Core`。Godot 功能模块通过 `Player.Core` 的端口交互，只有 Godot 组合根持有网络适配器的具体实现。核心和网络适配可在无引擎的 .NET 进程里验证。场景和资源引用属于 Godot 工程。TypeScript 侧的公开 Zod schema 与经验证的 JSON 样本用于跨语言契约，构建时保持单向输入。
 
-浏览器玩家端退役时，逐个清理玩家专用依赖、装配绑定、测试与脚本。以实际引用为准保留 TS 控制台的 SDK、协议和构建工具。切换时仅将浏览器玩家装配改为空绑定，服务端和控制台继续执行各自的校验。现行会话装配解析会对 client 注入浏览器必需能力，须由 TS 宿主明确处理原生模式，改动范围限定在浏览器玩家能力及目录预检。先证明已有冻结运行和快照仍可被 TS 宿主打开，再清理浏览器生产入口。
+浏览器玩家端退役时，逐个清理玩家专用依赖、装配绑定、测试与脚本。以实际引用为准保留 TS 控制台的 SDK、协议和构建工具。切换时仅将浏览器玩家装配改为空绑定，服务端和控制台继续执行各自的校验。会话装配解析已按 `WORLD_PRISM_PLAYER_CLIENT` 区分模式：原生返回空浏览器玩家模块集，网页模式保留完整必需能力校验；server 冻结装配和 console 模块集不改写。先证明已有冻结运行和快照仍可被 TS 宿主打开，再清理浏览器生产入口。

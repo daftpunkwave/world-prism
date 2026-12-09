@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "note": "首版冬季音频用到的全部外部素材。每条都在来源页面上核实为 CC0 1.0（OpenGameArt 页面 License(s) 栏仅列 CC0；Kenney 页面许可链接指向 creativecommons.org/publicdomain/zero/1.0/，包内 License.txt 同为 CC0）。下载缓存位于 ArtSource/downloads/audio/（不入库），可由 fetch_audio.py 按本清单重新获取并校验 SHA-256。",
+  "sources": [
+    {
+      "id": "kenney/kenney_interface-sounds",
+      "page": "https://kenney.nl/assets/interface-sounds",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "evidence": "页面 CC0 License 链接；包内 License.txt：License: (Creative Commons Zero, CC0)",
+      "files": [{"name": "kenney_interface-sounds.zip", "via": "kenney-download-link", "extract": "zip", "sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232"}],
+      "used": ["tick_002.ogg", "switch_004.ogg", "switch_002.ogg"]
+    },
+    {
+      "id": "kenney/kenney_ui-audio",
+      "page": "https://kenney.nl/assets/ui-audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "evidence": "页面 CC0 License 链接；包内 License.txt",
+      "files": [{"name": "kenney_ui-audio.zip", "via": "kenney-download-link", "extract": "zip", "sha256": "946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6"}],
+      "used": ["click1.ogg", "click3.ogg"]
+    },
+    {
+      "id": "kenney/kenney_impact-sounds",
+      "page": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "evidence": "页面 CC0 License 链接；包内 License.txt",
+      "files": [{"name": "kenney_impact-sounds.zip", "via": "kenney-download-link", "extract": "zip", "sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8"}],
+      "used": ["impactPlate_light_00x.ogg", "impactMetal_light_00x.ogg", "impactMetal_medium_00x.ogg", "impactPlate_medium_00x.ogg", "footstep_snow_00x.ogg", "impactWood_heavy_002.ogg", "impactPlate_heavy_001.ogg", "impactPlate_heavy_002.ogg", "impactPlank_medium_002.ogg", "impactWood_medium_001.ogg", "impactWood_light_003.ogg", "impactMetal_heavy_003.ogg", "impactPunch_medium_001.ogg"]
+    },
+    {
+      "id": "kenney/kenney_rpg-audio",
+      "page": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "evidence": "页面 CC0 License 链接；包内 License.txt",
+      "files": [{"name": "kenney_rpg-audio.zip", "via": "kenney-download-link", "extract": "zip", "sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b"}],
+      "used": ["metalPot1-3.ogg", "bookFlip1.ogg", "handleCoins2.ogg", "metalLatch.ogg", "metalClick.ogg", "creak2.ogg", "creak3.ogg", "drawKnife3.ogg", "bookPlace1.ogg"]
+    },
+    {
+      "id": "opengameart/children-voices",
+      "page": "https://opengameart.org/content/children-voices",
+      "author": "yaroslavnovikov",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0",
+      "files": [{"name": "children.wav", "url": "https://opengameart.org/sites/default/files/children.wav", "sha256": "ea22ad3d0ef316dd7994c1912bdcb98c319e163421956c871f63d835ccd0244d"}],
+      "used": ["children.wav"]
+    },
+    {
+      "id": "opengameart/crowd-shoutingspeaking-ambience",
+      "page": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+      "author": "starninjas",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0",
+      "files": [{"name": "crowd_shouting_0.ogg", "url": "https://opengameart.org/sites/default/files/crowd_shouting_0.ogg", "sha256": "a2c23a64c127c77717cbe4abb21f138bac9d9aa6cb3cc89d62bab5d0d96dd7ca"}],
+      "used": ["crowd_shouting_0.ogg"]
+    },
+    {
+      "id": "opengameart/dog-sounds",
+      "page": "https://opengameart.org/content/dog-sounds",
+      "author": "pauliuw",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0",
+      "files": [{"name": "dog.7z", "url": "https://opengameart.org/sites/default/files/dog.7z", "extract": "7z", "sha256": "ecee65b849048790e963952dd15c74889c89d7c948a629e041caa631886d7662"}],
+      "used": ["Dog/Dog 2.wav"]
+    },
+    {
+      "id": "opengameart/general-household-sound-effects",
+      "page": "https://opengameart.org/content/general-household-sound-effects",
+      "author": "bretbernhoft",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0",
+      "files": [
+        {"name": "fryingpan01.wav", "url": "https://opengameart.org/sites/default/files/fryingpan01.wav", "sha256": "cf725a48f22ef7bc58458dbe6c9f4b174ec1c5a5c92f152549ff2da21de8ab88"},
+        {"name": "forkonplate01.wav", "url": "https://opengameart.org/sites/default/files/forkonplate01.wav", "sha256": "f0ded35a69cfecdf307f3dd7331c17f32369d84fd3d015776f7c615e418db885"},
+        {"name": "clangingglass01.wav", "url": "https://opengameart.org/sites/default/files/clangingglass01.wav", "sha256": "8b30a196771c98b50c3f3dd972d061cdf90ac3809e5aabb75ce4ec48be39c060"}
+      ],
+      "used": ["fryingpan01.wav", "forkonplate01.wav", "clangingglass01.wav"]
+    },
+    {
+      "id": "opengameart/door-open-door-close-set",
+      "page": "https://opengameart.org/content/door-open-door-close-set",
+      "author": "qubodup",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0",
+      "files": [{"name": "qubodup-DoorSet.7z", "url": "https://opengameart.org/sites/default/files/qubodup-DoorSet.7z", "extract": "7z", "sha256": "88502c82451a646fa4bc1b9021a26bbd3441b2850a613784a05336067b11a25d"}],
+      "used": ["DoorOpen03.flac", "DoorOpen07.flac", "DoorClose04.flac", "DoorClose09.flac"]
+    },
+    {
+      "id": "opengameart/4-dry-snow-steps",
+      "page": "https://opengameart.org/content/4-dry-snow-steps",
+      "author": "qubodup",
+      "license": "CC0-1.0",
+      "evidence": "页面 License(s)：CC0；包内 info.txt：Public Domain Dedication / CC0",
+      "files": [{"name": "qubodup-snow_steps_dry_0.7z", "url": "https://opengameart.org/sites/default/files/qubodup-snow_steps_dry_0.7z", "extract": "7z", "sha256": "44b2ead054a341bfa80842fdee85d2fc8a2da1ee202daf4ef114ca7a944fd329"}],
+      "used": ["snow_step_dry-01..04.flac"]
+    }
+  ],
+  "excluded": [
+    {"what": "https://opengameart.org/content/dog-barking-mono", "reason": "页面同时列 CC0 与 OGA-BY 3.0；为避免歧义改用仅 CC0 的 dog-sounds"},
+    {"what": "Kenney Sci-fi Sounds", "reason": "下载不完整且无必需素材，未使用"},
+    {"what": "Freesound、Pixabay、Sonniss 等", "reason": "需登录或许可带附加条款，按任务要求不使用"},
+    {"what": "仓库 assets/、assets.local/ 与旧原型目录", "reason": "按任务要求不读取、不复用"}
+  ]
+}

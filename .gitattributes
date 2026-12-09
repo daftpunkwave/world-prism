@@ -9,6 +9,11 @@
 *.db binary
 *.woff binary
 *.woff2 binary
+*.glb binary
+*.ttf binary
+*.ogg binary
+*.wav binary
+*.translation binary
 
 *.ps1 text eol=crlf
 *.cmd text eol=crlf

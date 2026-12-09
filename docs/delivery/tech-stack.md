@@ -25,9 +25,9 @@
 
 首版不引入：Redis、Kafka、ORM、向量数据库、状态管理库、CSS 框架、微服务、Docker。ESLint/Prettier 可选，不作为完成条件；依赖边界由 `scripts/check-boundaries.ts` 强制。
 
-### Godot 原生玩家端目标
+### Godot 原生玩家端
 
-新玩家端交付 Windows x64 桌面包。使用最新稳定的 Godot .NET 编辑器、匹配的 .NET 导出模板和最新稳定 .NET SDK。以 2026-11-24 为核对日期，候选组合为 Godot `4.7.2-stable` 和 .NET SDK `11.0.100`，目标框架为 `net11.0`。Godot 的桌面项目生成器默认设置 `net8.0`。在目标机完成 C# 场景启动和 Windows x64 导出实测后，固定验证通过的工具链。正式迁移以目标框架的运行和导出结果为准。 [Godot 稳定发布](https://godotengine.org/download/archive/4.7.2-stable) · [.NET 11 下载](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) · [Godot 桌面项目生成器](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/mono/editor/GodotTools/GodotTools.ProjectEditor/ProjectGenerator.cs)
+新玩家端交付 Windows x64 桌面包。源码与 Windows CI 固定 Godot `4.7.2-stable` .NET、匹配的 .NET 导出模板和 SDK `11.0.100`，目标为 `net11.0`。版本、锁定还原、引擎与导出运行由 `pnpm check:native` 验证。Godot 的桌面项目生成器默认设置 `net8.0`。在目标机完成 C# 场景启动和 Windows x64 导出实测后，固定验证通过的工具链。正式迁移以目标框架的运行和导出结果为准。 [Godot 稳定发布](https://godotengine.org/download/archive/4.7.2-stable) · [.NET 11 下载](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) · [Godot 桌面项目生成器](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/mono/editor/GodotTools/GodotTools.ProjectEditor/ProjectGenerator.cs)
 
 原生工程独立于 pnpm。C# 核心与网络适配使用 .NET 标准库，Godot 入口使用锁定的 `Godot.NET.Sdk` 与随版本发布的引擎程序集。用客户端目录内的 `global.json` 固定 .NET SDK，用项目引用表达依赖，用 NuGet 锁文件验证适用项目的可重复还原。客户端级 `Directory.Build.props` 固定 `RuntimeIdentifier=win-x64`，使常规还原、验证与 Godot `ExportRelease` 使用相同 RID。通过 `RestoreLockedMode` 覆盖导出时的隐式还原。新增第三方依赖沿用仓库审批要求，并在所属适配器内声明。 [Godot 发布实现](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/mono/editor/GodotTools/GodotTools/Build/BuildManager.cs) · [NuGet 锁定还原](https://learn.microsoft.com/nuget/consume-packages/package-references-in-project-files#locking-dependencies) · [code-structure.md — Godot 玩家端目录](../architecture/code-structure.md#godot-玩家端目录)
 
@@ -165,9 +165,9 @@ packages:
 |---|---|---|---|
 | `pnpm dev:server` | 已实现 | `tsx apps/server/src/main.ts` | 启动本地服务端（:3000） |
 | `pnpm dev:client` | 已实现 | Vite | 启动玩家客户端（:5173） |
-| `pnpm dev` | 已实现 | `tsx scripts/dev.ts` | 并行启动服务端和客户端，监听控制台源码变更并构建到 `apps/server/console-static/` |
-| `pnpm build` | 已实现 | 两次 `vite build` | 客户端产物 `apps/client/dist/`，控制台产物 `apps/server/console-static/` |
-| `pnpm start` | 已实现 | `tsx scripts/start.ts` | 在 `pnpm build` 后运行服务端与客户端 Vite preview |
+| `pnpm dev` | 已实现 | `tsx scripts/dev.ts` | 默认启动服务端和控制台构建观察，Godot 独立启动 |
+| `pnpm build` | 已实现 | `vite build` | 控制台产物 `apps/server/console-static/`；网页产物使用 `build:web` |
+| `pnpm start` | 已实现 | `tsx scripts/start.ts` | 默认只运行服务端；`start:web` 显式运行网页回退 |
 | `pnpm typecheck` | 已实现 | `tsc -p tsconfig.server.json && tsc -p tsconfig.browser.json` | 检查服务端与浏览器的 TypeScript |
 | `pnpm test` | 已实现 | `vitest run` | 单元、契约、集成、目录、场景测试 |
 | `pnpm test:e2e` | 已实现 | `playwright test` | 两端口启动、玩家与控制台关键路径 |
@@ -175,7 +175,8 @@ packages:
 | `pnpm check:catalog` | 已实现 | `tsx scripts/check-catalog.ts` | 检查装配的 realm/kind、能力闭包、作用域、重复绑定、拓扑和配置 schema，并对账三个 realm 模块源码访问的能力与 requires（含浏览器 `usePort` 调用、宿主固定端口清单与拒绝动态能力键） |
 | `pnpm check:assets` | 已实现 | `tsx scripts/check-assets.ts` | 核对资产清单、版本与内容包覆盖 |
 | `pnpm check:docs` | 已实现 | `tsx scripts/check-docs.ts` | 检查相对链接、锚点与表格列数 |
-| `pnpm check:ports` | 已实现 | `tsx scripts/check-ports.ts` | 启动后核对应用只监听 :5173 与 :3000，并验证端口占用失败 |
+| `pnpm check:ports` | 已实现 | `tsx scripts/check-ports.ts` | 默认只允许 :3000；`check:ports:web` 核对保留的双端口；检查绑定地址与占用失败 |
+| `pnpm check:native` | 已实现 | `tsx scripts/check-native.ts` | 原生契约、传输、架构、完整引擎日志；`--live --export` 验证隔离服务及实际包 |
 | `pnpm measure:model-evidence` | 已实现 | `tsx scripts/measure-model-evidence.ts` | 在临时目录生成三轮模型档案实测落盘字节与清理查询计划 |
 | `pnpm check` | 已实现 | 见下文 “`pnpm check` 的组成” | 每个构建步骤完成前必须通过 |
 
@@ -208,7 +209,7 @@ packages:
 
 ## 6. 本地双端拓扑
 
-现行网页模式监听 `127.0.0.1:5173` 与 `127.0.0.1:3000`。Godot 目标拓扑见 [two-endpoints.md — 原生 Demo 部署目标](../architecture/two-endpoints.md#原生-demo-部署目标)。以下配置适用于迁移切换前的网页模式。
+默认原生模式只监听 `127.0.0.1:3000`。保留的网页兼容模式监听 `127.0.0.1:5173` 与 `127.0.0.1:3000`，通过明确的 `web` 模式启用。Godot 拓扑见 [two-endpoints.md — 原生 Demo 部署目标](../architecture/two-endpoints.md#原生-demo-部署目标)。以下配置适用于迁移切换前的网页模式。
 
 ```ts
 // 客户端 Vite 配置（关键部分）；环境变量由 dev/start 脚本提供
@@ -278,4 +279,4 @@ TypeScript/JavaScript 用 JSDoc/TSDoc 块注释（`/** ... */`），Python 用 P
 
 `vitest.config.ts` 放在根目录，`include` 为 `["apps/*/tests/**/*.test.ts", "packages/*/tests/**/*.test.ts", "modules/**/tests/**/*.test.ts", "tests/{contract,integration,catalog,scenarios}/**/*.test.ts"]`。需要真实模型的测试不进入 `pnpm test`，单独放在 `tests/live/`，只在设置了相应 API key 时手动运行。
 
-`playwright.config.ts` 的 `webServer` 固定使用测试环境：`WORLD_PRISM_ASSEMBLY=local-slg-test-v1`、`WORLD_PRISM_MODEL_LAYOUT=deterministic-model-layout-v1`、`WORLD_PRISM_ROSTER=core-3`、`WORLD_PRISM_DATA_DIR=./data-e2e/run-<pid>`、`WORLD_PRISM_SERVER_HOST=127.0.0.1`、`WORLD_PRISM_SERVER_PORT=3000`、`WORLD_PRISM_CLIENT_PORT=5173`、`WORLD_PRISM_PLAYER_TOKEN=e2e-player`、`WORLD_PRISM_CONSOLE_TOKEN=e2e-console`、`WORLD_PRISM_OPERATOR_TOKEN=e2e-operator`、`WORLD_PRISM_RESEARCHER_TOKEN=e2e-researcher`、`WORLD_PRISM_EVALUATOR_TOKEN=e2e-evaluator`；命令为 `pnpm build && pnpm start`，每次运行使用独立的 `data-e2e/run-<pid>` 目录（以进程号隔离，Playwright 在 webServer 启动前清空该目录，保证全新世界），并以 `GET http://127.0.0.1:3000/api/v1/health` 返回 ready 作为就绪判据。`data-e2e/` 也加入 `.gitignore`。
+`createE2EConfig` 共用隔离的确定性测试装配、`core-3` 名册与五种角色的专用虚构测试令牌；具体固定样本值由测试配置定义，不是生产凭据。`playwright.config.ts` 显式选择 `web`，先执行 `pnpm build:web` 再 `pnpm start`；`playwright.native.config.ts` 选择 `godot`，只构建控制台并启动唯一服务监听。每次运行使用随机 UUID 命名的独立 `data-e2e/run-<uuid>` 目录，不清理或复用可能属于旧进程的存档。两种模式均禁止复用未知服务，并以 `GET http://127.0.0.1:3000/api/v1/health` 返回 ready 作为就绪判据；`data-e2e/` 不纳入 Git。

@@ -94,6 +94,8 @@ export type ConsoleHotPathTiming = z.infer<typeof consoleHotPathTimingSchema>;
 export const consoleHealthResponseSchema = z
   .object({
     status: consoleHealthStatusSchema,
+    /** 省略时沿用旧网页部署；ports.client 在原生模式只是兼容元数据，不代表监听。 */
+    playerClient: z.enum(["godot", "web"]).optional(),
     ports: z
       .object({
         client: z.number().int().positive(),

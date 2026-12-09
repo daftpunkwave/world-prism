@@ -116,7 +116,11 @@ function walkRepositoryFiles(root: string): string[] {
       const childRelative = relativeDirectory === "" ? entry.name : `${relativeDirectory}/${entry.name}`;
       if (entry.isDirectory()) {
         const rootLocalMaterial = relativeDirectory === "" && entry.name.endsWith(LOCAL_MATERIAL_SUFFIX);
-        if (!isSkippedDirectory(entry.name) && !rootLocalMaterial) {
+        // 原生缓存有固定位置且被应用的 .gitignore 排除；制作脚本与显式传入源码仍检查。
+        const nativeGenerated = childRelative === "apps/player-godot/artifacts"
+          || childRelative === "apps/player-godot/ArtSource/downloads" || childRelative === "apps/player-godot/ArtSource/work"
+          || /^apps\/player-godot\/Player\.(Core|Transport|Godot|Verification)\/(bin|obj)$/.test(childRelative);
+        if (!isSkippedDirectory(entry.name) && !rootLocalMaterial && !nativeGenerated) {
           walk(childRelative);
         }
       } else if (entry.isFile()) {

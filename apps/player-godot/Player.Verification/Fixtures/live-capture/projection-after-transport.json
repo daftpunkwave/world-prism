@@ -1,0 +1,637 @@
+{
+  "agreements": [
+    {
+      "agreementId": "agr-64x1s6x6qrmc",
+      "expiresAtTick": 25,
+      "parties": [
+        "player-1",
+        "species-flora"
+      ],
+      "proposerId": "player-1",
+      "status": "proposed",
+      "supersedesId": null,
+      "terms": [
+        {
+          "progress": 0,
+          "status": "open",
+          "term": {
+            "kind": "water-allocation",
+            "obligorId": "player-1",
+            "policy": "rotation",
+            "untilTick": 96
+          }
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "awaitingReplyFrom": [],
+  "campaign": {
+    "campaignId": "cmp-9054nys9erap",
+    "commission": "整理物资与消息，召集一次议事。",
+    "factionId": "human-neutral",
+    "factionName": "灰港公社",
+    "outcome": null,
+    "startTick": 0,
+    "status": "running"
+  },
+  "characters": [
+    {
+      "agentId": "human-alien-accord",
+      "factionId": "human-alien-accord",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "乔述",
+      "nodeId": "grayharbor",
+      "publicClaim": "可监督的交换",
+      "role": "远星协进会党魁"
+    },
+    {
+      "agentId": "human-earth-alliance",
+      "factionId": "human-earth-alliance",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "林芜",
+      "nodeId": "grayharbor",
+      "publicClaim": "共治",
+      "role": "地生共约党魁"
+    },
+    {
+      "agentId": "human-independent",
+      "factionId": "human-independent",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "岑雁",
+      "nodeId": "grayharbor",
+      "publicClaim": "自主",
+      "role": "砾火同盟党魁"
+    },
+    {
+      "agentId": "human-pacifist",
+      "factionId": "human-pacifist",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "唐箴",
+      "nodeId": "grayharbor",
+      "publicClaim": "保护平民",
+      "role": "止戈议团党魁"
+    },
+    {
+      "agentId": "npc-ahe",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "阿禾",
+      "nodeId": "grayharbor",
+      "publicClaim": "每个人都要吃饭",
+      "role": "配给 / 食堂 / 民意"
+    },
+    {
+      "agentId": "npc-luchen",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "陆沉",
+      "nodeId": "grayharbor",
+      "publicClaim": "出了事要有人管",
+      "role": "治安 / 民兵联络"
+    },
+    {
+      "agentId": "npc-muzhi",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "穆枝",
+      "nodeId": "grayharbor",
+      "publicClaim": "先救人",
+      "role": "医政 / 医院"
+    },
+    {
+      "agentId": "npc-qilu",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "祁录",
+      "nodeId": "grayharbor",
+      "publicClaim": "没有出处的话只能当传闻",
+      "role": "档案 / 记录 / 情报"
+    },
+    {
+      "agentId": "npc-taoan",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "陶安",
+      "nodeId": "grayharbor",
+      "publicClaim": "能修就不拆",
+      "role": "工务长 / 工程"
+    },
+    {
+      "agentId": "npc-wenyuan",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "温原",
+      "nodeId": "grayharbor",
+      "publicClaim": "公平透明",
+      "role": "物资官 / 库房"
+    },
+    {
+      "agentId": "npc-wenzhao",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "闻昭",
+      "nodeId": "grayharbor",
+      "publicClaim": "账目优先",
+      "role": "行政主管 / 资深支持者"
+    },
+    {
+      "agentId": "npc-yinuo",
+      "factionId": "human-neutral",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "伊诺",
+      "nodeId": "grayharbor",
+      "publicClaim": "重递信承诺",
+      "role": "通信官 / 广播"
+    },
+    {
+      "agentId": "species-extraterrestrial",
+      "factionId": "species-extraterrestrial",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "洛",
+      "nodeId": "anchor",
+      "publicClaim": "精确",
+      "role": "观察使 / 泊星者最高决策者"
+    },
+    {
+      "agentId": "species-fauna",
+      "factionId": "species-fauna",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "追风",
+      "nodeId": "pass",
+      "publicClaim": "重同路经历",
+      "role": "迁徙向导 / 巡裔最高决策者"
+    },
+    {
+      "agentId": "species-flora",
+      "factionId": "species-flora",
+      "injured": false,
+      "injuredUntilTick": null,
+      "name": "青枝",
+      "nodeId": "orchard",
+      "publicClaim": "长时耐心",
+      "role": "园护 / 根庭最高决策者"
+    }
+  ],
+  "cityResources": null,
+  "clock": {
+    "day": 1,
+    "hour": 12,
+    "mode": "running",
+    "runVersion": 1,
+    "worldTick": 12
+  },
+  "conversations": [
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-2n69tbsq75cz",
+      "seq": 0,
+      "speakerId": "player-1",
+      "speakerName": "player-1",
+      "text": "仓里能拿出多少供给？我要一份清单。",
+      "worldTick": 1
+    },
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-qcqzqqmbyy55",
+      "seq": 1,
+      "speakerId": "npc-wenyuan",
+      "speakerName": "温原",
+      "text": "我知道了。",
+      "worldTick": 1
+    },
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-gbdp3kzc70cc",
+      "seq": 0,
+      "speakerId": "player-1",
+      "speakerName": "player-1",
+      "text": "我们先把本周议程和三票的账算清楚。",
+      "worldTick": 1
+    },
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-8ew7mdm72e96",
+      "seq": 1,
+      "speakerId": "npc-wenzhao",
+      "speakerName": "闻昭",
+      "text": "我知道了。",
+      "worldTick": 1
+    },
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-z40827dtke26",
+      "seq": 0,
+      "speakerId": "player-1",
+      "speakerName": "player-1",
+      "text": "隘口的伤员需要止戈的救援队，公社可以出医疗材料。",
+      "worldTick": 4
+    },
+    {
+      "channel": "face-to-face",
+      "dialogueId": "dlg-xnhbsb3gsjn4",
+      "seq": 1,
+      "speakerId": "human-pacifist",
+      "speakerName": "human-pacifist",
+      "text": "我知道了。",
+      "worldTick": 4
+    }
+  ],
+  "inbox": [
+    {
+      "kind": "message",
+      "sourceId": "npc-yinuo",
+      "text": "最近消息很多，没核实的我不会往外发。",
+      "worldTick": 0
+    },
+    {
+      "kind": "message",
+      "sourceId": "npc-wenzhao",
+      "text": "党魁，第一周的议程我先列了三项；t144 之前你得凑够三票。",
+      "worldTick": 0
+    },
+    {
+      "kind": "message",
+      "sourceId": "npc-wenyuan",
+      "text": "仓里的供给每天都在少，我需要知道哪些承诺是真的。",
+      "worldTick": 0
+    },
+    {
+      "kind": "message",
+      "sourceId": "species-flora",
+      "text": "我知道了。",
+      "worldTick": 2
+    },
+    {
+      "kind": "broadcast",
+      "sourceId": "npc-shenli",
+      "text": "中继读数持续下降。照现在的分水方式，几天后远程通信就会变慢。修一次需要能源 10、供给 5。",
+      "worldTick": 2
+    },
+    {
+      "kind": "broadcast",
+      "sourceId": "npc-suhui",
+      "text": "隘口有 6 名受伤的迁徙者，需要医疗材料，最好在第 2 天结束前送到医疗点。",
+      "worldTick": 6
+    }
+  ],
+  "invitations": [],
+  "map": {
+    "nodes": [
+      {
+        "facilities": [
+          "relay",
+          "field-hospital"
+        ],
+        "name": "灰港中继站",
+        "nodeId": "grayharbor",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "facilities": [
+          "sluice"
+        ],
+        "name": "旧堤水闸",
+        "nodeId": "watergate",
+        "x": 12,
+        "y": 5
+      },
+      {
+        "facilities": [
+          "clinic"
+        ],
+        "name": "灼痕果园",
+        "nodeId": "orchard",
+        "x": 19,
+        "y": 9
+      },
+      {
+        "facilities": [
+          "outpost"
+        ],
+        "name": "迁徙隘口",
+        "nodeId": "pass",
+        "x": 4,
+        "y": 8
+      },
+      {
+        "facilities": [
+          "archive-vault"
+        ],
+        "name": "战前档案库",
+        "nodeId": "archive",
+        "x": 6,
+        "y": 17
+      },
+      {
+        "facilities": [
+          "landing-anchor"
+        ],
+        "name": "降落锚区",
+        "nodeId": "anchor",
+        "x": 18,
+        "y": 18
+      }
+    ],
+    "roads": [
+      {
+        "fromNodeId": "grayharbor",
+        "risk": 0,
+        "roadId": "r-gh-wg",
+        "status": "open",
+        "toNodeId": "watergate",
+        "travelTicks": 4
+      },
+      {
+        "fromNodeId": "grayharbor",
+        "risk": 0,
+        "roadId": "r-gh-or",
+        "status": "open",
+        "toNodeId": "orchard",
+        "travelTicks": 5
+      },
+      {
+        "fromNodeId": "grayharbor",
+        "risk": 1,
+        "roadId": "r-gh-ps",
+        "status": "open",
+        "toNodeId": "pass",
+        "travelTicks": 6
+      },
+      {
+        "fromNodeId": "grayharbor",
+        "risk": 1,
+        "roadId": "r-gh-ar",
+        "status": "open",
+        "toNodeId": "archive",
+        "travelTicks": 4
+      },
+      {
+        "fromNodeId": "grayharbor",
+        "risk": 0,
+        "roadId": "r-gh-an",
+        "status": "restricted",
+        "toNodeId": "anchor",
+        "travelTicks": 5
+      },
+      {
+        "fromNodeId": "watergate",
+        "risk": 0,
+        "roadId": "r-wg-or",
+        "status": "open",
+        "toNodeId": "orchard",
+        "travelTicks": 3
+      },
+      {
+        "fromNodeId": "watergate",
+        "risk": 2,
+        "roadId": "r-wg-ps",
+        "status": "open",
+        "toNodeId": "pass",
+        "travelTicks": 7
+      },
+      {
+        "fromNodeId": "pass",
+        "risk": 1,
+        "roadId": "r-ps-ar",
+        "status": "open",
+        "toNodeId": "archive",
+        "travelTicks": 5
+      },
+      {
+        "fromNodeId": "orchard",
+        "risk": 1,
+        "roadId": "r-or-an",
+        "status": "restricted",
+        "toNodeId": "anchor",
+        "travelTicks": 6
+      }
+    ]
+  },
+  "meters": {
+    "migrationSafety": {
+      "level": "stable",
+      "value": 50
+    },
+    "orchardWater": {
+      "level": "stable",
+      "value": 50
+    },
+    "relayStability": {
+      "level": "stable",
+      "value": 45
+    },
+    "watergateAllocation": "harbor-first"
+  },
+  "notebook": [
+    {
+      "body": "过去三季里有两季优先供给灰港，果园的实际用水低于约定。",
+      "evidenceId": "ev-water-ledger",
+      "kind": "evidence",
+      "source": "start",
+      "title": "水闸历年分水账"
+    }
+  ],
+  "notifications": [
+    {
+      "kind": "public",
+      "text": "中继读数持续下降。照现在的分水方式，几天后远程通信就会变慢。修一次需要能源 10、供给 5。",
+      "worldTick": 2
+    },
+    {
+      "kind": "public",
+      "text": "隘口有 6 名受伤的迁徙者，需要医疗材料，最好在第 2 天结束前送到医疗点。",
+      "worldTick": 6
+    }
+  ],
+  "stockpiles": [
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "adequate",
+      "medicalLevel": "adequate",
+      "nodeId": "anchor",
+      "ownerFactionId": "human-alien-accord",
+      "stockpileId": "sp-accord",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": {
+        "energy": 12,
+        "medical": 8,
+        "supply": 52
+      },
+      "delegation": {
+        "remaining": {
+          "energy": 6,
+          "medical": 4,
+          "supply": 7
+        },
+        "untilTick": 168
+      },
+      "energyLevel": "adequate",
+      "medicalLevel": "adequate",
+      "nodeId": "grayharbor",
+      "ownerFactionId": "human-neutral",
+      "stockpileId": "sp-commons",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "adequate",
+      "medicalLevel": "adequate",
+      "nodeId": "orchard",
+      "ownerFactionId": "human-earth-alliance",
+      "stockpileId": "sp-earth",
+      "supplyLevel": "surplus"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "scarce",
+      "medicalLevel": "adequate",
+      "nodeId": "pass",
+      "ownerFactionId": "species-fauna",
+      "stockpileId": "sp-fauna",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "scarce",
+      "medicalLevel": "adequate",
+      "nodeId": "orchard",
+      "ownerFactionId": "species-flora",
+      "stockpileId": "sp-flora",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "adequate",
+      "medicalLevel": "adequate",
+      "nodeId": "pass",
+      "ownerFactionId": "human-independent",
+      "stockpileId": "sp-rubble",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "adequate",
+      "medicalLevel": "scarce",
+      "nodeId": "anchor",
+      "ownerFactionId": "species-extraterrestrial",
+      "stockpileId": "sp-star",
+      "supplyLevel": "adequate"
+    },
+    {
+      "amounts": null,
+      "delegation": null,
+      "energyLevel": "adequate",
+      "medicalLevel": "adequate",
+      "nodeId": "grayharbor",
+      "ownerFactionId": "human-pacifist",
+      "stockpileId": "sp-truce",
+      "supplyLevel": "adequate"
+    }
+  ],
+  "tasks": [
+    {
+      "commandStatus": "accepted",
+      "delayNoticeSent": false,
+      "departTick": 3,
+      "kind": "own",
+      "nominalCompletionTick": 9,
+      "params": {
+        "cargo": {
+          "energy": 0,
+          "medical": 0,
+          "supply": 8
+        },
+        "fromStockpileId": "sp-commons",
+        "toStockpileId": "sp-earth"
+      },
+      "participants": [],
+      "route": null,
+      "taskId": "task-syy5jg8tb02g",
+      "taskStatus": "completed",
+      "taskType": "transport",
+      "teamId": "team-commons"
+    }
+  ],
+  "teams": [
+    {
+      "delegatedToMe": false,
+      "nodeId": "anchor",
+      "ownerFactionId": "human-alien-accord",
+      "status": "idle",
+      "teamId": "team-accord"
+    },
+    {
+      "delegatedToMe": true,
+      "nodeId": "orchard",
+      "ownerFactionId": "human-neutral",
+      "status": "idle",
+      "teamId": "team-commons"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "orchard",
+      "ownerFactionId": "human-earth-alliance",
+      "status": "idle",
+      "teamId": "team-earth"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "pass",
+      "ownerFactionId": "species-fauna",
+      "status": "idle",
+      "teamId": "team-fauna"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "orchard",
+      "ownerFactionId": "species-flora",
+      "status": "idle",
+      "teamId": "team-flora"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "pass",
+      "ownerFactionId": "human-independent",
+      "status": "idle",
+      "teamId": "team-rubble"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "anchor",
+      "ownerFactionId": "species-extraterrestrial",
+      "status": "idle",
+      "teamId": "team-star"
+    },
+    {
+      "delegatedToMe": false,
+      "nodeId": "pass",
+      "ownerFactionId": "human-pacifist",
+      "status": "idle",
+      "teamId": "team-truce"
+    }
+  ]
+}

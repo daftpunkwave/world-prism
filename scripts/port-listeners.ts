@@ -6,6 +6,7 @@
 export interface ListenerRecord {
   readonly pid: number;
   readonly port: number;
+  readonly address?: string;
 }
 
 export const macOSListenerArgs = [
@@ -26,7 +27,7 @@ export function parseMacOSListeners(output: string): readonly ListenerRecord[] {
     } else if (line.startsWith("n") && pid > 0) {
       const match = /:(\d+)$/.exec(line);
       if (match !== null) {
-        records.push({ pid, port: Number(match[1]) });
+        records.push({ pid, port: Number(match[1]), address: line.slice(1).replace(/:\d+$/, "") });
       }
     }
   }

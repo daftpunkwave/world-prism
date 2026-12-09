@@ -1,0 +1,69 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+
+# Visual Studio Version 17
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Player.Godot", "Player.Godot.csproj", "{C67BA4CC-F087-49A8-9CE0-036A966C80D3}"
+
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Player.Core", "..\Player.Core\Player.Core.csproj", "{4BF4E85F-E88C-453B-8504-24CF767DE7CF}"
+
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Player.Transport", "..\Player.Transport\Player.Transport.csproj", "{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}"
+
+EndProject
+
+Global
+
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+
+		Debug|Any CPU = Debug|Any CPU
+
+		ExportDebug|Any CPU = ExportDebug|Any CPU
+
+		ExportRelease|Any CPU = ExportRelease|Any CPU
+
+	EndGlobalSection
+
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+
+		{C67BA4CC-F087-49A8-9CE0-036A966C80D3}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.ExportRelease|Any CPU.ActiveCfg = Release|Any CPU
+
+		{4BF4E85F-E88C-453B-8504-24CF767DE7CF}.ExportRelease|Any CPU.Build.0 = Release|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.ExportRelease|Any CPU.ActiveCfg = Release|Any CPU
+
+		{4B664358-9C35-4CCD-A5C3-C03644ADA6ED}.ExportRelease|Any CPU.Build.0 = Release|Any CPU
+
+	EndGlobalSection
+
+EndGlobal

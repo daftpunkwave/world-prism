@@ -326,6 +326,7 @@ export async function startHost(options: HostOptions): Promise<RunningHost> {
     reads,
     operations,
     lifecycle,
+    operationReceipts: journal,
     gameContent: core.gameContent,
     content,
     sessionAssembly: core.sessionAssembly,

@@ -1,0 +1,15 @@
+{
+  "body": {
+    "acceptedEventIds": [],
+    "commandId": "cmd-5dk3rq26451v",
+    "commandStatus": "rejected",
+    "operationId": null,
+    "reasonCode": "draw-limit-exceeded",
+    "receiptId": "rcp-6mr6qwwj041f",
+    "result": null,
+    "resultingVersions": {},
+    "safeMessage": "超过委托余额",
+    "worldTick": 1
+  },
+  "status": 200
+}

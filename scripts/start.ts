@@ -8,7 +8,9 @@ import {
   loadProjectEnvironment,
   serverProcess,
   supervise,
+  usesWebPlayer,
 } from "./processes";
 
+if (process.argv.includes("--web")) process.env["WORLD_PRISM_PLAYER_CLIENT"] = "web";
 loadProjectEnvironment();
-process.exitCode = await supervise([serverProcess(), clientPreviewProcess()]);
+process.exitCode = await supervise([serverProcess(), ...(usesWebPlayer() ? [clientPreviewProcess()] : [])]);

@@ -1,0 +1,28 @@
+{
+  "body": {
+    "acceptedEventIds": [
+      "evt-rc7ec71vdc75",
+      "evt-z2vv3g0mc5ng",
+      "evt-p59psmk910v7"
+    ],
+    "commandId": "cmd-rbs9w5n6aar0",
+    "commandStatus": "accepted",
+    "operationId": null,
+    "reasonCode": null,
+    "receiptId": "rcp-qtwf0tkjc07e",
+    "result": {
+      "departTick": 3,
+      "taskId": "task-syy5jg8tb02g"
+    },
+    "resultingVersions": {
+      "delegation:del-pjhyn5cgk650": 2,
+      "stockpile:sp-commons": 2,
+      "task-invitation:inv-8fgqpjbkahnm": 1,
+      "task:task-syy5jg8tb02g": 1,
+      "team:team-commons": 2
+    },
+    "safeMessage": null,
+    "worldTick": 1
+  },
+  "status": 200
+}

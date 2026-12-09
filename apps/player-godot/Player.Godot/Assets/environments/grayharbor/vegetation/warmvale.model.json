@@ -1,0 +1,466 @@
+{
+  "assets": {
+    "env.warmvale.gc-fern.a": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-fern.a.glb",
+      "footprintMeters": {
+        "x": 1.74,
+        "z": 2.02
+      },
+      "groundCover": true,
+      "heightMeters": 0.8,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-fern",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.85,
+            1.0,
+            0.95
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-fern-dark",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.55,
+            0.75,
+            0.9
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Low spreading fern clump (~0.8 m high, ~2 m wide): damp ground, tree feet, path edges, shade under root trees. Scale 0.7-1.4; scatter in loose carpets 1.2-2 m apart, mixed with gc-fern.b and gc-moss.a.",
+      "skirtMeters": 0.1,
+      "triangles": 738
+    },
+    "env.warmvale.gc-fern.b": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-fern.b.glb",
+      "footprintMeters": {
+        "x": 1.67,
+        "z": 1.61
+      },
+      "groundCover": true,
+      "heightMeters": 1.2,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-fern",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.85,
+            1.0,
+            0.95
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-fern-dark",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.55,
+            0.75,
+            0.9
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Upright shuttlecock fern (~1.2 m, vase shaped): banks of channels and pools, around rocks and buildings. Scale 0.8-1.2; small groups of 2-4 about 1 m apart.",
+      "skirtMeters": 0.1,
+      "triangles": 632
+    },
+    "env.warmvale.gc-glowcap.a": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-glowcap.a.glb",
+      "footprintMeters": {
+        "x": 2.0,
+        "z": 1.87
+      },
+      "groundCover": true,
+      "heightMeters": 0.8,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-stump",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.7,
+            0.62,
+            0.55
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-moss",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.82,
+            1.0,
+            0.8
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.glowcap",
+          "role": "bio-glow",
+          "shader": "standard",
+          "surface": "trim.fabric.canvas",
+          "tint": [
+            0.62,
+            0.95,
+            0.86
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Mossy stump with glowing fungus caps (bio-glow, teal at night): sparingly, 1 per 150-300 m2 under root trees, along paths and near nursery pools. Scale 0.8-1.3.",
+      "skirtMeters": 0.12,
+      "triangles": 1085
+    },
+    "env.warmvale.gc-lily.a": {
+      "budget": 600,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-lily.a.glb",
+      "footprintMeters": {
+        "x": 2.91,
+        "z": 2.29
+      },
+      "groundCover": true,
+      "heightMeters": 0.36,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-lily",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.6,
+            0.92,
+            1.2
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-lily-bud",
+          "shader": "foliage",
+          "surface": "trim.fabric.canvas",
+          "tint": [
+            1.0,
+            0.86,
+            0.86
+          ]
+        }
+      ],
+      "pivot": "water surface at the cluster center",
+      "placement": "Floating lily cluster (~2.9 x 2.3 m, one rimmed giant pad + ~20 notched pads + 2 pale buds): pivot at the WATER SURFACE (place at water level, not the bed), only in calm warm water (lagoons, pools, channels) at least 0.3 m deep and 1 m from the shore. Scale 0.7-1.5, random yaw; groups of 2-6 with gaps of open water between them.",
+      "skirtMeters": 0.14,
+      "triangles": 459
+    },
+    "env.warmvale.gc-moss.a": {
+      "budget": 600,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-moss.a.glb",
+      "footprintMeters": {
+        "x": 2.7,
+        "z": 2.39
+      },
+      "groundCover": true,
+      "heightMeters": 0.49,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-moss",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.82,
+            1.0,
+            0.8
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-moss-bloom",
+          "shader": "foliage",
+          "surface": "trim.fabric.canvas",
+          "tint": [
+            0.98,
+            0.62,
+            0.5
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Moss hummock patch (~2.7 x 2.4 m; mounds <= 0.35 m, coral sporophyte stalks to ~0.5 m): carpets the island and valley floor; overlap freely (spacing 1.5-2.5 m), scale 0.7-1.6, random yaw; fine on slopes up to ~20 degrees.",
+      "skirtMeters": 0.08,
+      "triangles": 429
+    },
+    "env.warmvale.gc-reeds.a": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-reeds.a.glb",
+      "footprintMeters": {
+        "x": 2.8,
+        "z": 2.22
+      },
+      "groundCover": true,
+      "heightMeters": 1.85,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-reed",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.95,
+            1.0,
+            1.1
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-reed-straw",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.98,
+            0.95,
+            0.62
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-reed-head",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.6,
+            0.4,
+            0.3
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Dense cattail clump for lagoon edges: pivot on the mud/bank at the waterline, fine in 0-0.35 m deep water. Scale 0.8-1.2, random yaw; plant in drifts of 3-8 clumps 0.8-1.5 m apart following the shoreline, mixed 2:1 with gc-reeds.b.",
+      "skirtMeters": 0.121,
+      "triangles": 743
+    },
+    "env.warmvale.gc-reeds.b": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-reeds.b.glb",
+      "footprintMeters": {
+        "x": 2.58,
+        "z": 1.89
+      },
+      "groundCover": true,
+      "heightMeters": 2.25,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-reed",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.95,
+            1.0,
+            1.1
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-reed-straw",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.98,
+            0.95,
+            0.62
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-reed-head",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.6,
+            0.4,
+            0.3
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Sparse tall reeds with plumes and three cattails: same placement as gc-reeds.a, slightly further into the water (0.1-0.45 m deep) or behind it on the bank. Scale 0.85-1.15.",
+      "skirtMeters": 0.121,
+      "triangles": 1116
+    },
+    "env.warmvale.gc-root-knee.a": {
+      "budget": 1200,
+      "file": "environments/grayharbor/vegetation/env.warmvale.gc-root-knee.a.glb",
+      "footprintMeters": {
+        "x": 2.16,
+        "z": 2.68
+      },
+      "groundCover": true,
+      "heightMeters": 0.66,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-rootbark",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.86,
+            0.84,
+            0.8
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-algae",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.5,
+            0.62,
+            0.55
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Root knees, arching knee-root loops and pencil pneumatophores on half-buried runners (~2.2 x 2.7 m, up to ~0.65 m): lagoon shallows and wet mud near root trees; pivot on the bed in water 0-0.3 m deep or on mud. Scale 0.8-1.5 (use >= 1.2 in water deeper than 0.2 m), clusters of 2-5 within 3 m.",
+      "skirtMeters": 0.14,
+      "triangles": 1113
+    },
+    "env.warmvale.root-tree.a": {
+      "budget": 9000,
+      "file": "environments/grayharbor/vegetation/env.warmvale.root-tree.a.glb",
+      "footprintMeters": {
+        "x": 14.7,
+        "z": 14.35
+      },
+      "groundCover": false,
+      "heightMeters": 11.28,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-rootbark",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.86,
+            0.84,
+            0.8
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-canopy",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.66,
+            0.92,
+            1.25
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-canopy-dark",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.44,
+            0.66,
+            1.05
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Iconic warm-valley root tree (~11.3 m, crown ~14.5 m): landmark tree on banks and islands; the prop-root cage may stand half in the water (roots end at -0.12 m). Keep 12-18 m between trees, scale 0.85-1.2, random yaw. Surround its feet with gc-fern/gc-moss/gc-glowcap; reeds and gc-root-knee.a where the cage meets water.",
+      "skirtMeters": 0.14,
+      "triangles": 7607
+    },
+    "env.warmvale.root-tree.b": {
+      "budget": 9000,
+      "file": "environments/grayharbor/vegetation/env.warmvale.root-tree.b.glb",
+      "footprintMeters": {
+        "x": 8.82,
+        "z": 8.13
+      },
+      "groundCover": false,
+      "heightMeters": 7.07,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-rootbark",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.86,
+            0.84,
+            0.8
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-canopy",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.66,
+            0.92,
+            1.25
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-canopy-dark",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.44,
+            0.66,
+            1.05
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Young root tree (~7 m): fills between root-tree.a and along channels; spacing 7-10 m, scale 0.85-1.25.",
+      "skirtMeters": 0.14,
+      "triangles": 4398
+    },
+    "env.warmvale.tree-fern.a": {
+      "budget": 3000,
+      "file": "environments/grayharbor/vegetation/env.warmvale.tree-fern.a.glb",
+      "footprintMeters": {
+        "x": 5.94,
+        "z": 5.45
+      },
+      "groundCover": false,
+      "heightMeters": 5.14,
+      "materials": [
+        {
+          "name": "mat.env.warmvale.plant-fern-trunk",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.55,
+            0.45,
+            0.38
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-fern",
+          "shader": "foliage",
+          "surface": "trim.nature.moss",
+          "tint": [
+            0.85,
+            1.0,
+            0.95
+          ]
+        },
+        {
+          "name": "mat.env.warmvale.plant-fern-dry",
+          "shader": "foliage",
+          "surface": "trim.nature.bark",
+          "tint": [
+            0.88,
+            0.62,
+            0.4
+          ]
+        }
+      ],
+      "pivot": "ground center at (0,0,0); geometry below is a skirt",
+      "placement": "Tree fern (~5.1 m, umbrella crown ~5.9 m wide, brown dead-frond skirt): valley floor, pool banks, between root trees; groups of 2-5 spaced 3-5 m. Scale 0.8-1.25 (1.0-1.25 reaches the 4-6 m range), random yaw, slope up to 25 degrees.",
+      "skirtMeters": 0.131,
+      "triangles": 2326
+    }
+  },
+  "biome": "env.warmvale",
+  "coordinates": "meters, glTF/Godot local space (Y up); footprint x/z; one mesh per GLB",
+  "license": "original work, procedurally generated by ArtSource/blender scripts",
+  "schemaVersion": 1,
+  "source": "ArtSource/blender/build_vegetation_warmvale.py (+ veg_warmvale_kit/_water/_ground/_trees.py)"
+}

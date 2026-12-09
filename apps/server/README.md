@@ -12,7 +12,8 @@
 - `buildPlayerProjection`：从世界/地图端口与内容索引构建严格玩家投影；缺失指标时拒绝构建，不合成数值。
 - `module-catalog` 显式登记服务端模块与浏览器描述符，宿主按解析计划启动 provider 并取得公开端口与规则贡献。
 - 宿主通过 `transport.http-ws.fastify` 的 `createApp/listen` 获取应用与监听，通过 `platform.operations.standard` 的快照/恢复/重开编排调用存档。
-- `pnpm dev:server`：先加载项目根 `.env`（进程环境中的同名变量优先），再读取 `WORLD_PRISM_SERVER_HOST`、`WORLD_PRISM_SERVER_PORT`、`WORLD_PRISM_CLIENT_PORT`、`WORLD_PRISM_DATA_DIR`、`WORLD_PRISM_ASSEMBLY`、`WORLD_PRISM_MODEL_LAYOUT`、`WORLD_PRISM_ROSTER`、`WORLD_PRISM_TRACE_SPANS_RETENTION_DAYS` 与角色令牌；只监听 `127.0.0.1:3000`，玩家登录地址使用 `5173`，控制台登录地址使用 `3000/console/`。缺省的玩家与控制台令牌生成后写入 `<WORLD_PRISM_DATA_DIR>/dev-tokens.json`，只在生成当次打印带令牌的登录地址。
+- `pnpm dev:server`：先加载项目根 `.env`（进程环境中的同名变量优先），再读取 `WORLD_PRISM_SERVER_HOST`、`WORLD_PRISM_SERVER_PORT`、`WORLD_PRISM_CLIENT_PORT`、`WORLD_PRISM_DATA_DIR`、`WORLD_PRISM_ASSEMBLY`、`WORLD_PRISM_MODEL_LAYOUT`、`WORLD_PRISM_ROSTER`、`WORLD_PRISM_TRACE_SPANS_RETENTION_DAYS` 与角色令牌；只监听 `127.0.0.1:3000`，默认 `WORLD_PRISM_PLAYER_CLIENT=godot`，原生进程主动连接且不监听；网页回退才使用 `5173`。控制台登录地址使用 `3000/console/`。缺省令牌写入 `<WORLD_PRISM_DATA_DIR>/dev-tokens.json`，原生玩家令牌不打印为 URL；控制台与网页回退沿用生成当次的登录地址。
+- `GET /api/v1/campaign/operations/:operationId`：按认证世界与主体只读核对已记录的玩家运营结果，跨分支和重启有效；不重放、不切换在线分支，404 保持待核对。
 - WS 玩家频道：订阅快照、命令后的顶层 delta、按 `fromStreamSeq` 补发最近 200 条增量；缺口回退快照。
 - 控制台研究与评估接口：健康总览、模块目录、仓库装配详情、模型布局只读与静态校验、世界时间线、Agent 检查器、记忆/观察、turn 证据、artifact、trace、分支事件对比、调试（队列、turn 摘要校验、调试唤醒）、run/实验列表与创建、run 启停/报告及脱敏导出；`/console/*` 静态资源由同一服务端监听提供。
 - `console.health` 每 2 秒推送快照，`console.timeline` 在世界变化后推送，二者使用独立频道序号。
@@ -57,7 +58,7 @@ WORLD_PRISM_OPENAI_COMPAT_API_KEY=<密钥>
 
 ## 运行确定性模型测试装配
 
-要观察岑雁的两轮模型决策，可使用测试装配启动双端。向岑雁发送含“护送”的话，夹具先查询局势，下一轮提交决定，随后由独立的对白模型调用生成回复。使用专用数据目录可以保留其他运行的冻结装配及存档。
+要观察岑雁的两轮模型决策，可使用测试装配启动服务端并独立运行 Godot；`dev:web` 可运行保留的网页回归。向岑雁发送含“护送”的话，夹具先查询局势，下一轮提交决定，随后由独立的对白模型调用生成回复。使用专用数据目录可以保留其他运行的冻结装配及存档。
 
 ```powershell
 $env:WORLD_PRISM_ASSEMBLY = "local-slg-test-v1"

@@ -1,0 +1,15 @@
+{
+  "body": {
+    "acceptedEventIds": [],
+    "commandId": "cmd-g2prwgr4nmx7",
+    "commandStatus": "rejected",
+    "operationId": null,
+    "reasonCode": "campaign-exists",
+    "receiptId": "rcp-x20nd0x5a4q6",
+    "result": null,
+    "resultingVersions": {},
+    "safeMessage": "当前分支已经存在 campaign",
+    "worldTick": 0
+  },
+  "status": 200
+}

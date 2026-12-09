@@ -1,0 +1,891 @@
+[
+  {
+    "atMs": 1736,
+    "label": "campaign.reset",
+    "request": null,
+    "response": {
+      "body": {
+        "branchId": "br-gs2m62z3ca9q"
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 4943,
+    "label": "command:campaign.start",
+    "request": {
+      "commandId": "cmd-dk4q38htb2ft",
+      "payload": {
+        "factionId": "human-neutral"
+      },
+      "schemaVersion": 1,
+      "type": "campaign.start"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-2jckf0d6ztzw",
+          "evt-pxd3w9cpdqg1",
+          "evt-bfbn9vsgt0dr",
+          "evt-vqphq6m5a04p",
+          "evt-h2armkaxtx2k",
+          "evt-m3cnx6hmsxbx",
+          "evt-82ahvgz2g7av",
+          "evt-nrjw20terb15",
+          "evt-tpr1brdcns8c",
+          "evt-mj1ac6tmep07",
+          "evt-wd5bz4223qt5",
+          "evt-eye8rw47bv5q",
+          "evt-fxt2a33k3jaz",
+          "evt-zxkfq769mxvp",
+          "evt-r7rhdyfyax7n",
+          "evt-m2j20gzcyxyg",
+          "evt-4e1gy517k3ps",
+          "evt-xry42ctqh3fy",
+          "evt-41vwcxqfs7mg",
+          "evt-b0cq2p0ad8h6",
+          "evt-14eerhw52gxf",
+          "evt-7sav1e6mk1bb",
+          "evt-v7j5g57kjre0"
+        ],
+        "commandId": "cmd-dk4q38htb2ft",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-447x7srrat82",
+        "result": {
+          "campaignId": "cmp-9054nys9erap"
+        },
+        "resultingVersions": {
+          "campaign:campaign": 1,
+          "character:npc-ahe": 1,
+          "character:npc-luchen": 1,
+          "character:npc-muzhi": 1,
+          "character:npc-qilu": 1,
+          "character:npc-taoan": 1,
+          "character:npc-wenyuan": 1,
+          "character:npc-wenzhao": 1,
+          "character:npc-yinuo": 1,
+          "character:species-extraterrestrial": 1,
+          "character:species-fauna": 1,
+          "character:species-flora": 1,
+          "delegation:del-c1vgqj5hcehc": 1,
+          "delegation:del-c89xx37rcjns": 1,
+          "delegation:del-dmc06g8wkmnx": 1,
+          "delegation:del-k0eqnm4bz0mx": 1,
+          "delegation:del-k2hqr2ben8kz": 1,
+          "delegation:del-pjhyn5cgk650": 1,
+          "delegation:del-th1xbkkfqx6d": 1,
+          "delegation:del-vnmtcwhgq7ve": 1,
+          "delegation:del-x40mzbk8byjj": 1,
+          "evidence-placement:ev-exchange-draft": 1,
+          "evidence-placement:ev-flood-log": 1,
+          "evidence-placement:ev-sluice-leak": 1,
+          "evidence-placement:ev-star-charts": 1,
+          "evidence-placement:ev-water-ledger": 1,
+          "group:grp-injured-migrants": 1,
+          "knowledge-grant:human-alien-accord:ev-exchange-draft:start": 1,
+          "knowledge-grant:human-earth-alliance:ev-water-ledger:start": 1,
+          "knowledge-grant:human-pacifist:sec-truce-draft:start": 1,
+          "knowledge-grant:npc-wenyuan:ev-water-ledger:start": 1,
+          "knowledge-grant:npc-yinuo:sec-flora-evacuation:start": 1,
+          "knowledge-grant:player-1:ev-water-ledger:start": 1,
+          "knowledge-grant:species-extraterrestrial:ev-exchange-draft:start": 1,
+          "knowledge-grant:species-extraterrestrial:sec-star-urgency:start": 1,
+          "knowledge-grant:species-fauna:sec-fauna-ridge-route:start": 1,
+          "knowledge-grant:species-flora:sec-flora-evacuation:start": 1,
+          "message-delivery:npc-wenyuan:0000000000:0000000000:msg-xk3hzd78nvtx": 1,
+          "message-delivery:npc-wenzhao:0000000000:0000000000:msg-aphg3m80qj0k": 1,
+          "message-delivery:npc-yinuo:0000000000:0000000000:msg-26bapkwvqte0": 1,
+          "message-delivery:player-1:0000000000:0000000000:msg-26bapkwvqte0": 1,
+          "message-delivery:player-1:0000000000:0000000000:msg-aphg3m80qj0k": 1,
+          "message-delivery:player-1:0000000000:0000000000:msg-xk3hzd78nvtx": 1,
+          "message:msg-26bapkwvqte0": 1,
+          "message:msg-aphg3m80qj0k": 1,
+          "message:msg-xk3hzd78nvtx": 1,
+          "meters:meters": 1,
+          "scenario-card:card-attack-rumor": 1,
+          "scenario-card:card-council": 1,
+          "scenario-card:card-flood-delay": 1,
+          "scenario-card:card-injured-migrants": 1,
+          "scenario-card:card-migration-season": 1,
+          "scenario-card:card-relay-alarm": 1,
+          "scenario-card:card-repair-exchange": 1,
+          "scenario-card:card-supply-spoilage": 1,
+          "scenario-card:card-water-dispute": 1,
+          "scenario-run:watergate-v1": 1,
+          "stockpile:sp-accord": 1,
+          "stockpile:sp-commons": 1,
+          "stockpile:sp-earth": 1,
+          "stockpile:sp-fauna": 1,
+          "stockpile:sp-flora": 1,
+          "stockpile:sp-rubble": 1,
+          "stockpile:sp-star": 1,
+          "stockpile:sp-truce": 1,
+          "team:team-accord": 1,
+          "team:team-commons": 1,
+          "team:team-earth": 1,
+          "team:team-fauna": 1,
+          "team:team-flora": 1,
+          "team:team-rubble": 1,
+          "team:team-star": 1,
+          "team:team-truce": 1
+        },
+        "safeMessage": null,
+        "worldTick": 0
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 4969,
+    "label": "command:campaign.start",
+    "request": {
+      "commandId": "cmd-g2prwgr4nmx7",
+      "payload": {
+        "factionId": "human-neutral"
+      },
+      "schemaVersion": 1,
+      "type": "campaign.start"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-g2prwgr4nmx7",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "campaign-exists",
+        "receiptId": "rcp-x20nd0x5a4q6",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "当前分支已经存在 campaign",
+        "worldTick": 0
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 7038,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-fk6cppsk6r85",
+      "payload": {
+        "targetAgentId": "npc-wenzhao",
+        "text": "Is the agenda ready?"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-fk6cppsk6r85",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "paused",
+        "receiptId": "rcp-y66f0esqz0fk",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "世界时钟当前不可推进",
+        "worldTick": 0
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 7063,
+    "label": "campaign.resume",
+    "request": null,
+    "response": {
+      "body": {
+        "day": 1,
+        "hour": 0,
+        "mode": "running",
+        "runVersion": 1,
+        "worldTick": 0
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9083,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-mte68e38hwxj",
+      "payload": {
+        "targetAgentId": "npc-wenzhao",
+        "text": "我们先把本周议程和三票的账算清楚。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-e95v3m5mz3rv"
+        ],
+        "commandId": "cmd-mte68e38hwxj",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-x1smwbjbe9nh",
+        "result": {
+          "conversationId": "conv-ktwfj8zd3ba2",
+          "dialogueId": "dlg-gbdp3kzc70cc"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-ktwfj8zd3ba2:0000000000": 1,
+          "conversation-membership:npc-wenzhao:conv-ktwfj8zd3ba2": 1,
+          "conversation-membership:player-1:conv-ktwfj8zd3ba2": 1,
+          "conversation:conv-ktwfj8zd3ba2": 1
+        },
+        "safeMessage": null,
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9088,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-5s5dwktxym5d",
+      "payload": {
+        "targetAgentId": "npc-wenyuan",
+        "text": "仓里能拿出多少供给？我要一份清单。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-1ne1s9rx2m0g"
+        ],
+        "commandId": "cmd-5s5dwktxym5d",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-cjt3eegj7bh0",
+        "result": {
+          "conversationId": "conv-d0knwh5a5457",
+          "dialogueId": "dlg-2n69tbsq75cz"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-d0knwh5a5457:0000000000": 1,
+          "conversation-membership:npc-wenyuan:conv-d0knwh5a5457": 1,
+          "conversation-membership:player-1:conv-d0knwh5a5457": 1,
+          "conversation:conv-d0knwh5a5457": 1
+        },
+        "safeMessage": null,
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9095,
+    "label": "command:task.dispatch",
+    "request": {
+      "commandId": "cmd-5dk3rq26451v",
+      "payload": {
+        "invitees": [
+          "npc-taoan"
+        ],
+        "params": {
+          "energyStockpileId": "sp-commons",
+          "supplyStockpileId": "sp-commons",
+          "target": "relay"
+        },
+        "taskType": "repair",
+        "teamId": "team-commons"
+      },
+      "schemaVersion": 1,
+      "type": "task.dispatch"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-5dk3rq26451v",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "draw-limit-exceeded",
+        "receiptId": "rcp-6mr6qwwj041f",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "超过委托余额",
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9116,
+    "label": "command:task.dispatch",
+    "request": {
+      "commandId": "cmd-rbs9w5n6aar0",
+      "payload": {
+        "invitees": [
+          "npc-wenyuan"
+        ],
+        "params": {
+          "cargo": {
+            "energy": 0,
+            "medical": 0,
+            "supply": 8
+          },
+          "fromStockpileId": "sp-commons",
+          "toStockpileId": "sp-earth"
+        },
+        "taskType": "transport",
+        "teamId": "team-commons"
+      },
+      "schemaVersion": 1,
+      "type": "task.dispatch"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-rc7ec71vdc75",
+          "evt-z2vv3g0mc5ng",
+          "evt-p59psmk910v7"
+        ],
+        "commandId": "cmd-rbs9w5n6aar0",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-qtwf0tkjc07e",
+        "result": {
+          "departTick": 3,
+          "taskId": "task-syy5jg8tb02g"
+        },
+        "resultingVersions": {
+          "delegation:del-pjhyn5cgk650": 2,
+          "stockpile:sp-commons": 2,
+          "task-invitation:inv-8fgqpjbkahnm": 1,
+          "task:task-syy5jg8tb02g": 1,
+          "team:team-commons": 2
+        },
+        "safeMessage": null,
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9130,
+    "label": "command:task.dispatch",
+    "request": {
+      "commandId": "cmd-r0gcgkmbcgzy",
+      "payload": {
+        "params": {
+          "nodeId": "archive"
+        },
+        "taskType": "scout",
+        "teamId": "team-commons"
+      },
+      "schemaVersion": 1,
+      "type": "task.dispatch"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-r0gcgkmbcgzy",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "team-busy",
+        "receiptId": "rcp-q81sfbnyh6g6",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "队伍正在执行其他任务",
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 9148,
+    "label": "command:agreement.propose",
+    "request": {
+      "commandId": "cmd-f8xgfjz82j3t",
+      "payload": {
+        "expiresInTicks": 24,
+        "parties": [
+          "player-1",
+          "species-flora"
+        ],
+        "terms": [
+          {
+            "kind": "water-allocation",
+            "obligorId": "player-1",
+            "policy": "rotation",
+            "untilTick": 96
+          }
+        ]
+      },
+      "schemaVersion": 1,
+      "type": "agreement.propose"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-cgt5v9g27vdz"
+        ],
+        "commandId": "cmd-f8xgfjz82j3t",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-6wdp5wa9xd70",
+        "result": {
+          "agreementId": "agr-64x1s6x6qrmc"
+        },
+        "resultingVersions": {
+          "agreement:agr-64x1s6x6qrmc": 1
+        },
+        "safeMessage": null,
+        "worldTick": 1
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 69483,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-5vpt9j54b395",
+      "payload": {
+        "targetAgentId": "human-pacifist",
+        "text": "隘口的伤员需要止戈的救援队，公社可以出医疗材料。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-cfs4qpp469nc"
+        ],
+        "commandId": "cmd-5vpt9j54b395",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-nvyxtc1z5bek",
+        "result": {
+          "conversationId": "conv-az9nprwv2z5e",
+          "dialogueId": "dlg-z40827dtke26"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-az9nprwv2z5e:0000000000": 1,
+          "conversation-membership:human-pacifist:conv-az9nprwv2z5e": 1,
+          "conversation-membership:player-1:conv-az9nprwv2z5e": 1,
+          "conversation:conv-az9nprwv2z5e": 1
+        },
+        "safeMessage": null,
+        "worldTick": 4
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 69492,
+    "label": "command:broadcast.say",
+    "request": {
+      "commandId": "cmd-yznspaf3pj9v",
+      "payload": {
+        "text": "公社公告：本周配给照常公开，修复中继所需的能源正在清点。"
+      },
+      "schemaVersion": 1,
+      "type": "broadcast.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-rcstm8bxpdr3"
+        ],
+        "commandId": "cmd-yznspaf3pj9v",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-pjje6m0f9vt1",
+        "result": {
+          "messageId": "msg-kkpv92pb533f"
+        },
+        "resultingVersions": {
+          "message-delivery:human-alien-accord:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:human-earth-alliance:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:human-independent:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:human-neutral:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:human-pacifist:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-ahe:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-luchen:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-muzhi:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-qilu:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-taoan:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-wenyuan:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-wenzhao:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:npc-yinuo:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:player-1:0000000004:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:species-extraterrestrial:0000000005:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:species-fauna:0000000005:0000000004:msg-kkpv92pb533f": 1,
+          "message-delivery:species-flora:0000000005:0000000004:msg-kkpv92pb533f": 1,
+          "message:msg-kkpv92pb533f": 1
+        },
+        "safeMessage": null,
+        "worldTick": 4
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 228535,
+    "label": "command:task.dispatch",
+    "request": {
+      "commandId": "cmd-g820nbbk9phe",
+      "payload": {
+        "invitees": [
+          "npc-qilu"
+        ],
+        "params": {
+          "nodeId": "archive"
+        },
+        "taskType": "scout",
+        "teamId": "team-commons"
+      },
+      "schemaVersion": 1,
+      "type": "task.dispatch"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-g820nbbk9phe",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "capability-missing",
+        "receiptId": "rcp-1t9cb3vanjbm",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "队伍缺少该任务能力",
+        "worldTick": 12
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 228545,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-3zbddn4d527r",
+      "payload": {
+        "targetAgentId": "species-flora",
+        "text": "轮换供水的条款我已经提出，请回复。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-ek0zrhvp3220"
+        ],
+        "commandId": "cmd-3zbddn4d527r",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-wnrbznewfact",
+        "result": {
+          "conversationId": "conv-fx1jhsaypmk1",
+          "dialogueId": "dlg-rwmb1std43dg"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-fx1jhsaypmk1:0000000000": 1,
+          "conversation-membership:player-1:conv-fx1jhsaypmk1": 1,
+          "conversation-membership:species-flora:conv-fx1jhsaypmk1": 1,
+          "conversation:conv-fx1jhsaypmk1": 1
+        },
+        "safeMessage": null,
+        "worldTick": 12
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 510542,
+    "label": "command:policy.set",
+    "request": {
+      "commandId": "cmd-h7rjraj8r2jm",
+      "payload": {
+        "key": "watergate.allocation",
+        "value": "rotation"
+      },
+      "schemaVersion": 1,
+      "type": "policy.set"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-zemj50hzdtrs"
+        ],
+        "commandId": "cmd-h7rjraj8r2jm",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-yjw9rjf4gxfx",
+        "result": {
+          "newValue": "rotation",
+          "oldValue": "harbor-first"
+        },
+        "resultingVersions": {
+          "meters:meters": 3
+        },
+        "safeMessage": null,
+        "worldTick": 26
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 510580,
+    "label": "command:policy.set",
+    "request": {
+      "commandId": "cmd-cg1eq9qb9zp4",
+      "payload": {
+        "key": "watergate.allocation",
+        "value": "rotation"
+      },
+      "schemaVersion": 1,
+      "type": "policy.set"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [],
+        "commandId": "cmd-cg1eq9qb9zp4",
+        "commandStatus": "rejected",
+        "operationId": null,
+        "reasonCode": "no-change",
+        "receiptId": "rcp-myka2c8h37na",
+        "result": null,
+        "resultingVersions": {},
+        "safeMessage": "水闸分配未改变",
+        "worldTick": 26
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 589187,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-k5p4vm9kkk1n",
+      "payload": {
+        "targetAgentId": "human-alien-accord",
+        "text": "洛提出以修复换星图，你怎么看交换的监督条款？"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-h99gmhhesq90"
+        ],
+        "commandId": "cmd-k5p4vm9kkk1n",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-ydahb3d4w5tg",
+        "result": {
+          "conversationId": "conv-8f2b64gwyx34",
+          "dialogueId": "dlg-21ncnq2z692e"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-8f2b64gwyx34:0000000000": 1,
+          "conversation-membership:human-alien-accord:conv-8f2b64gwyx34": 1,
+          "conversation-membership:player-1:conv-8f2b64gwyx34": 1,
+          "conversation:conv-8f2b64gwyx34": 1
+        },
+        "safeMessage": null,
+        "worldTick": 30
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 589196,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-mb4x4a2gx37f",
+      "payload": {
+        "targetAgentId": "species-extraterrestrial",
+        "text": "请定义你们需要的星图范围。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-ftee2ac587sr"
+        ],
+        "commandId": "cmd-mb4x4a2gx37f",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-xbtnshj0zqyq",
+        "result": {
+          "conversationId": "conv-8h49rb5zbb59",
+          "dialogueId": "dlg-nt658g6g6z1v"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-8h49rb5zbb59:0000000000": 1,
+          "conversation-membership:player-1:conv-8h49rb5zbb59": 1,
+          "conversation-membership:species-extraterrestrial:conv-8h49rb5zbb59": 1,
+          "conversation:conv-8h49rb5zbb59": 1
+        },
+        "safeMessage": null,
+        "worldTick": 30
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 990197,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-teyfc0nw1qeh",
+      "payload": {
+        "targetAgentId": "species-fauna",
+        "text": "车队延误的记录我已经转给你，没有袭击的痕迹。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-3ncv0rz8bk7t"
+        ],
+        "commandId": "cmd-teyfc0nw1qeh",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-50c2at78q080",
+        "result": {
+          "conversationId": "conv-whfdp91mn01m",
+          "dialogueId": "dlg-fe22tg7bnn4r"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-whfdp91mn01m:0000000000": 1,
+          "conversation-membership:player-1:conv-whfdp91mn01m": 1,
+          "conversation-membership:species-fauna:conv-whfdp91mn01m": 1,
+          "conversation:conv-whfdp91mn01m": 1
+        },
+        "safeMessage": null,
+        "worldTick": 50
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 990277,
+    "label": "campaign.snapshot",
+    "request": null,
+    "response": {
+      "body": {
+        "snapshotId": "snap-ty4mpjfn7kdr",
+        "worldTick": 50
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 990398,
+    "label": "campaign.resume",
+    "request": null,
+    "response": {
+      "body": {
+        "day": 3,
+        "hour": 2,
+        "mode": "running",
+        "runVersion": 3,
+        "worldTick": 50
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 1951843,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-rffcrpnms6xt",
+      "payload": {
+        "targetAgentId": "human-independent",
+        "text": "迁徙季开始了，隘口主路请保持开放。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-mvajg62vdjrw"
+        ],
+        "commandId": "cmd-rffcrpnms6xt",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-p1bmc5dt1m2g",
+        "result": {
+          "conversationId": "conv-e73vrv90mkph",
+          "dialogueId": "dlg-20h585espgv8"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-e73vrv90mkph:0000000000": 1,
+          "conversation-membership:human-independent:conv-e73vrv90mkph": 1,
+          "conversation-membership:player-1:conv-e73vrv90mkph": 1,
+          "conversation:conv-e73vrv90mkph": 1
+        },
+        "safeMessage": null,
+        "worldTick": 98
+      },
+      "status": 200
+    }
+  },
+  {
+    "atMs": 2914122,
+    "label": "command:dialogue.say",
+    "request": {
+      "commandId": "cmd-gmfj9pxh9hmh",
+      "payload": {
+        "targetAgentId": "human-pacifist",
+        "text": "议事前我会把兑现的条款带上桌。"
+      },
+      "schemaVersion": 1,
+      "type": "dialogue.say"
+    },
+    "response": {
+      "body": {
+        "acceptedEventIds": [
+          "evt-hztq2pabzhgq"
+        ],
+        "commandId": "cmd-gmfj9pxh9hmh",
+        "commandStatus": "accepted",
+        "operationId": null,
+        "reasonCode": null,
+        "receiptId": "rcp-knr30qp06fyj",
+        "result": {
+          "conversationId": "conv-7kygqcjdxg07",
+          "dialogueId": "dlg-xrr9b5zjsy6b"
+        },
+        "resultingVersions": {
+          "conversation-line:conv-7kygqcjdxg07:0000000000": 1,
+          "conversation-membership:human-pacifist:conv-7kygqcjdxg07": 1,
+          "conversation-membership:player-1:conv-7kygqcjdxg07": 1,
+          "conversation:conv-7kygqcjdxg07": 1
+        },
+        "safeMessage": null,
+        "worldTick": 146
+      },
+      "status": 200
+    }
+  }
+]

@@ -4,8 +4,11 @@
  * 约束与禁忌：只放引用 ID，不读取文件、不做解析；修改缺省值只改这里，不在调用方另写字面量。
  */
 
+export type PlayerClientKind = "godot" | "web";
+
 /** 未指定时使用的部署引用。 */
 export const deploymentDefaults = {
+  playerClient: "godot",
   assemblyRef: "local-slg-standard-v1",
   modelLayoutRef: "shared-model-layout-v1",
   rosterRef: "standard-15",

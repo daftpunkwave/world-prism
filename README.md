@@ -1,10 +1,10 @@
 # world-prism
 
-一个单玩家轻数值 SLG 与研究控制台。现行玩家端是 TypeScript 2.5D 网页灰盒，原生目标为采用全新 3D 表现的 Godot C# 玩家端。NPC 根据自己的立场、感知与经历行动；研究者可以追溯行为所依据的观察、记忆、工具结果和模型调用。
+一个单玩家轻数值 SLG 与研究控制台。默认玩家端为 `apps/player-godot/` 中的 Godot C# 原生 3D 应用，TypeScript 网页灰盒保留作兼容回归与回退。NPC 根据自己的立场、感知与经历行动；研究者可以追溯行为所依据的观察、记忆、工具结果和模型调用。
 
 > 完整游戏设计、Demo 切片范围与工程文档的权威链见 [docs/README.md — 文档导航](docs/README.md#1-三层结构与全局入口)。
 
-> 玩家可以在 `127.0.0.1:5173` 完成公社开局、查看授权投影并与岑雁等角色交谈。新建的标准运行通过服务端模型池调用已配置的供应商，测试装配用本地夹具验证模型决策、工具循环和独立对白。`127.0.0.1:3000/console/` 提供运行总览、模块装配、模型挂载、世界时间线、Agent 检查器、turn 证据、评估对比、trace 与调试队列。序章使用 `standard-15`，默认每 20 秒推进一个 tick，在 t168 评估后暂停。参见 [服务端启动方式](apps/server/README.md#运行标准装配)、[实现状态与迁移清单](docs/IMPLEMENTATION-STATUS.md)。
+> Godot 玩家进程主动连接 `127.0.0.1:3000`，完成公社开局、查看授权投影和提交对话、任务、协议及存档操作。原生启动与验证见 [灰港玩家端](apps/player-godot/README.md)。新建的标准运行通过服务端模型池调用已配置的供应商，测试装配用本地夹具验证模型决策、工具循环和独立对白。`127.0.0.1:3000/console/` 提供运行总览、模块装配、模型挂载、世界时间线、Agent 检查器、turn 证据、评估对比、trace 与调试队列。序章使用 `standard-15`，默认每 20 秒推进一个 tick，在 t168 评估后暂停。参见 [服务端启动方式](apps/server/README.md#运行标准装配)、[实现状态与迁移清单](docs/IMPLEMENTATION-STATUS.md)。
 
 ## 一眼看懂
 
@@ -18,13 +18,13 @@
 | 研究 | 比较记忆策略及其他模块实现，同时记录行为、证据、失败与成本 |
 | 架构 | 最小宿主 + 全职能插件，不限于 memory；解耦优先于内聚 |
 
-## 1. 三个 realm，两个本地端口
+## 1. 三个 realm，一个服务监听
 
-本图展示现行网页部署。原生 Demo 目标由 Godot 主动连接本机 TS 服务端，唯一监听为 `127.0.0.1:3000`。 [原生部署目标](docs/architecture/two-endpoints.md#原生-demo-部署目标)
+本图展示默认原生部署。Godot 主动连接本机 TS 服务端，唯一监听为 `127.0.0.1:3000`；网页回退另用 `5173`。 [原生部署目标](docs/architecture/two-endpoints.md#原生-demo-部署目标)
 
 ```mermaid
 flowchart LR
-  C["client realm · :5173<br/>玩家场景、对话、任务、设置"]
+  C["client realm · Godot 进程，不监听<br/>玩家场景、对话、任务、设置"]
   O["console realm · :3000/console<br/>模型挂载、势力运营、研究页面"]
   API["server realm · :3000<br/>Fastify HTTP / WebSocket"]
   H["固定守卫与已装配能力"]
@@ -34,7 +34,9 @@ flowchart LR
   API -.->|"提供控制台静态资源"| O
 ```
 
-- `127.0.0.1:5173`：玩家界面与必要设置；开发时 Vite 将 `/api` 代理到服务端。
+- 默认 `pnpm dev` 启动服务端及控制台构建观察，`pnpm build` 只构建控制台，`pnpm start` 只启动服务端。Godot 从原生工程或导出目录独立启动。
+- `pnpm build:web`、`pnpm dev:web`、`pnpm start:web` 显式启用保留的网页玩家端（`5173`）；也可设置 `WORLD_PRISM_PLAYER_CLIENT=web`。
+- `pnpm check:native --live --export` 新建隔离服务并验证原生端；`pnpm test:e2e:native` 验证单监听控制台，`pnpm test:e2e` 保留网页回归。
 - `127.0.0.1:3000`：唯一服务端入口，同时提供 `/console/` 控制台资源。控制台构建不新增监听端口。
 - 玩家只获得授权投影；控制台按角色与 scope 开放模型挂载、三方势力运营、观测、评估和调试，不能因为进入后台就绕过权限。
 - 模型密钥留在服务端，浏览器不能直接访问数据库或模型供应商凭据。
@@ -195,9 +197,9 @@ flowchart LR
 | Fastify、HTTP / WebSocket | API、事件推送、控制台资源供应，封装在传输适配器 |
 | SQLite、node:sqlite、WAL | 单写者事务存储与一致备份，封装在存储适配器 |
 | Zod、YAML | 命令、配置、内容和模型输出校验，数据驱动装配 |
-| React、Vite | 玩家端与控制台模块化页面及构建 |
+| React、Vite | 控制台与保留的网页玩家模块化页面及构建 |
 | PixiJS | 现行网页灰盒场景适配器 |
-| Godot C#（目标） | 独立的原生玩家宿主，通过授权协议连接 TS 服务端 |
+| Godot 4.7.2 C#、.NET SDK 11.0.100 | 原生玩家宿主、严格线协议和独立运行验证 |
 | Anthropic SDK、OpenAI-compatible fetch | 两类参考模型传输适配器，业务层不依赖供应商类型 |
 | Vitest、Playwright | 确定性契约、集成、场景测试与双端 e2e |
 
@@ -209,7 +211,8 @@ flowchart LR
 world-prism/
 ├── apps/                       # 组合根与宿主壳
 │   ├── server/                 # :3000 API 与控制台资源
-│   ├── client/                 # :5173 玩家端
+│   ├── client/                 # 保留的 :5173 网页回退
+│   ├── player-godot/           # 默认原生玩家端，独立 C# 工程与新制作资产
 │   └── console/                # 控制台浏览器应用，不新增端口
 ├── packages/                   # 公共契约、SDK 与固定机制
 │   ├── contracts/              # DTO 与 port 契约

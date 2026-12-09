@@ -1,0 +1,19 @@
+{
+  "id": "ui.veto",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "files": [
+        "impactPlate_heavy_001.ogg"
+      ]
+    }
+  ]
+}

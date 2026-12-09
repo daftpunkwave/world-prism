@@ -1,0 +1,21 @@
+{
+  "body": {
+    "acceptedEventIds": [
+      "evt-cgt5v9g27vdz"
+    ],
+    "commandId": "cmd-f8xgfjz82j3t",
+    "commandStatus": "accepted",
+    "operationId": null,
+    "reasonCode": null,
+    "receiptId": "rcp-6wdp5wa9xd70",
+    "result": {
+      "agreementId": "agr-64x1s6x6qrmc"
+    },
+    "resultingVersions": {
+      "agreement:agr-64x1s6x6qrmc": 1
+    },
+    "safeMessage": null,
+    "worldTick": 1
+  },
+  "status": 200
+}

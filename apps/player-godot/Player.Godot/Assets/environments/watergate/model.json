@@ -1,0 +1,21 @@
+{
+  "assetId": "env.watergate.dam",
+  "license": "original work",
+  "movableParts": [
+    "env.watergate.gate.0",
+    "env.watergate.gate.1",
+    "env.watergate.gate.2",
+    "env.watergate.gate.3",
+    "env.watergate.canal-gate"
+  ],
+  "pivot": "dam axis center at world (0, DAM_Y)",
+  "source": "ArtSource/blender/build_landmarks.py",
+  "triangles": {
+    "env.watergate.canal-gate": 376,
+    "env.watergate.dam": 7076,
+    "env.watergate.gate.0": 428,
+    "env.watergate.gate.1": 428,
+    "env.watergate.gate.2": 428,
+    "env.watergate.gate.3": 428
+  }
+}

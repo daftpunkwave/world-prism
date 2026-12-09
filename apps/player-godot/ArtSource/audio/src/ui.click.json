@@ -1,0 +1,19 @@
+{
+  "id": "ui.click",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "role": "edit"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/ui-audio",
+      "author": "Kenney",
+      "files": [
+        "click3.ogg"
+      ]
+    }
+  ]
+}

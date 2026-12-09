@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { maxRetentionDays } from "@world-prism/contracts";
-import { defaultModelLayoutRefFor, deploymentDefaults } from "./deployment-defaults";
+import { defaultModelLayoutRefFor, deploymentDefaults, type PlayerClientKind } from "./deployment-defaults";
 
 /** 双端拓扑固定的服务端监听地址。 */
 export const fixedServerHost = "127.0.0.1";
@@ -50,6 +50,8 @@ export interface DeploymentConfig {
   readonly projectRoot: string;
   readonly serverHost: string;
   readonly serverPort: number;
+  /** 玩家进程类型；godot 不启动浏览器监听，web 仅用于兼容回归与回退。 */
+  readonly playerClient: PlayerClientKind;
   readonly clientPort: number;
   /** 已按项目根解析为绝对路径的数据目录。 */
   readonly dataDir: string;
@@ -108,7 +110,7 @@ export interface LoginLinks {
 
 /** 启动日志输入：配置、令牌与本次新生成的角色。 */
 export interface StartupLogInput {
-  readonly config: Pick<DeploymentConfig, "serverHost" | "serverPort" | "clientPort">;
+  readonly config: Pick<DeploymentConfig, "serverHost" | "serverPort" | "clientPort"> & { readonly playerClient?: PlayerClientKind };
   readonly tokens: RoleTokens;
   readonly generated: readonly TokenRole[];
 }
@@ -183,7 +185,14 @@ export function assertDistinctTokens(entries: readonly NamedToken[]): void {
   }
 }
 
-/** 解析部署配置；只接受固定主机、固定双端口与约定的运行时选择。 */
+/** 玩家部署模式只接受明确值；默认原生，不能因手误静默启动额外监听。 */
+export function parsePlayerClientKind(value: string | undefined): PlayerClientKind {
+  const kind = value?.trim() || deploymentDefaults.playerClient;
+  if (kind !== "godot" && kind !== "web") throw new Error("WORLD_PRISM_PLAYER_CLIENT 只接受 godot 或 web");
+  return kind;
+}
+
+/** 解析部署配置；只接受固定主机、固定端口与约定的运行时选择。 */
 export function parseDeploymentConfig(input: DeploymentConfigInput): DeploymentConfig {
   const host = readText(input.env, "WORLD_PRISM_SERVER_HOST") ?? fixedServerHost;
   if (host !== fixedServerHost) {
@@ -214,6 +223,7 @@ export function parseDeploymentConfig(input: DeploymentConfigInput): DeploymentC
     projectRoot: input.projectRoot,
     serverHost: host,
     serverPort,
+    playerClient: parsePlayerClientKind(readText(input.env, "WORLD_PRISM_PLAYER_CLIENT")),
     clientPort,
     dataDir,
     consoleStaticDir,
@@ -464,27 +474,4 @@ export function persistResolvedCredentials(config: DeploymentConfig, credentials
   stageResolvedCredentials(config, credentials)?.publish();
 }
 
-/** 玩家地址走客户端端口，控制台地址走服务端端口；两者都不指向错误端口。 */
-export function loginLinks(
-  config: Pick<DeploymentConfig, "serverHost" | "serverPort" | "clientPort">,
-): LoginLinks {
-  const server = `http://${config.serverHost}:${config.serverPort}`;
-  return {
-    server,
-    player: `http://${config.serverHost}:${config.clientPort}/`,
-    console: `${server}/console/`,
-  };
-}
-
-/** 生成启动日志：总是输出就绪地址，只有本次新生成的令牌才附带登录地址。 */
-export function startupLogLines(input: StartupLogInput): readonly string[] {
-  const links = loginLinks(input.config);
-  const lines: string[] = [`[world-prism] server ready: ${links.server}`];
-  if (input.generated.includes("player")) {
-    lines.push(`[world-prism] player  login: ${links.player}#token=${encodeURIComponent(input.tokens.player)}`);
-  }
-  if (input.generated.includes("console")) {
-    lines.push(`[world-prism] console login: ${links.console}#token=${encodeURIComponent(input.tokens.console)}`);
-  }
-  return lines;
-}
+export { loginLinks, startupLogLines } from "./deployment-login";

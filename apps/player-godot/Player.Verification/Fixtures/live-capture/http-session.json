@@ -1,0 +1,428 @@
+{
+  "body": {
+    "branchId": "br-gs2m62z3ca9q",
+    "clientAssembly": {
+      "assemblyHash": "b64651edc172ad76ff4fe5c71804dc7f1ecebb27c57efab92053a66a0230d089",
+      "capabilities": [
+        {
+          "capability": "client.world-view",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.scene-renderer",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.camera",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.screen-projection",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.input",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.hud",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.dialogue",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.faction-start",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.characters",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.settings",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        },
+        {
+          "capability": "client.notifications",
+          "cardinality": "exactly-one",
+          "instanceScope": "session"
+        }
+      ],
+      "modules": [
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.camera.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.input.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.screen-projection.isometric",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.world-view.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.characters.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.dialogue.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.faction-start.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.hud.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.notifications.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.scene-renderer.null",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "config": {},
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "client.settings.standard",
+          "version": "1.0.0"
+        }
+      ],
+      "protocolVersion": "1",
+      "realm": "client",
+      "remoteCapabilities": [
+        "agent.model-pool",
+        "agent.scheduling",
+        "agent.tools",
+        "game.actions",
+        "game.agreements",
+        "game.clock",
+        "game.comms",
+        "game.map",
+        "game.resources",
+        "game.save",
+        "game.scenario",
+        "game.world",
+        "platform.access-policy",
+        "platform.budget",
+        "platform.evaluation",
+        "platform.model-transport",
+        "platform.module-admin",
+        "platform.observability",
+        "platform.operations",
+        "platform.secrets",
+        "platform.storage",
+        "transport.http-ws"
+      ]
+    },
+    "principalId": "player-1",
+    "protocolVersion": "1",
+    "roles": [
+      "player"
+    ],
+    "serverAssembly": {
+      "assemblyHash": "388f7306e24cc9bda2cbe111c56b7c9c0f6908d105eece728d6517c2c70842c4",
+      "capabilities": [
+        {
+          "capability": "game.world",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.map",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.clock",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.resources",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.actions",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.agreements",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.comms",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.scenario",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "game.save",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "agent.scheduling",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "agent.tools",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "agent.model-pool",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.budget",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.model-transport",
+          "cardinality": "many",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.storage",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.access-policy",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.secrets",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.operations",
+          "cardinality": "exactly-one",
+          "instanceScope": "run"
+        },
+        {
+          "capability": "platform.observability",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.module-admin",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "platform.evaluation",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        },
+        {
+          "capability": "transport.http-ws",
+          "cardinality": "exactly-one",
+          "instanceScope": "deployment"
+        }
+      ],
+      "modules": [
+        {
+          "apiVersion": "1",
+          "configHash": "042420fb198d2875b0493f05542ea384676d08382b5d1b9c5d85170bb77fb1e4",
+          "moduleId": "agent.scheduling.fair",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "fb9010890fcfaba436c841944ea5559dd99820eeb5b5897131c6ce8bf35d759a",
+          "moduleId": "agent.tools.game-tools",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "340a349b9b53ede1430621277057042db079c06d12e5be437a5952ef43d8e368",
+          "moduleId": "game.map.six-nodes",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "1db77f03138b1e8b2c2352fd958226a5fbc2633e31b50b13d9721c99e88ec9b7",
+          "moduleId": "game.resources.light",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "59e1aa86d29f7c31ff780bdc60058c5b48d67faffc0f3811ab787392ca02fe00",
+          "moduleId": "platform.access-policy.roster",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "platform.evaluation.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "platform.model-transport.deterministic",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "platform.module-admin.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "platform.operations.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "0785cd3625945e173809ee285c84d1894606a8099ef05fac81e013dd5da03863",
+          "moduleId": "platform.secrets.env",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "6ee6f920ab19400ea3e7ca052cf8d8a4ee7bd0a2b63aa1f42a33e71b369597b5",
+          "moduleId": "platform.storage.sqlite",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "25626486ffb49229ac8ab0702fd2cf6c1feb5efb1076eb499927da3cd9785dc4",
+          "moduleId": "transport.http-ws.fastify",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "0119c4414e130519b2106a0a6cb2dd8f65ee50b5fd69bc55a4e1dec5a6eb1461",
+          "moduleId": "game.clock.controlled",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "game.save.sqlite",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "e0efacac831002112696db16346bf7d7bbfed3041f4d1d5d98ac6cd442d00020",
+          "moduleId": "game.world.slg-light",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "platform.budget.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "986f3a5b4745cee9cf62f7e662041809cc8973bff357935904e8be02f09bf98f",
+          "moduleId": "platform.observability.sqlite",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "agent.model-pool.shared",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "game.comms.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "game.actions.standard",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "game.scenario.watergate",
+          "version": "1.0.0"
+        },
+        {
+          "apiVersion": "1",
+          "configHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "moduleId": "game.agreements.standard",
+          "version": "1.0.0"
+        }
+      ],
+      "protocolVersion": "1",
+      "realm": "server"
+    },
+    "worldId": "wld-ejh6dh2ekjrf"
+  },
+  "status": 200
+}

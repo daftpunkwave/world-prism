@@ -1,0 +1,15 @@
+{
+  "body": {
+    "acceptedEventIds": [],
+    "commandId": "cmd-cg1eq9qb9zp4",
+    "commandStatus": "rejected",
+    "operationId": null,
+    "reasonCode": "no-change",
+    "receiptId": "rcp-myka2c8h37na",
+    "result": null,
+    "resultingVersions": {},
+    "safeMessage": "水闸分配未改变",
+    "worldTick": 26
+  },
+  "status": 200
+}

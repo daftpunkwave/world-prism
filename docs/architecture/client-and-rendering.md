@@ -1,8 +1,8 @@
 # 玩家客户端、UI 模块与场景适配
 
-> **权威：** 目标表现是 **3D 斜俯视**，见 [design/gameplay/06-player-experience.md](../design/gameplay/06-player-experience.md) 与 [design/assets/02-modeling-spec.md](../design/assets/02-modeling-spec.md)。本文的 2.5D/PixiJS 是**序章灰盒**：验证交互、可读性与端口契约，不是最终渲染，也不作为美术验收。原生迁移使用 Godot C#，验收标准见 [Godot 原生玩家端](#9-godot-原生玩家端)。
+> **权威：** 目标表现是 **3D 斜俯视**，见 [design/gameplay/06-player-experience.md](../design/gameplay/06-player-experience.md) 与 [design/assets/02-modeling-spec.md](../design/assets/02-modeling-spec.md)。本文的 2.5D/PixiJS 是**序章灰盒**：验证交互、可读性与端口契约，不是最终渲染，也不作为美术验收。原生端使用 Godot C#，验收标准见 [Godot 原生玩家端](#9-godot-原生玩家端)。
 
-> 状态：序章玩家宿主与前批模块已实现。玩家访问 http://127.0.0.1:5173，世界权威、模型和后台管理在 http://127.0.0.1:3000。当前交付覆盖登录、装配握手、授权投影、公社开局、PixiJS 灰盒、HUD、侧栏、对话、设置与通知；完整证据/提案/派遣工作流和正式 3D 资产仍待后续。现行网页启动方式和原生部署目标见 [two-endpoints.md — 双端部署](two-endpoints.md)。本文前八节描述网页版本。
+> 状态：序章玩家宿主与前批模块已实现。玩家访问 http://127.0.0.1:5173，世界权威、模型和后台管理在 http://127.0.0.1:3000。当前交付覆盖登录、装配握手、授权投影、公社开局、PixiJS 灰盒、HUD、侧栏、对话、设置与通知；完整证据/提案/派遣工作流和正式 3D 资产仍待后续。现行网页启动方式和原生部署目标见 [two-endpoints.md — 双端部署](two-endpoints.md)。本文前八节描述保留的网页版本；默认原生端源码和运行验证已位于 `apps/player-godot/`，见该应用 README。
 
 ## 1. 客户端宿主保留什么
 

@@ -40,6 +40,7 @@ export * from "./api-content";
 export * from "./api-stream";
 export * from "./api-console";
 export * from "./api-operations";
+export * from "./api-player-operations";
 export * from "./api-observe";
 export * from "./api-debug";
 export * from "./api-evaluation";
