@@ -53,7 +53,8 @@ def ramp_path(n: int = 240) -> list[Vector]:
     lengths = [0.0]
     for a, b in zip(flat, flat[1:]):
         lengths.append(lengths[-1] + (b - a).length)
-    return [Vector((q.x, q.y, PLAZA_TOP + RAMP_RISE * l / lengths[-1])) for q, l in zip(flat, lengths)]
+    return [Vector((q.x, q.y, PLAZA_TOP + RAMP_RISE * arc_length / lengths[-1]))
+            for q, arc_length in zip(flat, lengths)]
 
 
 def _side(path, i: int) -> Vector:

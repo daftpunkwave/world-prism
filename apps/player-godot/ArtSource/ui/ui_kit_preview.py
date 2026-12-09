@@ -49,11 +49,11 @@ def _fit(piece: Image.Image, w, h, mode):
 
 def nine(tex: Image.Image, sl, w, h, mode="stretch", center=True):
     """按九宫格切片把 tex 铺到 w×h（角块原样，边条与中心按 mode 拉伸或平铺适配）。"""
-    l, t, r, b = sl
-    sx = [0, l, tex.width - r, tex.width]
-    sy = [0, t, tex.height - b, tex.height]
-    dx = [0, l, w - r, w]
-    dy = [0, t, h - b, h]
+    left_border, top_border, right_border, bottom_border = sl
+    sx = [0, left_border, tex.width - right_border, tex.width]
+    sy = [0, top_border, tex.height - bottom_border, tex.height]
+    dx = [0, left_border, w - right_border, w]
+    dy = [0, top_border, h - bottom_border, h]
     out = Image.new("RGBA", (w, h))
     for i in range(3):
         for j in range(3):
@@ -119,8 +119,9 @@ def with_opacity(img: Image.Image, k):
 
 def centered(draw, box, text, fnt, fill, dy=0):
     x0, y0, x1, y1 = box
-    l, t, r, b = draw.textbbox((0, 0), text, font=fnt)
-    draw.text((x0 + (x1 - x0 - (r - l)) / 2 - l, y0 + (y1 - y0 - (b - t)) / 2 - t + dy), text, font=fnt, fill=fill)
+    text_left, text_top, text_right, text_bottom = draw.textbbox((0, 0), text, font=fnt)
+    draw.text((x0 + (x1 - x0 - (text_right - text_left)) / 2 - text_left,
+               y0 + (y1 - y0 - (text_bottom - text_top)) / 2 - text_top + dy), text, font=fnt, fill=fill)
 
 
 class Kit:

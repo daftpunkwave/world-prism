@@ -24,7 +24,7 @@ from buildings_hd_core_parts import facet_small_boxes
 AXIS_Z = 3.2
 HULL_R = 2.0
 END_X = 5.0
-I = Matrix()
+IDENTITY_MATRIX = Matrix()
 
 
 # ---------------------------------------------------------------------------
@@ -76,14 +76,14 @@ def _hatch_and_stair(p, door_x: float):
     y_in, y_out = -2.25, -3.2
     x0, x1 = door_x - 0.8, door_x + 0.8
     yc, width = (y_in + y_out) / 2, y_in - y_out
-    hd.oblock(p, I, ((x0 + x1) / 2, yc, 1.96), (x1 - x0, width, 0.08), p.trim, facet=True)
-    hd.oblock(p, I, ((x0 + x1) / 2, y_out + 0.03, 1.86), (x1 - x0, 0.06, 0.16), p.roof, facet=True)
-    hd.oblock(p, I, ((x0 + x1) / 2, y_out + 0.003, 1.86), (x1 - x0 - 0.2, 0.02, 0.035), p.glow, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, ((x0 + x1) / 2, yc, 1.96), (x1 - x0, width, 0.08), p.trim, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, ((x0 + x1) / 2, y_out + 0.03, 1.86), (x1 - x0, 0.06, 0.16), p.roof, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, ((x0 + x1) / 2, y_out + 0.003, 1.86), (x1 - x0 - 0.2, 0.02, 0.035), p.glow, facet=True)
     for x in (x0 + 0.15, x1 - 0.15):
         ak.rod(p, (x, y_in - 0.05, 1.9), (x, -0.9, 1.6), 0.05, p.roof, 6)
     steps, rise, run = 8, 0.25, 0.3
     for k in range(1, steps):
-        hd.oblock(p, I, (x1 + run * (k - 0.5), yc, 2.0 - rise * k - 0.03), (run - 0.02, width - 0.12, 0.05), p.trim, facet=True)
+        hd.oblock(p, IDENTITY_MATRIX, (x1 + run * (k - 0.5), yc, 2.0 - rise * k - 0.03), (run - 0.02, width - 0.12, 0.05), p.trim, facet=True)
     foot_x = x1 + run * steps
     for y in (y_in - 0.03, y_out + 0.03):
         corners = [Vector((xx, yy, zz + dz)) for dz in (0.0, 0.22) for yy in (y - 0.025, y + 0.025)
@@ -118,11 +118,11 @@ def _roof_and_belly(p):
     # 舱底维修导管：三根沿 X，卡在刻度环位置的托架上；一根脐带落地接地插箱。
     bottom = AXIS_Z - HULL_R
     for x in (-1.8, 0.0, 1.8):
-        hd.oblock(p, I, (x, 0.0, bottom - 0.02), (0.16, 0.95, 0.34), p.roof, facet=True)
+        hd.oblock(p, IDENTITY_MATRIX, (x, 0.0, bottom - 0.02), (0.16, 0.95, 0.34), p.roof, facet=True)
     for y in (-0.3, 0.0, 0.3):
         ak.rod(p, (-3.0, y, bottom - 0.1), (2.4, y, bottom - 0.1), 0.055 if y else 0.075, p.roof, 8)
     ak.conduit(p, [(2.4, 0.0, bottom - 0.1), (2.75, 0.2, bottom - 0.2), (2.6, 1.2, 0.5), (2.2, 1.7, 0.14)], 0.075, p.roof)
-    hd.oblock(p, I, (2.15, 1.75, 0.12), (0.5, 0.4, 0.36), p.roof)
+    hd.oblock(p, IDENTITY_MATRIX, (2.15, 1.75, 0.12), (0.5, 0.4, 0.36), p.roof)
     ak.light_dot(p, (2.15, 1.55, 0.18), (0, -1, 0), 0.05)
 
 
@@ -166,7 +166,7 @@ def tube_walkway():
     p = ak.new_piece("alien-tube-walkway")
     bands = [(20.0, 35.0), (145.0, 160.0), (264.0, 276.0)]
     ak.shell(p, _tube_stations(), ak.angle_ring(24, bands), ak.x_axis(AXIS_Z), (210.0, 330.0), loop=True)
-    hd.oblock(p, I, (0.0, 0.0, 2.3), (2 * END_X - 0.04, 1.16, 0.06), p.roof, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, (0.0, 0.0, 2.3), (2 * END_X - 0.04, 1.16, 0.06), p.roof, facet=True)
     # 支柱：六边形垫脚 + 渐细六棱柱 + 抱住 x=0 刻度环下半圈的深色托鞍。
     ak.hex_base(p, (0.0, 0.0), 1.1, -0.4, 0.18, p.roof, 0.06)
     saddle_r = TUBE_R + 0.1

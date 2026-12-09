@@ -18,7 +18,7 @@ from scipy.signal import fftconvolve
 import audiolib as A
 
 SCRIPT = "synth_world.py"
-I = "kenney/kenney_interface-sounds/Audio/"
+INTERFACE_AUDIO = "kenney/kenney_interface-sounds/Audio/"
 R = "kenney/kenney_rpg-audio/Audio/"
 M = "kenney/kenney_impact-sounds/Audio/"
 
@@ -68,7 +68,7 @@ def radio_open(rng):
     hiss = (static * (0.75 + 0.25 * gate) + 0.5 * crackle) * env
     whistle = np.sin(2 * np.pi * np.cumsum(np.linspace(1900, 1350, n)) / A.SR) * A.env_ar(n, 0.01, 0.12) * 0.12
     out = A.silence(dur + 0.05)
-    A.place(out, norm(A.highpass(src.load(I + "switch_002.ogg", start=0.0, dur=0.08), 200, 2)), 0.0, 0.7)
+    A.place(out, norm(A.highpass(src.load(INTERFACE_AUDIO + "switch_002.ogg", start=0.0, dur=0.08), 200, 2)), 0.0, 0.7)
     A.place(out, norm(hiss + whistle), 0.012, 0.75)
     tail = rng.standard_normal(int(0.05 * A.SR))
     A.place(out, A.bandpass(tail, 1500, 7000, 2) * A.env_ar(len(tail), 0.002, 0.04), dur - 0.06, 0.3)

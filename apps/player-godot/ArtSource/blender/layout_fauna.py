@@ -158,8 +158,8 @@ def build_fengxi(stage: Stage):
         x, y = polar(cx, cy, 45.5, bearing + RNG.uniform(-3.0, 3.0))
         if not stage.blocked(x, y, 5.4, 1.0):
             place_asset(stage, g, "fauna-stone-hut", x, y, windward_yaw(), 5.6)
-    for bearing in (65.0, 258.0, 330.0):
-        fire_pit(stage, g, *polar(cx, cy, 25.0, bearing), light=bearing != 330.0)
+    for bearing, light in ((65.0, True), (258.0, True), (330.0, False)):
+        fire_pit(stage, g, *polar(cx, cy, 25.0, bearing), light=light)
     # 墙内：两副晾肉架、一顶窝棚（会合期间来客多）。
     for bearing in (140.0, 245.0):
         x, y = polar(cx, cy, 25.0, bearing)
@@ -217,9 +217,9 @@ def build_longtail(stage: Stage):
         x, y = polar(cx, cy, 33.0, bearing)
         if not stage.blocked(x, y, 4.2, 1.0):
             place_asset(stage, g, "fauna-drying-rack", x, y, bearing + 90.0, 4.2, fire_light=False)
-    for bearing, families in ((-35.0, 2), (25.0, 3), (55.0, 1)):
+    for bearing, families, lead_tent in ((-35.0, 2, False), (25.0, 3, True), (55.0, 1, False)):
         x, y = polar(cx, cy, 66.0, bearing)
-        tent_cluster(stage, g, x, y, families, bearing == 25.0, polar(cx, cy, 54.0, bearing))
+        tent_cluster(stage, g, x, y, families, lead_tent, polar(cx, cy, 54.0, bearing))
     x, y = polar(cx, cy, 70.0, 300.0)
     if not stage.blocked(x, y, 9.0, 3.0):
         hub(g, *polar(cx, cy, 60.0, 300.0))

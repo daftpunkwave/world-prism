@@ -23,7 +23,7 @@ DECK = 0.45
 BASE = [(-4.7, 0.0), (-2.9, -3.3), (2.9, -3.3), (4.7, 0.0), (2.9, 3.3), (-2.9, 3.3)]
 TOWER = Vector((-2.45, 0.75, 0.0))
 DISH = Vector((2.0, -0.35, 0.0))
-I = Matrix()
+IDENTITY_MATRIX = Matrix()
 
 
 def _clip_x(poly, a: float, b: float) -> list:
@@ -58,7 +58,7 @@ def _base(p):
         if len(strip) >= 3:
             ak.plate(p, ak.inset_polygon(strip, 0.025), DECK - 0.06, DECK, p.wall)
         x += 1.2
-    hd.oblock(p, I, (-0.3, -3.62, 0.1), (1.6, 0.5, 0.24), p.roof)
+    hd.oblock(p, IDENTITY_MATRIX, (-0.3, -3.62, 0.1), (1.6, 0.5, 0.24), p.roof)
 
 
 def _tower(p):

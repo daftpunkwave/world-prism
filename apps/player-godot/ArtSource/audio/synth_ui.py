@@ -19,7 +19,7 @@ from scipy.signal import fftconvolve
 import audiolib as A
 
 SCRIPT = "synth_ui.py"
-I = "kenney/kenney_interface-sounds/Audio/"
+INTERFACE_AUDIO = "kenney/kenney_interface-sounds/Audio/"
 U = "kenney/kenney_ui-audio/Audio/"
 R = "kenney/kenney_rpg-audio/Audio/"
 M = "kenney/kenney_impact-sounds/Audio/"
@@ -43,12 +43,12 @@ def ui_click(rng):
 
 def ui_hover(rng):
     src = A.Sources(SCRIPT, synthesized=False)
-    return A.highpass(src.load(I + "tick_002.ogg"), 600, 2), src
+    return A.highpass(src.load(INTERFACE_AUDIO + "tick_002.ogg"), 600, 2), src
 
 
 def ui_toggle(rng):
     src = A.Sources(SCRIPT, synthesized=False)
-    x = src.load(I + "switch_004.ogg")
+    x = src.load(INTERFACE_AUDIO + "switch_004.ogg")
     return A.highpass(x, 120, 2), src
 
 

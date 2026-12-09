@@ -150,7 +150,9 @@ def bindery(p, stone, copper, wood, rng: random.Random):
     c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     front = rect_wall(p, c[0], c[1], 0.0, top, 0.4, [Rect(1.2, 1.1, 1.0, 1.5), Rect(3.0, 1.0, 0.15, 2.1, "door")], stone, wood, stone)
     rect_wall(p, c[2], c[3], 0.0, top, 0.4, [Rect(2.2, 1.1, 1.0, 1.5)], stone, wood, stone)
-    rect_wall(p, c[3], c[0], 0.0, top, 0.4, [Rect(o, 1.1, 1.0, 1.5, shutters=o == 3.8) for o in (1.6, 3.8, 6.0)], stone, wood, stone)
+    rect_wall(p, c[3], c[0], 0.0, top, 0.4, [Rect(offset, 1.1, 1.0, 1.5, shutters=has_shutters)
+                                                   for offset, has_shutters in ((1.6, False), (3.8, True), (6.0, False))],
+              stone, wood, stone)
     _gable_infill(p, c[0], c[1], top, top + 0.1, z_hi, 0.4, stone)
     _gable_infill(p, c[2], c[3], top, z_hi, top + 0.1, 0.4, stone)
     shed_roof(p, (x1, (y0 + y1) / 2), (x0, (y0 + y1) / 2), y1 - y0, z_hi + 0.15, top + 0.25, copper, wood, overhang=0.3)

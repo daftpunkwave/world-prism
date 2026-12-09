@@ -27,7 +27,7 @@ CRANE_Y = -9.0
 CX, CY, CZ, CR = 0.0, 0.6, 2.75, 1.3
 ANNEX_DEPTH, ANNEX_ROOF = 3.8, 4.6
 BENCHES = ((-1, -3.2), (-1, 1.8), (1, 1.8))   # (朝向侧, y)：x 由壳体内壁决定
-I = Matrix()
+IDENTITY_MATRIX = Matrix()
 
 
 # ---------------------------------------------------------------------------
@@ -39,8 +39,8 @@ def crane(p, s, sizes, rib_y, arch_z, tau: float):
     mid = (RAIL_IN + RAIL_OUT) / 2
     for side in (-1, 1):
         x = side * RAIL_X
-        hd.oblock(p, I, (x, mid, RAIL_Z + 0.3), (0.44, length, 0.6), s.alloy)
-        hd.oblock(p, I, (x, mid, RAIL_Z + 0.62), (0.3, length - 0.1, 0.05), s.grate, facet=True)
+        hd.oblock(p, IDENTITY_MATRIX, (x, mid, RAIL_Z + 0.3), (0.44, length, 0.6), s.alloy)
+        hd.oblock(p, IDENTITY_MATRIX, (x, mid, RAIL_Z + 0.62), (0.3, length - 0.1, 0.05), s.grate, facet=True)
         for i in range(13):
             y = RAIL_OUT + 0.6 + 1.2 * i
             blk(p, (x + side * 0.23, y, RAIL_Z + 0.3), (0.03, 0.07, 0.24 if i % 5 == 0 else 0.14), s.light)
@@ -56,17 +56,17 @@ def crane(p, s, sizes, rib_y, arch_z, tau: float):
         ak.blade(p, [(foot[0], LEG_Y, -0.45), (x * 1.07, LEG_Y, 4.0), (x, LEG_Y, RAIL_Z + 0.3)], (0.55, 0.42), (0.34, 0.28),
                  s.shell, (side, 0, 0), light=s.light, pitch=0.6)
         ak.hex_prism(p, foot, 0.85, -0.5, 0.35, s.alloy, chamfer=0.15)
-    hd.oblock(p, I, (0.0, LEG_Y, RAIL_Z - 0.2), (2 * RAIL_X + 0.4, 0.5, 0.6), s.alloy)
-    hd.oblock(p, I, (0.0, LEG_Y - 0.26, RAIL_Z - 0.2), (2 * RAIL_X - 1.0, 0.03, 0.08), s.light, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, (0.0, LEG_Y, RAIL_Z - 0.2), (2 * RAIL_X + 0.4, 0.5, 0.6), s.alloy)
+    hd.oblock(p, IDENTITY_MATRIX, (0.0, LEG_Y - 0.26, RAIL_Z - 0.2), (2 * RAIL_X - 1.0, 0.03, 0.08), s.light, facet=True)
     # 桥式吊车：箱梁 + 端车 + 小车 + 吊钩 + 吊着的一块六角船体板。
     top = RAIL_Z + 0.65
-    hd.oblock(p, I, (0.0, CRANE_Y, top + 0.5), (2 * RAIL_X + 1.2, 0.75, 0.9), s.shell)
-    hd.oblock(p, I, (0.0, CRANE_Y - 0.39, top + 0.12), (2 * RAIL_X - 0.4, 0.03, 0.07), s.light, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, (0.0, CRANE_Y, top + 0.5), (2 * RAIL_X + 1.2, 0.75, 0.9), s.shell)
+    hd.oblock(p, IDENTITY_MATRIX, (0.0, CRANE_Y - 0.39, top + 0.12), (2 * RAIL_X - 0.4, 0.03, 0.07), s.light, facet=True)
     for side in (-1, 1):
-        hd.oblock(p, I, (side * RAIL_X, CRANE_Y, top + 0.22), (0.8, 2.1, 0.45), s.alloy)
+        hd.oblock(p, IDENTITY_MATRIX, (side * RAIL_X, CRANE_Y, top + 0.22), (0.8, 2.1, 0.45), s.alloy)
     tx = 1.6
-    hd.oblock(p, I, (tx, CRANE_Y, top + 1.25), (1.5, 1.3, 0.6), s.alloy)
-    hd.oblock(p, I, (tx, CRANE_Y - 0.66, top + 1.25), (1.1, 0.03, 0.08), s.light, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, (tx, CRANE_Y, top + 1.25), (1.5, 1.3, 0.6), s.alloy)
+    hd.oblock(p, IDENTITY_MATRIX, (tx, CRANE_Y - 0.66, top + 1.25), (1.1, 0.03, 0.08), s.light, facet=True)
     hook = 5.0
     for dx in (-0.25, 0.25):
         ft.tube(p, (tx + dx, CRANE_Y, top + 0.05), (tx + dx, CRANE_Y, hook + 0.35), 0.025, s.alloy, 4, soft=False)
@@ -87,7 +87,7 @@ def crane(p, s, sizes, rib_y, arch_z, tau: float):
 # ---------------------------------------------------------------------------
 
 def cradle(p, s, floor: float):
-    hd.oblock(p, I, (CX, CY, floor + 0.15), (5.8, 3.4, 0.3), s.alloy)
+    hd.oblock(p, IDENTITY_MATRIX, (CX, CY, floor + 0.15), (5.8, 3.4, 0.3), s.alloy)
     ring_r = CR + 0.22
     for x in (-2.0, 0.0, 2.0):
         arc = [Vector((CX + x, CY + ring_r * math.cos(t), CZ + ring_r * math.sin(t)))

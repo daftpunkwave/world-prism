@@ -366,8 +366,8 @@ def boulder(p: Piece, center, radii, slot: str, rng: random.Random, count: int =
 
 
 def root(p: Piece, ctrl, r0: float, r1: float, slot: str, samples: int = 4, segments: int = 7, rng=None,
-         knot: float = 0.0, power: float = 0.8, normal_hint=None, flat: float = 1.0):
-    """锥化的根/枝；flat < 1 时截面竖高横窄（板根），竖直方向取 normal_hint（默认向上）。"""
+         knot: float = 0.0, power: float = 0.8, normal_hint=None, flat: float | None = None):
+    """锥化的根/枝；flat 提供时截面竖高横窄，竖直方向取 normal_hint（默认向上）。"""
     path = curve(ctrl, samples)
     n = len(path)
     radii = []
@@ -375,8 +375,8 @@ def root(p: Piece, ctrl, r0: float, r1: float, slot: str, samples: int = 4, segm
         t = (i / (n - 1)) ** power
         k = 1 + (rng.uniform(-knot, knot) if rng else 0.0)
         r = max(0.006, (r0 + (r1 - r0) * t) * k)
-        radii.append((r, r * flat) if flat != 1.0 else r)
-    sweep(p, path, radii, slot, segments, normal_hint=normal_hint or (UP if flat != 1.0 else None))
+        radii.append((r, r * flat) if flat is not None else r)
+    sweep(p, path, radii, slot, segments, normal_hint=normal_hint or (UP if flat is not None else None))
     return path
 
 

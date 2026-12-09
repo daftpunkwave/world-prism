@@ -25,7 +25,7 @@ DECK_R = 12.0 / math.sqrt(3.0)
 DECK_TOP = 0.25
 RIM = 0.38
 SEAM = 0.03
-I = Matrix()
+IDENTITY_MATRIX = Matrix()
 
 
 def _ccw(poly):

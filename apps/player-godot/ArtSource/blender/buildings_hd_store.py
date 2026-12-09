@@ -190,8 +190,8 @@ def blind_window(p, m: Matrix, x: float, z: float, w: float, h: float, sill_slot
     roof = p.roof
     for sx in (-1, 1):
         hd.oblock(p, m, (x + sx * (w / 2 - 0.03), 0.05, z + h / 2), (0.06, 0.1, h), roof, facet=True)
-    for zz in (z + 0.03, z + h - 0.03, z + h * 0.55):
-        hd.oblock(p, m, (x, 0.05, zz), (w, 0.1, 0.06 if zz != z + h * 0.55 else 0.04), roof, facet=True)
+    for zz, bar_thickness in ((z + 0.03, 0.06), (z + h - 0.03, 0.06), (z + h * 0.55, 0.04)):
+        hd.oblock(p, m, (x, 0.05, zz), (w, 0.1, bar_thickness), roof, facet=True)
     hd.oblock(p, m, (x, 0.05, z + h / 2), (0.04, 0.09, h), roof, facet=True)
     p.mark_glass(hd.oblock(p, m, (x, 0.03, z + h / 2), (w - 0.06, 0.02, h - 0.06), roof, facet=True))
     hd.oblock(p, m, (x, 0.1, z - 0.05), (w + 0.2, 0.2, 0.1), sill_slot)

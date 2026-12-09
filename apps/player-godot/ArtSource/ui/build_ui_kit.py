@@ -124,9 +124,9 @@ def margins(v):
 
 
 def check_center(entry, rgba, sl):
-    l, t_, rr, b = sl
+    left_border, top_border, right_border, bottom_border = sl
     h, w = rgba.shape[:2]
-    if not entry["drawCenter"] and rgba[t_:h - b, l:w - rr, 3].max() != 0:
+    if not entry["drawCenter"] and rgba[top_border:h - bottom_border, left_border:w - right_border, 3].max() != 0:
         raise SystemExit(f"{entry['id']}: 九宫格中心不是完全透明")
 
 

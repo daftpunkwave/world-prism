@@ -329,10 +329,10 @@ def ruin_building_b():
                     dk.block(p, m @ Matrix.Translation(c) @ Matrix.Rotation(-(a - math.pi / 2), 4, "Y"), (0.24, t + 0.08, 0.38), dress)
             else:
                 dk.slab(p, m, s - w / 2 - 0.15, s + w / 2 + 0.15, hi, hi + 0.25, hi + 0.25, t + 0.06, dress, y0=0.03)
-        for s in (0.0, length):
+        for s, starts_at_origin in ((0.0, True), (length, False)):
             for k in range(int(min(top(min(max(s, 0.3), length - 0.3)), 6.0) / 0.5)):
                 w = 0.55 if k % 2 == 0 else 0.32
-                a, b = (s, s + w) if s == 0.0 else (s - w, s)
+                a, b = (s, s + w) if starts_at_origin else (s - w, s)
                 dk.slab(p, m, a, b, k * 0.5 + 0.02, k * 0.5 + 0.48, k * 0.5 + 0.48, t + 0.06, dress, y0=0.03)
     chim = Vector((-hx + 0.1, 0.0, 0.0))
     dk.plank(p, (chim.x - 0.1, chim.y, 5.1), (0.75, 1.0, 10.2), stone)

@@ -323,7 +323,7 @@ def pole(p: Piece, a, b, slot: str, r0: float = 0.05, r1: float | None = None, b
     return pts
 
 
-def curved(p: Piece, ctrl, slot: str, r0: float, r1: float, samples: int = 3, segments: int = 6, flat: float = 1.0):
+def curved(p: Piece, ctrl, slot: str, r0: float, r1: float, samples: int = 3, segments: int = 6, flat: float | None = None):
     """沿控制点的锥化弯骨/弯杆（Catmull-Rom）。"""
     return ft.root(p, ctrl, r0, r1, slot, samples, segments, flat=flat)
 

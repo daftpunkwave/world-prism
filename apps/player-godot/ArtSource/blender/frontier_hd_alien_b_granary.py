@@ -23,7 +23,7 @@ PLINTH_TOP = 2.9
 PLINTH = [(-6.8, -2.8), (6.8, -2.8), (6.8, 4.8), (-6.8, 4.8)]
 SILOS = [((-4.2, 1.4), 2.3, 11.2, 1.8, 0.72), ((0.9, 2.2), 2.0, 9.0, 1.6, 0.45), ((4.85, 1.0), 1.6, 6.9, 1.3, 0.85)]
 DOOR_X = -1.4
-I = Matrix()
+IDENTITY_MATRIX = Matrix()
 
 
 def _chamfer_rect(pts, c: float) -> list:
@@ -129,7 +129,7 @@ def _cradle(p):
     """右前方装载托架：两根深色纵梁 + 三道托鞍 + 两只密封货箱；台座墙上伸出卸料管到托架上方。返回工位。"""
     x0, x1 = 3.1, 5.9
     for y in (-3.45, -4.8):
-        hd.oblock(p, I, ((x0 + x1) / 2, y, 0.1), (x1 - x0, 0.18, 0.3), p.roof, facet=False)
+        hd.oblock(p, IDENTITY_MATRIX, ((x0 + x1) / 2, y, 0.1), (x1 - x0, 0.18, 0.3), p.roof, facet=False)
     for x in (3.4, 4.5, 5.6):
         m = Matrix.Translation((x, 0.0, 0.0)) @ Matrix.Rotation(math.pi / 2, 4, "Z")
         poly = [(-4.95 + 0.0, 0.0), (-3.3, 0.0), (-3.3, 0.46), (-3.42, 0.46), (-3.62, 0.3), (-3.88, 0.3), (-4.08, 0.46),
@@ -170,7 +170,7 @@ def granary():
     _duct(p, tops[1], tops[2], 0.8, 1.5)
     m = ak.facing(DOOR_X, -2.8, 0.0)
     ak.portal(p, m, 2.6, 3.5, 0.8, 0.75, frame_w=0.26, recess=0.18)
-    hd.oblock(p, I, (DOOR_X, -3.85, 0.04), (2.4, 0.5, 0.12), p.roof, facet=True)
+    hd.oblock(p, IDENTITY_MATRIX, (DOOR_X, -3.85, 0.04), (2.4, 0.5, 0.12), p.roof, facet=True)
     work0 = _cradle(p)
     work1 = _console(p, -3.45, -3.65)
     facet_small_boxes(p)

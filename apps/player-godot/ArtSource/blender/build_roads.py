@@ -46,7 +46,8 @@ def road_ribbon(road_id: str, profile, width: float = wl.ROAD_WIDTH, prefix: str
     u_coords = [-0.25, 0.0, 0.5, 1.0, 1.25]
     rows = []
     for p, n, h in zip(pts, normals, heights):
-        rows.append([bm.verts.new((float(p[0] + n[0] * o), float(p[1] + n[1] * o), float(h + l))) for o, l in zip(offsets, lift)])
+        rows.append([bm.verts.new((float(p[0] + n[0] * offset), float(p[1] + n[1] * offset), float(h + lift_height)))
+                     for offset, lift_height in zip(offsets, lift)])
     for i in range(len(rows) - 1):
         for k in range(len(offsets) - 1):
             face = bm.faces.new((rows[i][k], rows[i][k + 1], rows[i + 1][k + 1], rows[i + 1][k]))

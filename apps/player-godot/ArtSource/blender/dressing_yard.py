@@ -49,7 +49,8 @@ def _ribbed(p, m: Matrix, width: float, height: float, slot: str, pitch: float =
     a, b = width / n * 0.26, width / n * 0.16
     for i in range(n):
         x = -width / 2 + (i + 0.5) * width / n
-        dk.hexa(p, [m @ Vector((x + sx * (a if z == 0.0 else b), y, z)) for z in (0.0, depth) for y in (0.0, height) for sx in (-1, 1)],
+        dk.hexa(p, [m @ Vector((x + sx * rib_depth, y, z)) for z, rib_depth in ((0.0, a), (depth, b))
+                    for y in (0.0, height) for sx in (-1, 1)],
                 slot, facet=True)
 
 

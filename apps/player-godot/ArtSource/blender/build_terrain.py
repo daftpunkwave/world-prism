@@ -223,7 +223,8 @@ def ribbon(name: str, polyline, width: float, heights, material_name: str, uv_sc
     bm = builder.bm
     uv = bm.loops.layers.uv.new("UVMap")
     distance = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
-    lv = [bm.verts.new((float(l[0]), float(l[1]), float(h))) for l, h in zip(left, heights)]
+    lv = [bm.verts.new((float(left_point[0]), float(left_point[1]), float(h)))
+          for left_point, h in zip(left, heights)]
     rv = [bm.verts.new((float(r[0]), float(r[1]), float(h))) for r, h in zip(right, heights)]
     for i in range(len(pts) - 1):
         face = bm.faces.new((lv[i], rv[i], rv[i + 1], lv[i + 1]))

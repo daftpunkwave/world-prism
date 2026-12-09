@@ -17,8 +17,9 @@ from ui_kit_core import Surf, bevel, cover, hexc, sd_box, sd_circle
 
 
 def _band_period(w, h, sl, axes="xy"):
-    l, t, r, b = sl
-    return (l, t, (w - l - r) if "x" in axes else None, (h - t - b) if "y" in axes else None)
+    left_border, top_border, right_border, bottom_border = sl
+    return (left_border, top_border, (w - left_border - right_border) if "x" in axes else None,
+            (h - top_border - bottom_border) if "y" in axes else None)
 
 
 def panel_frame(raised=False, seed=11):
