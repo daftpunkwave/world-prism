@@ -37,7 +37,6 @@ test("玩家开局后可收到岑雁的模型夹具回复，并在会话读取�
   try {
     await page.getByRole("button", { name: "重试读取" }).click({ timeout: 2_000 });
   } catch {
-    // A background projection refresh may recover the conversation before the retry click completes.
     await expect(recoveredLine).toHaveCount(1);
   }
   await expect(recoveredLine).toHaveCount(1);
