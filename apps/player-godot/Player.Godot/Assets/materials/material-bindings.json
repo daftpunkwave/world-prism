@@ -1,0 +1,3807 @@
+{
+ "schemaVersion": 1,
+ "materials": {
+  "mat.bld.alien-antenna-array.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-antenna-array.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-antenna-array.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-core-cradle.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-core-cradle.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-core-cradle.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-council.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-council.grate": {
+   "surface": "trim.metal.walkway",
+   "tint": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.alien-council.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-council.shell": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-deck.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-deck.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-deck.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-gantry-crane.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-gantry-crane.grate": {
+   "surface": "trim.metal.walkway",
+   "tint": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.alien-gantry-crane.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-gantry-crane.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-granary.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-granary.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-granary.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-module-hab.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-module-hab.grate": {
+   "surface": "trim.metal.walkway",
+   "tint": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.alien-module-hab.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-module-hab.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-observation-tower.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-observation-tower.grate": {
+   "surface": "trim.metal.walkway",
+   "tint": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.alien-observation-tower.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-observation-tower.shell": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-pylon.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-pylon.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-pylon.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-rail-segment.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-rail-segment.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-rail-segment.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-tube-walkway.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-tube-walkway.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-tube-walkway.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-workshop.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-workshop.grate": {
+   "surface": "trim.metal.walkway",
+   "tint": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.alien-workshop.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-workshop.shell": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-wreck-truss-a.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-wreck-truss-a.ground": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.5,
+    0.46,
+    0.42
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard",
+   "metallic": 0.0
+  },
+  "mat.bld.alien-wreck-truss-a.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-wreck-truss-a.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.alien-wreck-truss-b.alloy": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.24,
+    0.26,
+    0.29
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 0.85
+  },
+  "mat.bld.alien-wreck-truss-b.ground": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.5,
+    0.46,
+    0.42
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard",
+   "metallic": 0.0
+  },
+  "mat.bld.alien-wreck-truss-b.hull": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.78,
+    0.8,
+    0.82
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.25
+  },
+  "mat.bld.alien-wreck-truss-b.light": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.55,
+    0.92,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "anchor-light"
+  },
+  "mat.bld.archive-vault.roof": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.52,
+    0.43
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.archive-vault.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.56,
+    0.46,
+    0.39
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.archive-vault.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.archive.roof": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.5,
+    0.66,
+    0.58
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.6
+  },
+  "mat.bld.archive.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.43,
+    0.36
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.archive.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.bunker-ruin.roof": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.55,
+    0.5,
+    0.4
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard"
+  },
+  "mat.bld.bunker-ruin.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.52,
+    0.4,
+    0.32
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.bunker-ruin.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.57
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.canteen.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.6,
+    0.58,
+    0.55
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.canteen.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.62,
+    0.54,
+    0.45
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.canteen.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.7,
+    0.67,
+    0.61
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.cart-wreck.roof": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.cart-wreck.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.52,
+    0.4,
+    0.32
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.cart-wreck.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.55,
+    0.48,
+    0.33
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.checkpoint.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.55,
+    0.62,
+    0.66
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.checkpoint.trim": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.56,
+    0.5,
+    0.46
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.checkpoint.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.64,
+    0.64,
+    0.62
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.clinic.roof": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.64,
+    0.61,
+    0.53
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.clinic.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.6,
+    0.64,
+    0.63
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.clinic.wall": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.76,
+    0.74,
+    0.68
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.container-stack.roof": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.56,
+    0.43,
+    0.34
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.container-stack.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.52,
+    0.4,
+    0.32
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.container-stack.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.4,
+    0.47,
+    0.52
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.council-hall.roof": {
+   "surface": "trim.architecture.roof-slate",
+   "tint": [
+    0.47,
+    0.5,
+    0.55
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.council-hall.trim": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.52,
+    0.7,
+    0.62
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.55
+  },
+  "mat.bld.council-hall.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.76,
+    0.73,
+    0.67
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.council-hall.wood": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.42,
+    0.34
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.dyke-wall.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.63,
+    0.63,
+    0.61
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.dyke-wall.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.dyke-wall.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.6,
+    0.59,
+    0.56
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.embassy.roof": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.52,
+    0.68,
+    0.6
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.55
+  },
+  "mat.bld.embassy.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.74,
+    0.74,
+    0.71
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.embassy.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.7,
+    0.67,
+    0.62
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.farm-shed.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.6,
+    0.58,
+    0.54
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.farm-shed.trim": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.47,
+    0.41,
+    0.35
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.farm-shed.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.56,
+    0.5,
+    0.43
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-cave-dwelling.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.68,
+    0.62,
+    0.52
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-cave-dwelling.hearth": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.34,
+    0.24,
+    0.17
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-cave-dwelling.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-cave-dwelling.rock": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 3.5,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-council-ring.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.74,
+    0.69,
+    0.59
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-council-ring.hearth": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.34,
+    0.24,
+    0.17
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-council-ring.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-council-ring.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-drying-rack.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-drying-rack.hearth": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-drying-rack.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-drying-rack.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-ferry-landing.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-ferry-landing.hearth": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-ferry-landing.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-ferry-landing.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-gate.bone": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.82,
+    0.78,
+    0.68
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-gate.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-gate.rock": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent-b.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent-b.hearth": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-hide-tent-b.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent-b.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent.hearth": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-hide-tent.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-hide-tent.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-pen.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-pen.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-pen.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-rock-shelter.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.68,
+    0.62,
+    0.52
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-rock-shelter.hearth": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.34,
+    0.24,
+    0.17
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-rock-shelter.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-rock-shelter.rock": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-route-pole.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.68,
+    0.62,
+    0.52
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-route-pole.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-route-pole.rock": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-stone-hut.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-stone-hut.hearth": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "hearth"
+  },
+  "mat.bld.fauna-stone-hut.hide": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.4,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-stone-hut.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-stone-wall.bone": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.66,
+    0.61,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.fauna-stone-wall.stone": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.52,
+    0.5,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-deep-well.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.flora-deep-well.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.45,
+    0.95,
+    0.75
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-deep-well.mineral": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.82,
+    0.78,
+    0.7
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.flora-deep-well.water": {
+   "surface": "env.grayharbor.ice",
+   "tint": [
+    0.3,
+    0.4,
+    0.4
+   ],
+   "uvMeters": 4.0,
+   "shader": "water"
+  },
+  "mat.bld.flora-fungus-canopy.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-fungus-canopy.flesh": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-fungus-canopy.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-fungus-canopy.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-garden-bed.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-garden-bed.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-garden-bed.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-garden-bed.soil": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.46,
+    0.38,
+    0.32
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-glow-post.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-glow-post.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-glow-post.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-great-root.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.flora-great-root.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.45,
+    0.95,
+    0.75
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-great-root.membrane": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-great-root.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-nursery-pool.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.flora-nursery-pool.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.45,
+    0.95,
+    0.75
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-nursery-pool.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-nursery-pool.water": {
+   "surface": "env.grayharbor.ice",
+   "tint": [
+    0.3,
+    0.4,
+    0.4
+   ],
+   "uvMeters": 4.0,
+   "shader": "water"
+  },
+  "mat.bld.flora-root-arch.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-arch.flesh": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-arch.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-root-arch.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-bridge.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-bridge.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.45,
+    0.95,
+    0.75
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-root-bridge.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber-b.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber-b.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-root-chamber-b.membrane": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber-b.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-root-chamber.membrane": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-chamber.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-granary.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.62,
+    0.44,
+    0.3
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-granary.flesh": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.85,
+    0.78,
+    0.62
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.flora-root-granary.glow": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.bld.flora-root-granary.moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fuel-tank-farm.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.57
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.fuel-tank-farm.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.fuel-tank-farm.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.67,
+    0.67,
+    0.62
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.garage.ground": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.3,
+    0.27,
+    0.24
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.garage.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.55,
+    0.53,
+    0.5
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.garage.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.52,
+    0.33,
+    0.27
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.garage.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.61,
+    0.58
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.greenhouse-tunnel.glow": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    1.0,
+    0.55,
+    0.25
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.0,
+   "role": "radiator"
+  },
+  "mat.bld.greenhouse-tunnel.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.52,
+    0.47,
+    0.4
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.greenhouse-tunnel.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.55,
+    0.57,
+    0.57
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.greenhouse-tunnel.wall": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.8,
+    0.82,
+    0.78
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.greenhouse.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.5,
+    0.56,
+    0.53
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.greenhouse.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.42,
+    0.34
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.greenhouse.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.64,
+    0.61,
+    0.56
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.harbor-pier.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.harbor-pier.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.harbor-pier.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.46,
+    0.4
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.heat-station.roof": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.46,
+    0.43,
+    0.4
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.heat-station.trim": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "radiator"
+  },
+  "mat.bld.heat-station.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.6,
+    0.5,
+    0.44
+   ],
+   "uvMeters": 2.6,
+   "shader": "standard"
+  },
+  "mat.bld.housing-a.roof": {
+   "surface": "trim.architecture.roof-slate",
+   "tint": [
+    0.5,
+    0.53,
+    0.58
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.housing-a.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.42,
+    0.34
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.housing-a.wall": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.74,
+    0.71,
+    0.65
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.housing-b.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.56,
+    0.53,
+    0.49
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.housing-b.trim": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.64,
+    0.63,
+    0.6
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.housing-b.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.6,
+    0.47,
+    0.4
+   ],
+   "uvMeters": 1.6,
+   "shader": "standard"
+  },
+  "mat.bld.housing-dense.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.housing-dense.trim": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.62,
+    0.55,
+    0.5
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.housing-dense.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.7,
+    0.69,
+    0.66
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.hunting-hut.bone": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.8,
+    0.76,
+    0.68
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.hunting-hut.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.45,
+    0.39
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.hunting-hut.trim": {
+   "surface": "trim.fabric.leather",
+   "tint": [
+    0.56,
+    0.42,
+    0.3
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.hunting-hut.wall": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.5,
+    0.44,
+    0.37
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.ice-ridge.roof": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.ice-ridge.wall": {
+   "surface": "env.grayharbor.ice",
+   "tint": [
+    0.74,
+    0.86,
+    0.92
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.landing-anchor.frame": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.56,
+    0.6,
+    0.64
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 0.6
+  },
+  "mat.bld.landing-anchor.hull": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.42,
+    0.46,
+    0.5
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.landing-anchor.pad": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.landing-anchor.signal": {
+   "surface": "trim.metal.composite",
+   "tint": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 0.6,
+   "role": "anchor-light"
+  },
+  "mat.bld.market.canvas": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.6,
+    0.31,
+    0.25
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.market.metal": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.43,
+    0.34
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.market.wood": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.44,
+    0.37
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.memorial-cairn.roof": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.52,
+    0.4,
+    0.32
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.memorial-cairn.trim": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.64,
+    0.24,
+    0.2
+   ],
+   "uvMeters": 0.6,
+   "shader": "standard"
+  },
+  "mat.bld.memorial-cairn.wall": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.memorial.roof": {
+   "surface": "trim.architecture.roof-slate",
+   "tint": [
+    0.44,
+    0.47,
+    0.52
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.memorial.trim": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.5,
+    0.66,
+    0.58
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.6
+  },
+  "mat.bld.memorial.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.7,
+    0.68,
+    0.64
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.mine.coal": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.19,
+    0.19,
+    0.2
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.mine.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.55,
+    0.52,
+    0.48
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.mine.trim": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.56,
+    0.47,
+    0.41
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.mine.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.6,
+    0.56,
+    0.52
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.palisade.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.44,
+    0.38
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.palisade.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.5,
+    0.42,
+    0.36
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.palisade.wall": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.55,
+    0.5,
+    0.44
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.pipe-run.roof": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.43,
+    0.34
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pipe-run.trim": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.pipe-run.wall": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.64,
+    0.62,
+    0.57
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.plaza.metal": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.46,
+    0.6,
+    0.53
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.55
+  },
+  "mat.bld.plaza.paving": {
+   "surface": "env.grayharbor.paving",
+   "tint": [
+    0.68,
+    0.68,
+    0.66
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.plaza.stone": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.64,
+    0.62,
+    0.58
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.prefab-plant.paint": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.72,
+    0.53,
+    0.26
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.prefab-plant.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.7,
+    0.69,
+    0.66
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.prefab-plant.trim": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.5,
+    0.45,
+    0.41
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.prefab-plant.wall": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.62,
+    0.5,
+    0.41
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pump-house.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.42,
+    0.5,
+    0.48
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pump-house.trim": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.7,
+    0.6,
+    0.52
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.55
+  },
+  "mat.bld.pump-house.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.57
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.pylon-lattice.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.64,
+    0.63,
+    0.6
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.pylon-lattice.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pylon-lattice.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.5,
+    0.53,
+    0.55
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pylon-wood.glow": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    1.0,
+    0.72,
+    0.4
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "signal"
+  },
+  "mat.bld.pylon-wood.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.64,
+    0.64,
+    0.6
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pylon-wood.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.pylon-wood.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.42,
+    0.37,
+    0.32
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.quarantine.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.56,
+    0.61,
+    0.64
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.quarantine.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.76,
+    0.77,
+    0.74
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.quarantine.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.61,
+    0.6
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.quarantine.warn": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.62,
+    0.16,
+    0.13
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.quarry.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.52,
+    0.45,
+    0.37
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.quarry.stone": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.74,
+    0.72,
+    0.67
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.quarry.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.5,
+    0.41,
+    0.34
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.quarry.wall": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.64,
+    0.62,
+    0.59
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.radio-station.roof": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.radio-station.trim": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.55,
+    0.68,
+    0.6
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.5
+  },
+  "mat.bld.radio-station.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.relay-annex.copper": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.5,
+    0.7,
+    0.62
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.65
+  },
+  "mat.bld.relay-annex.metal": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.42,
+    0.47,
+    0.46
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.relay-annex.signal": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.7,
+    0.74,
+    0.76
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "signal"
+  },
+  "mat.bld.relay-annex.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.64,
+    0.62,
+    0.58
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.relay-furnace.antenna": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.7,
+    0.74,
+    0.76
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "signal"
+  },
+  "mat.bld.relay-furnace.radiator": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "radiator"
+  },
+  "mat.bld.relay-furnace.trim": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.5,
+    0.7,
+    0.62
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.65
+  },
+  "mat.bld.relay-furnace.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.relay-substation-ruin.roof": {
+   "surface": "trim.metal.copper",
+   "tint": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0,
+   "patina": 0.65
+  },
+  "mat.bld.relay-substation-ruin.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.5,
+    0.39,
+    0.31
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.relay-substation-ruin.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-a.roof": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-a.trim": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.55,
+    0.55,
+    0.54
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-a.wall": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-b.roof": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-b.trim": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.54,
+    0.54,
+    0.53
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.rock-outcrop-b.wall": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.58,
+    0.58,
+    0.58
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.ruin-building-a.roof": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.6,
+    0.6,
+    0.57
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.ruin-building-a.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.5,
+    0.39,
+    0.31
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.ruin-building-a.wall": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.ruin-building-b.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.32,
+    0.28,
+    0.25
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.ruin-building-b.trim": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.72,
+    0.7,
+    0.66
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.ruin-building-b.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.6,
+    0.58,
+    0.54
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard"
+  },
+  "mat.bld.salvage-yard.conc": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.61,
+    0.58
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.salvage-yard.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.58,
+    0.55,
+    0.51
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.salvage-yard.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.4,
+    0.5,
+    0.49
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.salvage-yard.wall": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.6,
+    0.49,
+    0.42
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.shelter.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.58,
+    0.54,
+    0.49
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.shelter.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.47,
+    0.41,
+    0.35
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.shelter.wall": {
+   "surface": "trim.architecture.plaster",
+   "tint": [
+    0.66,
+    0.63,
+    0.58
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.signal-mast.glow": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    1.0,
+    0.45,
+    0.35
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0,
+   "role": "signal"
+  },
+  "mat.bld.signal-mast.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.62,
+    0.27,
+    0.21
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.signal-mast.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.signal-mast.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.74,
+    0.74,
+    0.71
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.snowdrift-a.roof": {
+   "surface": "env.grayharbor.rock",
+   "tint": [
+    0.56,
+    0.56,
+    0.56
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.snowdrift-a.wall": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.snowdrift-b.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.46,
+    0.42,
+    0.37
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.snowdrift-b.wall": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.tank-hulk.roof": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.93,
+    0.95,
+    0.98
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.tank-hulk.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.5,
+    0.39,
+    0.31
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.tank-hulk.wall": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.5,
+    0.44,
+    0.38
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.tent-a.roof": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.58,
+    0.54,
+    0.46
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.tent-a.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.46,
+    0.4,
+    0.34
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.tent-a.wall": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.58,
+    0.5
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.tent-b.roof": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.46,
+    0.5,
+    0.44
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.tent-b.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.46,
+    0.4,
+    0.34
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.tent-b.wall": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.5,
+    0.52,
+    0.46
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.training-ground.canvas": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.56,
+    0.51,
+    0.41
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.training-ground.ground": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.55,
+    0.5,
+    0.44
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.training-ground.wood": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.52,
+    0.45,
+    0.37
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.trawler-wreck.roof": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.6,
+    0.62,
+    0.6
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.trawler-wreck.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.trawler-wreck.wall": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.52,
+    0.43,
+    0.37
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.trench-segment.roof": {
+   "surface": "env.grayharbor.mud",
+   "tint": [
+    0.56,
+    0.52,
+    0.47
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.trench-segment.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.52,
+    0.4,
+    0.32
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.trench-segment.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.45,
+    0.39
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.warehouse.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.56,
+    0.54,
+    0.5
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.warehouse.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.52,
+    0.44,
+    0.35
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.warehouse.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.61,
+    0.58
+   ],
+   "uvMeters": 3.0,
+   "shader": "standard"
+  },
+  "mat.bld.watchtower.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.5,
+    0.49,
+    0.47
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.watchtower.trim": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.56,
+    0.51,
+    0.42
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.watchtower.wall": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.52,
+    0.45,
+    0.38
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.water-station.lagging": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.66,
+    0.63,
+    0.56
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.water-station.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.47,
+    0.42,
+    0.36
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.water-station.trim": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.36,
+    0.49,
+    0.47
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.water-station.wall": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.64,
+    0.64,
+    0.62
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.bld.windbreak.canvas": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.55,
+    0.5,
+    0.4
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.bld.windbreak.drift": {
+   "surface": "env.grayharbor.snow",
+   "tint": [
+    0.9,
+    0.92,
+    0.95
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.bld.windbreak.metal": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.55,
+    0.5,
+    0.45
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.windbreak.wood": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.45,
+    0.39
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.windmill-pump.roof": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.5,
+    0.45,
+    0.38
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.bld.windmill-pump.trim": {
+   "surface": "trim.metal.rust",
+   "tint": [
+    0.55,
+    0.42,
+    0.33
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.windmill-pump.wall": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.57,
+    0.59,
+    0.59
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.workshop.roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.5,
+    0.51,
+    0.5
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.bld.workshop.trim": {
+   "surface": "trim.wood.planks",
+   "tint": [
+    0.48,
+    0.4,
+    0.33
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard"
+  },
+  "mat.bld.workshop.wall": {
+   "surface": "trim.architecture.stone-block",
+   "tint": [
+    0.62,
+    0.53,
+    0.47
+   ],
+   "uvMeters": 2.5,
+   "shader": "standard"
+  },
+  "mat.env.conifer.bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.36,
+    0.3,
+    0.26
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.env.conifer.needles": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.2,
+    0.27,
+    0.22
+   ],
+   "uvMeters": 0.8,
+   "shader": "standard",
+   "role": "foliage"
+  },
+  "mat.env.orchard.tree-bark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.5,
+    0.45,
+    0.4
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.env.orchard.tree-charred": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.24,
+    0.21,
+    0.19
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.env.orchard.tree-moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.46,
+    0.56,
+    0.42
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.glowcap": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.62,
+    0.95,
+    0.86
+   ],
+   "uvMeters": 0.5,
+   "shader": "standard",
+   "role": "bio-glow"
+  },
+  "mat.env.warmvale.plant-algae": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.5,
+    0.62,
+    0.55
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-canopy": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.66,
+    0.92,
+    1.25
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-canopy-dark": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.44,
+    0.66,
+    1.05
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-fern": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.85,
+    1.0,
+    0.95
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-fern-dark": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.55,
+    0.75,
+    0.9
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-fern-dry": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.88,
+    0.62,
+    0.4
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-fern-trunk": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.55,
+    0.45,
+    0.38
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-lily": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.6,
+    0.92,
+    1.2
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-lily-bud": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    1.0,
+    0.86,
+    0.86
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-moss": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.82,
+    1.0,
+    0.8
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-moss-bloom": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.98,
+    0.62,
+    0.5
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-reed": {
+   "surface": "trim.nature.moss",
+   "tint": [
+    0.95,
+    1.0,
+    1.1
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-reed-head": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.6,
+    0.4,
+    0.3
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-reed-straw": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.98,
+    0.95,
+    0.62
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-rootbark": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.86,
+    0.84,
+    0.8
+   ],
+   "uvMeters": 1.2,
+   "shader": "standard"
+  },
+  "mat.env.warmvale.plant-stump": {
+   "surface": "trim.nature.bark",
+   "tint": [
+    0.7,
+    0.62,
+    0.55
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.env.watergate.dam-concrete": {
+   "surface": "trim.architecture.concrete",
+   "tint": [
+    0.62,
+    0.63,
+    0.62
+   ],
+   "uvMeters": 4.0,
+   "shader": "standard"
+  },
+  "mat.env.watergate.dam-roof": {
+   "surface": "trim.metal.corrugated",
+   "tint": [
+    0.6,
+    0.58,
+    0.55
+   ],
+   "uvMeters": 2.0,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.env.watergate.dam-steel": {
+   "surface": "trim.metal.rust-plate",
+   "tint": [
+    0.56,
+    0.5,
+    0.46
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.veh.hauler.body": {
+   "surface": "trim.metal.painted",
+   "tint": [
+    0.5,
+    0.52,
+    0.5
+   ],
+   "uvMeters": 1.5,
+   "shader": "standard",
+   "metallic": 1.0
+  },
+  "mat.veh.hauler.cargo": {
+   "surface": "trim.fabric.canvas",
+   "tint": [
+    0.55,
+    0.5,
+    0.42
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard"
+  },
+  "mat.veh.hauler.tracks": {
+   "surface": "trim.metal.dark-plates",
+   "tint": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "uvMeters": 1.0,
+   "shader": "standard",
+   "metallic": 1.0
+  }
+ }
+}

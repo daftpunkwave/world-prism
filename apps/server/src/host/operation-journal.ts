@@ -13,6 +13,9 @@ import {
   isErrorCode,
   jsonValueSchema,
   onlineRosterOperationResponseSchema,
+  playerOperationKindSchema,
+  playerOperationReceiptSchema,
+  type PlayerOperationReceipt,
   type ClockView,
   type ErrorCode,
   type Json,
@@ -213,6 +216,31 @@ export class OperationJournal {
       operation_id: key.operationId,
     });
     return row === null ? null : storedOperationOutcome(row, key);
+  }
+
+  /** 玩家只读核对：只按认证世界、主体与原 ID 查已记录结果，不重发、不改变在线分支。 */
+  playerReceipt(worldId: string, principalId: string, operationId: string): PlayerOperationReceipt | null {
+    return this.storage.transact((tx) => {
+      const row = tx.rows(operationIdempotencyTable).get({
+        world_id: worldId, principal_id: principalId, operation_id: operationId,
+      });
+      if (row === null) return null;
+      const kind = playerOperationKindSchema.safeParse(row["operation_kind"]);
+      if (!kind.success) return null;
+      if (row["status"] === "failed") {
+        return playerOperationReceiptSchema.parse({
+          operationId, operationKind: kind.data, status: "failed", result: null,
+          error: { code: row["error_code"], retryable: row["error_retryable"] === 1, safeMessage: row["error_safe_message"] },
+        });
+      }
+      if (row["status"] !== "succeeded") throw new DomainError("invalid-state", "运营记录状态不合法");
+      const value = toJsonResult(row["result_json"]);
+      const result = kind.data === "pause" || kind.data === "resume" ? decodeClockOutcome(value)
+        : kind.data === "snapshot" ? decodeSnapshotOutcome(value)
+        : kind.data === "restore" ? decodeBranchClockOutcome(value)
+        : { branchId: decodeBranchClockOutcome(value).branchId };
+      return playerOperationReceiptSchema.parse({ operationId, operationKind: kind.data, status: "succeeded", result, error: null });
+    });
   }
 
   /** 首次结果成功时返回结果；失败时抛出与首次执行相同的领域错误。 */

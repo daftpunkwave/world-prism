@@ -1,0 +1,26 @@
+{
+  "body": {
+    "chapterTitle": "水闸之前",
+    "clock": {
+      "evaluationTick": 168,
+      "motionTick": 144,
+      "secondsPerTick": 20
+    },
+    "ui": {
+      "chapterKicker": "序章 / 第一周",
+      "consoleTitle": "灰港控制台",
+      "hudKicker": "灰港 / 序章",
+      "incompleteAssembly": "组合不完整",
+      "moduleNotLoaded": "模块未装载",
+      "noReply": "（对方暂未回应）",
+      "reconnecting": "重连中",
+      "sceneLabel": "灰港近城",
+      "serverUnavailable": "服务端不可连接",
+      "sessionExpired": "会话已失效，请重新登录。",
+      "siteLabel": "灰港现场",
+      "startBriefing": "你是灰港公社党魁。七日之内，粮仓、果园与迁徙通道会同时逼近临界点。对话会留下记录，承诺会改变关系，公开广播无法收回。",
+      "waitingReply": "等待回应"
+    }
+  },
+  "status": 200
+}

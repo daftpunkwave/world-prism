@@ -134,9 +134,9 @@ function HealthPage(): ReactNode {
       </header>
       <div className="console-stat-grid">
         <article>
-          <span>客户端端口</span>
-          <strong>{health.ports.client}</strong>
-          <small>only loopback</small>
+          <span>{health.playerClient === "godot" ? "玩家进程" : "客户端端口"}</span>
+          <strong>{health.playerClient === "godot" ? "Godot" : health.ports.client}</strong>
+          <small>{health.playerClient === "godot" ? "主动连接 · 无监听" : "only loopback"}</small>
         </article>
         <article>
           <span>服务端口</span>

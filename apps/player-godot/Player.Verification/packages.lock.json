@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "player.core": {
+        "type": "Project"
+      },
+      "player.transport": {
+        "type": "Project",
+        "dependencies": {
+          "Player.Core": "[1.0.0, )"
+        }
+      }
+    },
+    "net11.0/win-x64": {}
+  }
+}

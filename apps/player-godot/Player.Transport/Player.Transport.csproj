@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    核心职责：回环 HTTP 与 WebSocket 适配器，以及把它们装配成玩家会话的运行时。
+    交互契约：只依赖 Player.Core 与 .NET 基础库中的 HttpClient、ClientWebSocket。
+    约束与禁忌：禁止引用 Godot；禁止访问非回环地址；禁止在日志中输出令牌或票据。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Player.Transport</AssemblyName>
+    <RootNamespace>WorldPrism.Player.Transport</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Player.Core\Player.Core.csproj" />
+  </ItemGroup>
+</Project>

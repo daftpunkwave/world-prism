@@ -147,15 +147,25 @@ describe("规则 6：依赖图与动态加载", () => {
       write("drafts.local/package.json", "{ not json");
       // workspace 包内同名形状的路径照常扫描，强制加入版本控制也逃不过检查。
       write("packages/sample/src/cache.local/sample.ts", violating);
+      write("apps/player-godot/artifacts/ignored.ts", violating);
+      write("apps/player-godot/Player.Core/obj/ignored.ts", violating);
+      write("apps/player-godot/ArtSource/helper.py", "# English only\nprint(1)\n");
+      write("packages/sample/src/artifacts/checked.ts", violating);
 
       const scanned = scanRepository(root);
       const paths = scanned.files.map(({ path }) => path);
       expect(paths).not.toContain("docs.local/notes/sample.ts");
       expect(paths).not.toContain("docs.local/docs.local/sample.ts");
       expect(paths).toContain("packages/sample/src/cache.local/sample.ts");
+      expect(paths).not.toContain("apps/player-godot/artifacts/ignored.ts");
+      expect(paths).not.toContain("apps/player-godot/Player.Core/obj/ignored.ts");
+      expect(paths).toContain("apps/player-godot/ArtSource/helper.py");
+      expect(paths).toContain("packages/sample/src/artifacts/checked.ts");
       expect(scanned.packages.map(({ directory }) => directory)).toEqual(["", "packages/sample"]);
       const violations = checkBoundaries(scanned);
       expect(violations.filter(({ file }) => file.includes("docs.local"))).toEqual([]);
+      expect(violations.some(({ file }) => file === "apps/player-godot/ArtSource/helper.py")).toBe(true);
+      expect(violations.some(({ file }) => file === "packages/sample/src/artifacts/checked.ts")).toBe(true);
       expectCode(violations.filter(({ file }) => file === "packages/sample/src/cache.local/sample.ts"),
         "comment-missing-chinese");
     } finally {

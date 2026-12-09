@@ -31,6 +31,7 @@ const controlledEnvKeys = [
   "WORLD_PRISM_SERVER_HOST",
   "WORLD_PRISM_SERVER_PORT",
   "WORLD_PRISM_CLIENT_PORT",
+  "WORLD_PRISM_PLAYER_CLIENT",
   "WORLD_PRISM_DATA_DIR",
   "WORLD_PRISM_ASSEMBLY",
   "WORLD_PRISM_MODEL_LAYOUT",
@@ -108,6 +109,7 @@ describe("部署配置", () => {
       serverHost: "127.0.0.1",
       serverPort: 3000,
       clientPort: 5173,
+      playerClient: "godot",
       dataDir: join(root, "data"),
       consoleStaticDir: join(root, "apps/server/console-static"),
       assemblyRef: "local-slg-standard-v1",
@@ -460,7 +462,7 @@ describe("启动编排", () => {
     expect(provider.state.closeCalls).toBe(0);
     expect(running.transport).toEqual({ host: "127.0.0.1", port: 3000 });
     // 输出登录地址时正式凭据文件尚未发布，避免“已落盘却从未展示”。
-    expect(existedWhileLogging).toEqual([false, false, false]);
+    expect(existedWhileLogging).toEqual([false, false, false, false]);
     expect(existsSync(filePath)).toBe(true);
     expect(readdirSync(config.dataDir)).toEqual([credentialsFileName]);
 
@@ -472,7 +474,9 @@ describe("启动编排", () => {
     const playerToken = String(stored["playerToken"]);
     const consoleToken = String(stored["consoleToken"]);
     expect(lines[0]).toBe("[world-prism] server ready: http://127.0.0.1:3000");
-    expect(lines).toContain(`[world-prism] player  login: http://127.0.0.1:5173/#token=${encodeURIComponent(playerToken)}`);
+    expect(lines).toContain("[world-prism] native player: open apps/player-godot/Player.Godot; server http://127.0.0.1:3000");
+    expect(lines.join("\n")).not.toContain(playerToken);
+    expect(provider.state.options[0]?.playerClient).toBe("godot");
     expect(lines).toContain(`[world-prism] console login: http://127.0.0.1:3000/console/#token=${encodeURIComponent(consoleToken)}`);
 
     const reused = resolveCredentials(config, {
@@ -532,9 +536,27 @@ describe("启动编排", () => {
 });
 
 describe("登录地址输出", () => {
-  it("玩家地址使用客户端端口，控制台地址使用服务端端口", () => {
+  it("原生入口不输出玩家凭据或 5173，重用令牌也只保留进程指引", () => {
+    const config = parseDeploymentConfig({ env: {}, projectRoot: tempRoot() });
+    for (const generated of [["player"], []] as const) {
+      const lines = startupLogLines({ config, tokens: { player: "native-secret", console: "console-secret" }, generated });
+      expect(lines[1]).toContain("native player:");
+      expect(lines.join("\n")).not.toContain("native-secret");
+      expect(lines.join("\n")).not.toContain("console-secret");
+      expect(lines.join("\n")).not.toContain("5173");
+    }
+  });
+
+  it("部署模式拒绝未知值，不因拼写错误开放浏览器监听", () => {
+    for (const value of ["native", "Godot", "web-client"]) {
+      expect(() => parseDeploymentConfig({ env: { WORLD_PRISM_PLAYER_CLIENT: value }, projectRoot: tempRoot() }))
+        .toThrow("WORLD_PRISM_PLAYER_CLIENT 只接受 godot 或 web");
+    }
+  });
+
+  it("网页回退的玩家地址使用客户端端口，控制台仍使用服务端端口", () => {
     const root = tempRoot();
-    const config = parseDeploymentConfig({ env: {}, projectRoot: root });
+    const config = parseDeploymentConfig({ env: { WORLD_PRISM_PLAYER_CLIENT: "web" }, projectRoot: root });
     const lines = startupLogLines({
       config,
       tokens: { player: "new-player", console: "new-console" },
@@ -547,9 +569,9 @@ describe("登录地址输出", () => {
     ]);
   });
 
-  it("只为本次新生成的令牌打印带令牌地址", () => {
+  it("网页回退只为本次新生成的令牌打印带令牌地址", () => {
     const root = tempRoot();
-    const config = parseDeploymentConfig({ env: {}, projectRoot: root });
+    const config = parseDeploymentConfig({ env: { WORLD_PRISM_PLAYER_CLIENT: "web" }, projectRoot: root });
     const reused = startupLogLines({
       config,
       tokens: { player: "persisted-player", console: "persisted-console" },

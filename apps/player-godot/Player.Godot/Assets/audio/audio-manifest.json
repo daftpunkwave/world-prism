@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "cues": [
+    {
+      "id": "amb.winter.base",
+      "path": "res://Assets/audio/ambience/amb.winter.base.ogg",
+      "kind": "ambience",
+      "loop": true,
+      "lufs": -23.0,
+      "peakDb": -4.1,
+      "durationSec": 96.0,
+      "channels": 2,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ambience.py; https://kenney.nl/assets/impact-sounds",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ambience.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactPlate_light_000.ogg",
+            "impactPlate_light_001.ogg",
+            "impactPlate_light_002.ogg",
+            "impactPlate_light_003.ogg",
+            "impactPlate_light_004.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb.winter.city",
+      "path": "res://Assets/audio/ambience/amb.winter.city.ogg",
+      "kind": "ambience",
+      "loop": true,
+      "lufs": -23.1,
+      "peakDb": -8.4,
+      "durationSec": 84.0,
+      "channels": 2,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ambience.py; https://kenney.nl/assets/impact-sounds; https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+      "author": "world-prism, Kenney, starninjas",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ambience.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactMetal_light_000.ogg",
+            "impactMetal_light_001.ogg",
+            "impactMetal_light_002.ogg",
+            "impactMetal_light_003.ogg",
+            "impactMetal_light_004.ogg",
+            "impactPlate_medium_000.ogg",
+            "impactPlate_medium_002.ogg",
+            "impactPlate_medium_003.ogg",
+            "impactPlate_medium_004.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+          "author": "starninjas",
+          "files": [
+            "crowd_shouting_0.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb.winter.life",
+      "path": "res://Assets/audio/ambience/amb.winter.life.ogg",
+      "kind": "ambience",
+      "loop": true,
+      "lufs": -24.0,
+      "peakDb": -8.5,
+      "durationSec": 72.0,
+      "channels": 2,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ambience.py; https://kenney.nl/assets/impact-sounds; https://kenney.nl/assets/rpg-audio; https://opengameart.org/content/4-dry-snow-steps; https://opengameart.org/content/children-voices; https://opengameart.org/content/crowd-shoutingspeaking-ambience; https://opengameart.org/content/dog-sounds; https://opengameart.org/content/door-open-door-close-set; https://opengameart.org/content/general-household-sound-effects",
+      "author": "world-prism, Kenney, qubodup, yaroslavnovikov, starninjas, pauliuw, bretbernhoft",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ambience.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "footstep_snow_000.ogg",
+            "footstep_snow_001.ogg",
+            "footstep_snow_002.ogg",
+            "footstep_snow_003.ogg",
+            "footstep_snow_004.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "metalPot1.ogg",
+            "metalPot2.ogg",
+            "metalPot3.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/4-dry-snow-steps",
+          "author": "qubodup",
+          "files": [
+            "snow_step_dry-01.flac",
+            "snow_step_dry-02.flac",
+            "snow_step_dry-03.flac",
+            "snow_step_dry-04.flac"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/children-voices",
+          "author": "yaroslavnovikov",
+          "files": [
+            "children.wav"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/crowd-shoutingspeaking-ambience",
+          "author": "starninjas",
+          "files": [
+            "crowd_shouting_0.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/dog-sounds",
+          "author": "pauliuw",
+          "files": [
+            "Dog 2.wav"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/door-open-door-close-set",
+          "author": "qubodup",
+          "files": [
+            "qubodup-DoorClose04.flac",
+            "qubodup-DoorClose09.flac",
+            "qubodup-DoorOpen03.flac",
+            "qubodup-DoorOpen07.flac"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://opengameart.org/content/general-household-sound-effects",
+          "author": "bretbernhoft",
+          "files": [
+            "clangingglass01.wav",
+            "forkonplate01.wav",
+            "fryingpan01.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amb.weather.blizzard",
+      "path": "res://Assets/audio/ambience/amb.weather.blizzard.ogg",
+      "kind": "ambience",
+      "loop": true,
+      "lufs": -22.0,
+      "peakDb": -5.8,
+      "durationSec": 90.0,
+      "channels": 2,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_ambience.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ambience.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "mus.winter.theme",
+      "path": "res://Assets/audio/music/mus.winter.theme.ogg",
+      "kind": "music",
+      "loop": true,
+      "lufs": -20.0,
+      "peakDb": -7.6,
+      "durationSec": 150.0,
+      "channels": 2,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_music.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_music.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ui.click",
+      "path": "res://Assets/audio/sfx/ui.click.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.085,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/ui-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/ui-audio",
+          "author": "Kenney",
+          "files": [
+            "click3.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.hover",
+      "path": "res://Assets/audio/sfx/ui.hover.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -12.0,
+      "durationSec": 0.023,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/interface-sounds",
+          "author": "Kenney",
+          "files": [
+            "tick_002.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.toggle",
+      "path": "res://Assets/audio/sfx/ui.toggle.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.157,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/interface-sounds",
+          "author": "Kenney",
+          "files": [
+            "switch_004.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.confirm",
+      "path": "res://Assets/audio/sfx/ui.confirm.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.467,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ui.py; https://kenney.nl/assets/ui-audio",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/ui-audio",
+          "author": "Kenney",
+          "files": [
+            "click1.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.cancel",
+      "path": "res://Assets/audio/sfx/ui.cancel.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.244,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ui.warning",
+      "path": "res://Assets/audio/sfx/ui.warning.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.3,
+      "durationSec": 0.268,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ui.pass",
+      "path": "res://Assets/audio/sfx/ui.pass.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.5,
+      "durationSec": 2.175,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ui.py; https://kenney.nl/assets/impact-sounds",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactWood_heavy_002.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.veto",
+      "path": "res://Assets/audio/sfx/ui.veto.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -4.0,
+      "durationSec": 1.84,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_ui.py; https://kenney.nl/assets/impact-sounds",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactPlate_heavy_001.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.knell",
+      "path": "res://Assets/audio/sfx/ui.knell.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -5.6,
+      "durationSec": 2.415,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "ui.page",
+      "path": "res://Assets/audio/sfx/ui.page.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.363,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "bookFlip1.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.coin",
+      "path": "res://Assets/audio/sfx/ui.coin.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.0,
+      "durationSec": 0.338,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "handleCoins2.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui.notify",
+      "path": "res://Assets/audio/sfx/ui.notify.ogg",
+      "kind": "ui",
+      "loop": false,
+      "peakDb": -3.9,
+      "durationSec": 0.553,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_ui.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_ui.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "sfx.build.place",
+      "path": "res://Assets/audio/sfx/sfx.build.place.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -2.9,
+      "durationSec": 0.614,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds; https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactPlank_medium_002.ogg",
+            "impactWood_medium_001.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "metalLatch.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.build.remove",
+      "path": "res://Assets/audio/sfx/sfx.build.remove.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -2.9,
+      "durationSec": 0.95,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds; https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactWood_light_003.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "creak3.ogg",
+            "drawKnife3.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.radio.open",
+      "path": "res://Assets/audio/sfx/sfx.radio.open.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -3.1,
+      "durationSec": 0.476,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_world.py; https://kenney.nl/assets/interface-sounds",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/interface-sounds",
+          "author": "Kenney",
+          "files": [
+            "switch_002.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.dispatch.horn",
+      "path": "res://Assets/audio/sfx/sfx.dispatch.horn.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -7.2,
+      "durationSec": 2.903,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "original",
+      "source": "ArtSource/audio/synth_world.py",
+      "author": "world-prism",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        }
+      ]
+    },
+    {
+      "id": "sfx.relay.shift",
+      "path": "res://Assets/audio/sfx/sfx.relay.shift.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -4.8,
+      "durationSec": 1.788,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "ArtSource/audio/synth_world.py; https://kenney.nl/assets/rpg-audio",
+      "author": "world-prism, Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "synthesis"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "metalClick.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.step.snow",
+      "path": "res://Assets/audio/sfx/sfx.step.snow.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -3.1,
+      "durationSec": 0.189,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "footstep_snow_000.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.door.metal",
+      "path": "res://Assets/audio/sfx/sfx.door.metal.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -2.9,
+      "durationSec": 1.808,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds; https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactMetal_heavy_003.ogg",
+            "impactPlate_heavy_002.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "creak2.ogg",
+            "metalClick.ogg",
+            "metalLatch.ogg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfx.save.stamp",
+      "path": "res://Assets/audio/sfx/sfx.save.stamp.ogg",
+      "kind": "sfx",
+      "loop": false,
+      "peakDb": -2.9,
+      "durationSec": 0.279,
+      "channels": 1,
+      "sampleRate": 48000,
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds; https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "components": [
+        {
+          "license": "original",
+          "source": "ArtSource/audio/synth_world.py",
+          "author": "world-prism",
+          "role": "edit"
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "files": [
+            "impactPunch_medium_001.ogg"
+          ]
+        },
+        {
+          "license": "CC0-1.0",
+          "source": "https://kenney.nl/assets/rpg-audio",
+          "author": "Kenney",
+          "files": [
+            "bookPlace1.ogg"
+          ]
+        }
+      ]
+    }
+  ]
+}

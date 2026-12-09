@@ -7,6 +7,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePlayerClientKind } from "@world-prism/app-server";
 
 export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const node = process.execPath;
@@ -83,6 +84,11 @@ function spawnManaged(label: string, args: readonly string[]): ManagedProcess {
     console.error("[world-prism] 子进程启动失败", { label, error });
   });
   return { label, child };
+}
+
+/** 开发脚本只读取统一部署模式，不因缺省值不同而多开浏览器监听。 */
+export function usesWebPlayer(): boolean {
+  return parsePlayerClientKind(process.env["WORLD_PRISM_PLAYER_CLIENT"]) === "web";
 }
 
 export function serverProcess(): ManagedProcess {

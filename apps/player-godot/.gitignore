@@ -1,0 +1,17 @@
+# Godot 本机缓存与导入产物
+Player.Godot/.godot/
+# .NET 构建输出
+**/bin/
+**/obj/
+# IDE 本机配置
+.vs/
+.idea/
+*.user
+# 导出目录与验证报告
+artifacts/
+# 美术源制作的下载缓存（由 ArtSource/pipeline 脚本按来源清单重新获取）
+ArtSource/downloads/
+ArtSource/work/
+# 可由 synth_* 重建的浮点音频中间产物；运行时 OGG 与来源登记随源码保存
+ArtSource/audio/src/*.wav
+**/__pycache__/

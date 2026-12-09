@@ -1,0 +1,88 @@
+# 核心职责：在 Windows x64 上验证原生玩家端构建、资源、隔离联调、发布包，以及原生控制台和网页回退。
+# 交互契约：固定 Godot 4.7.2 .NET、SDK 11.0.100 和 Node/pnpm；脚本检查完整退出日志，证据只上传日志与结论。
+# 约束与禁忌：不跳过失败、不连接真实模型、不上传测试凭据或数据库；原生实例只监听 127.0.0.1:3000。
+name: native-player
+
+on:
+  pull_request:
+
+concurrency:
+  group: native-player-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  native-player:
+    name: native-player
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26.13.1
+          cache: pnpm
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: 11.0.100
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install matching Godot editor and templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $base = "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable"
+          $tools = Join-Path $env:RUNNER_TEMP "godot-native"
+          New-Item -ItemType Directory -Path $tools | Out-Null
+          $sums = Join-Path $tools "SHA512-SUMS.txt"
+          Invoke-WebRequest "$base/SHA512-SUMS.txt" -OutFile $sums
+          $names = @("Godot_v4.7.2-stable_mono_win64.zip", "Godot_v4.7.2-stable_mono_export_templates.tpz")
+          foreach ($name in $names) {
+            $path = Join-Path $tools $name
+            Invoke-WebRequest "$base/$name" -OutFile $path
+            $line = @(Get-Content $sums | Where-Object { $_ -match ("\s\*?" + [regex]::Escape($name) + "$") })
+            if ($line.Count -ne 1) { throw "Missing official checksum for $name" }
+            $expected = ($line[0] -split "\s+")[0]
+            if ((Get-FileHash $path -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected.ToLowerInvariant()) {
+              throw "Godot checksum mismatch: $name"
+            }
+          }
+          Expand-Archive (Join-Path $tools $names[0]) (Join-Path $tools "editor")
+          $templates = Join-Path $tools "export-templates"
+          [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $tools $names[1]), $templates)
+          $destination = Join-Path $env:APPDATA "Godot/export_templates/4.7.2.stable.mono"
+          New-Item -ItemType Directory -Force -Path $destination | Out-Null
+          Copy-Item (Join-Path $templates "templates/*") $destination -Recurse
+          $editor = @(Get-ChildItem (Join-Path $tools "editor") -Recurse -Filter "*_console.exe")
+          if ($editor.Count -ne 1) { throw "Godot console executable was not unique" }
+          "WORLD_PRISM_GODOT=$($editor[0].FullName)" | Add-Content $env:GITHUB_ENV -Encoding utf8
+      - name: Build control console
+        run: pnpm build
+      - name: Verify native player and isolated server
+        run: pnpm check:native --live --export
+      - name: Install Chromium for browser regression
+        run: pnpm exec playwright install chromium
+      - name: Verify console with native deployment
+        run: pnpm test:e2e:native
+      - name: Verify retained browser player
+        run: pnpm test:e2e
+      - name: Upload native verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-player-evidence
+          path: |
+            apps/player-godot/artifacts/native-check-*/*.log
+            apps/player-godot/artifacts/native-check-*/result.json
+          if-no-files-found: warn
+          retention-days: 14

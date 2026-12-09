@@ -40,6 +40,7 @@ import type {
   IdPrefix,
   Json,
   PlayerProjection,
+  PlayerOperationReceipt,
   ResolvedModuleSet,
   RestoreDryRunResponse,
   StartOption,
@@ -351,6 +352,10 @@ export interface ServerAppOptions {
   readonly accessPolicy: AccessPolicy;
   /** 命令回执只读查询端口；传输层不直接访问存储。 */
   readonly receipts: CommandReceiptReadPort;
+  /** 玩家运营结果只读核对；作用域来自会话，未提供时显式返回 not-ready。 */
+  readonly operationReceipts?: {
+    read(worldId: string, principalId: string, operationId: string): PlayerOperationReceipt | null;
+  };
   readonly worldId: string;
   readonly branchId: string;
   /** 服务端 realm 的已解析装配；只含模块身份与能力，不含模块配置。 */

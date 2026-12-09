@@ -28,6 +28,7 @@ import type { HostLifecycle } from "./lifecycle";
 import { switchLiveBranch, type LiveRunState } from "./live-state";
 import type { OperationsFactory, ServerApp, ServerIdentity, ServerRuntime } from "./module-catalog";
 import type { HostOptions } from "./options";
+import type { OperationJournal } from "./operation-journal";
 import type { HostReadPorts } from "./reads";
 import type { SessionAssemblies } from "./startup";
 import type { ModelLayoutAdminPort } from "./model-layout-admin";
@@ -46,6 +47,8 @@ export interface TransportAppInput {
   readonly reads: HostReadPorts;
   readonly operations: ReturnType<OperationsFactory["create"]>;
   readonly lifecycle: HostLifecycle;
+  /** 已提交运营结果的只读端口；没有写入和重放能力。 */
+  readonly operationReceipts?: Pick<OperationJournal, "playerReceipt">;
   readonly gameContent: GameContent;
   /** 客户端只读内容视图：章节名、时钟刻度与界面文字。 */
   readonly content: ClientContentView;
@@ -245,6 +248,9 @@ export async function createTransportApp(input: TransportAppInput): Promise<Serv
       authority,
       accessPolicy: runtime.accessPolicy,
       receipts: reads.receipts,
+      ...(input.operationReceipts === undefined ? {} : { operationReceipts: {
+        read: (worldId: string, principalId: string, operationId: string) => input.operationReceipts!.playerReceipt(worldId, principalId, operationId),
+      } }),
       worldId: active.worldId,
       branchId: active.branchId,
       assembly: input.assembly,
@@ -276,6 +282,7 @@ export async function createTransportApp(input: TransportAppInput): Promise<Serv
           }));
           return {
             status,
+            ...(options.playerClient === undefined ? {} : { playerClient: options.playerClient }),
             ports: { client: options.clientPort ?? 5173, server: options.transportPort ?? 3000 },
             realms: ["server", "client", "console"] as const,
             assemblyHash: input.assembly.assemblyHash,

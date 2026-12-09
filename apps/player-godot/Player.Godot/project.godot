@@ -1,0 +1,132 @@
+; 核心职责：Godot 玩家端工程配置（入口场景、渲染、窗口、本地化、全局着色器参数与输入映射）。
+; 交互契约：入口为 res://Host/PlayerHost.tscn；C# 程序集名 Player.Godot；全局着色器参数由世界表现 provider 按投影读数写入。
+; 约束与禁忌：不在此配置远程调试或远端文件系统；不保存任何凭据。
+
+config_version=5
+
+[application]
+
+config/name="World Prism · Grayharbor"
+config/version="0.1.0"
+config/description="Native player client for the Grayharbor prologue."
+run/main_scene="res://Host/PlayerHost.tscn"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+boot_splash/bg_color=Color(0.043, 0.051, 0.059, 1)
+boot_splash/show_image=false
+config/icon="res://Assets/ui/icons/app-icon.svg"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[dotnet]
+
+project/assembly_name="Player.Godot"
+
+[gui]
+
+common/snap_controls_to_pixels=true
+theme/default_font_antialiasing=1
+theme/default_font_subpixel_positioning=1
+
+[input]
+
+camera_pan_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+camera_pan_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+camera_pan_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+camera_pan_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+camera_rotate_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+camera_rotate_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+toggle_pause={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+ui_close_panel={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Assets/ui/locale/ui.zh_CN.translation")
+locale/fallback="zh_CN"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/vram_compression/import_etc2_astc=false
+textures/default_filters/anisotropic_filtering_level=3
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2
+anti_aliasing/quality/use_taa=true
+environment/ssao/half_size=true
+environment/ssil/half_size=true
+environment/screen_space_reflection/roughness_quality=1
+environment/defaults/default_clear_color=Color(0.07, 0.08, 0.09, 1)
+environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_depth=48
+mesh_lod/lod_change/threshold_pixels=3.0
+
+[shader_globals]
+
+gh_snow_amount={
+"type": "float",
+"value": 0.7
+}
+gh_wetness={
+"type": "float",
+"value": 0.25
+}
+gh_frost_amount={
+"type": "float",
+"value": 0.2
+}
+gh_night={
+"type": "float",
+"value": 0.0
+}
+gh_wind_strength={
+"type": "float",
+"value": 0.35
+}
+gh_heat={
+"type": "float",
+"value": 0.5
+}
+gh_signal={
+"type": "float",
+"value": 0.5
+}
+gh_highlight_contrast={
+"type": "float",
+"value": 0.0
+}
+gh_golden={
+"type": "float",
+"value": 0.0
+}

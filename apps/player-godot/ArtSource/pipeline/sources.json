@@ -1,0 +1,458 @@
+{
+ "schemaVersion": 1,
+ "userAgent": "WorldPrismPlayerPrototype/0.1 (art-source-fetch)",
+ "licenses": {
+  "cc0-ambientcg": {
+   "name": "CC0 1.0 Universal",
+   "evidence": "https://docs.ambientcg.com/license/",
+   "commercialUse": true,
+   "redistributionInGame": true,
+   "attributionRequired": false
+  },
+  "cc0-polyhaven": {
+   "name": "CC0 1.0 Universal",
+   "evidence": "https://polyhaven.com/license",
+   "apiTerms": "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md",
+   "commercialUse": true,
+   "redistributionInGame": true,
+   "attributionRequired": false
+  },
+  "ofl-1.1": {
+   "name": "SIL Open Font License 1.1",
+   "evidence": "https://openfontlicense.org/open-font-license-official-text/",
+   "commercialUse": true,
+   "redistributionInGame": true,
+   "attributionRequired": false
+  }
+ },
+ "textures": [
+  {
+   "assetId": "trim.architecture.concrete",
+   "provider": "ambientcg",
+   "sourceId": "Concrete042A",
+   "resolution": "2K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.architecture.plaster",
+   "provider": "ambientcg",
+   "sourceId": "Plaster001",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.architecture.roof-slate",
+   "provider": "ambientcg",
+   "sourceId": "RoofingTiles013A",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.architecture.stone-block",
+   "provider": "ambientcg",
+   "sourceId": "Bricks109A",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.rust-plate",
+   "provider": "ambientcg",
+   "sourceId": "Metal064",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.rust",
+   "provider": "ambientcg",
+   "sourceId": "Rust009",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.corrugated",
+   "provider": "ambientcg",
+   "sourceId": "CorrugatedSteel005",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.copper",
+   "provider": "ambientcg",
+   "sourceId": "Metal035",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.painted",
+   "provider": "ambientcg",
+   "sourceId": "PaintedMetal006",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.dark-plates",
+   "provider": "ambientcg",
+   "sourceId": "MetalPlates013",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.walkway",
+   "provider": "ambientcg",
+   "sourceId": "MetalWalkway014",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.wood.planks",
+   "provider": "ambientcg",
+   "sourceId": "Planks037A",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.fabric.canvas",
+   "provider": "ambientcg",
+   "sourceId": "Fabric086",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.fabric.leather",
+   "provider": "ambientcg",
+   "sourceId": "Leather037",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.nature.bark",
+   "provider": "ambientcg",
+   "sourceId": "Bark014",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.nature.moss",
+   "provider": "ambientcg",
+   "sourceId": "Moss002",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.snow",
+   "provider": "ambientcg",
+   "sourceId": "Snow010A",
+   "resolution": "2K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.rock",
+   "provider": "ambientcg",
+   "sourceId": "Rock058",
+   "resolution": "2K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.ground-moss",
+   "provider": "ambientcg",
+   "sourceId": "Ground037",
+   "resolution": "2K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.mud",
+   "provider": "ambientcg",
+   "sourceId": "Ground054",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.gravel",
+   "provider": "ambientcg",
+   "sourceId": "Gravel041",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.paving",
+   "provider": "ambientcg",
+   "sourceId": "PavingStones138",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.ice",
+   "provider": "ambientcg",
+   "sourceId": "Ice003",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.sand",
+   "provider": "ambientcg",
+   "sourceId": "Ground080",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.scree",
+   "provider": "ambientcg",
+   "sourceId": "Ground110",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "env.grayharbor.tundra",
+   "provider": "ambientcg",
+   "sourceId": "Snow015",
+   "resolution": "1K",
+   "license": "cc0-ambientcg"
+  },
+  {
+   "assetId": "trim.metal.composite",
+   "provider": "ambientcg",
+   "sourceId": "Metal044B",
+   "resolution": "1K",
+   "license": "cc0-ambientcg",
+   "skipChannels": [
+    "Metalness"
+   ],
+   "note": "metalness map dropped: the material binding sets a low metallic value for a satin composite hull"
+  }
+ ],
+ "models": [
+  {
+   "assetId": "prop.life.barrel-stove.a",
+   "provider": "polyhaven",
+   "sourceId": "barrel_stove",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.barrel.a",
+   "provider": "polyhaven",
+   "sourceId": "Barrel_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.barrel.b",
+   "provider": "polyhaven",
+   "sourceId": "barrel_03",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.trade.crate.a",
+   "provider": "polyhaven",
+   "sourceId": "wooden_crate_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.trade.crate.b",
+   "provider": "polyhaven",
+   "sourceId": "wooden_crate_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.military.crate.a",
+   "provider": "polyhaven",
+   "sourceId": "old_military_crate",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.military.crate.b",
+   "provider": "polyhaven",
+   "sourceId": "wooden_military_crate",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.medical.supply-box.a",
+   "provider": "polyhaven",
+   "sourceId": "medical_box",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.jerrycan.a",
+   "provider": "polyhaven",
+   "sourceId": "metal_jerrycan",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.gas-tank.a",
+   "provider": "polyhaven",
+   "sourceId": "propane_tank",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.generator.a",
+   "provider": "polyhaven",
+   "sourceId": "portable_generator",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.military.searchlight.a",
+   "provider": "polyhaven",
+   "sourceId": "portable_searchlight",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.life.street-lamp.a",
+   "provider": "polyhaven",
+   "sourceId": "street_lamp_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.life.street-lamp.b",
+   "provider": "polyhaven",
+   "sourceId": "street_lamp_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.life.lantern.a",
+   "provider": "polyhaven",
+   "sourceId": "wooden_lantern_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.life.fire-pit.a",
+   "provider": "polyhaven",
+   "sourceId": "stone_fire_pit",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.trade.barrel-stack.a",
+   "provider": "polyhaven",
+   "sourceId": "wooden_barrels_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.archive.metal-rack.a",
+   "provider": "polyhaven",
+   "sourceId": "worn_metal_rack",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.tool-cart.a",
+   "provider": "polyhaven",
+   "sourceId": "tool_cart",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "prop.industry.utility-box.a",
+   "provider": "polyhaven",
+   "sourceId": "utility_box_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.dead-trunk.a",
+   "provider": "polyhaven",
+   "sourceId": "dead_tree_trunk_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.tree-stump.a",
+   "provider": "polyhaven",
+   "sourceId": "tree_stump_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.rock-moss.a",
+   "provider": "polyhaven",
+   "sourceId": "rock_moss_set_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.rock-moss.b",
+   "provider": "polyhaven",
+   "sourceId": "rock_moss_set_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.boulder.a",
+   "provider": "polyhaven",
+   "sourceId": "boulder_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.rock-face.a",
+   "provider": "polyhaven",
+   "sourceId": "rock_face_01",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.rock-face.b",
+   "provider": "polyhaven",
+   "sourceId": "rock_face_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  },
+  {
+   "assetId": "env.grayharbor.shrub.a",
+   "provider": "polyhaven",
+   "sourceId": "shrub_02",
+   "resolution": "1k",
+   "license": "cc0-polyhaven"
+  }
+ ],
+ "fonts": [
+  {
+   "assetId": "ui.font.serif-sc",
+   "provider": "github-raw",
+   "sourceId": "google/fonts:ofl/notoserifsc/NotoSerifSC[wght].ttf",
+   "url": "https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+   "license": "ofl-1.1"
+  },
+  {
+   "assetId": "ui.font.sans-sc",
+   "provider": "github-raw",
+   "sourceId": "google/fonts:ofl/notosanssc/NotoSansSC[wght].ttf",
+   "url": "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+   "license": "ofl-1.1"
+  },
+  {
+   "assetId": "ui.font.mono",
+   "provider": "github-raw",
+   "sourceId": "google/fonts:ofl/jetbrainsmono/JetBrainsMono[wght].ttf",
+   "url": "https://github.com/google/fonts/raw/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+   "license": "ofl-1.1"
+  }
+ ],
+ "excludedModels": [
+  {
+   "sourceId": "fir_tree_01",
+   "reason": "source geometry exceeds the vegetation triangle budget by orders of magnitude (hundreds of MB); replaced by procedural conifers from ArtSource/blender/build_props.py"
+  },
+  {
+   "sourceId": "pine_sapling_medium",
+   "reason": "source geometry exceeds the vegetation triangle budget by orders of magnitude (hundreds of MB); replaced by procedural conifers from ArtSource/blender/build_props.py"
+  },
+  {
+   "sourceId": "pine_tree_01",
+   "reason": "source geometry exceeds the vegetation triangle budget by orders of magnitude (hundreds of MB); replaced by procedural conifers from ArtSource/blender/build_props.py"
+  }
+ ]
+}

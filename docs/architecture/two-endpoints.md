@@ -1,12 +1,12 @@
 # 本地双端部署与三运行域
 
-> 状态：基础双端与切片 A 研究页面已实现。玩家客户端监听 `127.0.0.1:5173`，服务端监听 `127.0.0.1:3000` 并通过 `/console/*` 提供控制台静态页面；Origin、会话、角色与 WS 频道均经服务端校验。完整运营、评估与后续研究页面仍按后续能力补齐。本文定义双端的部署和权限边界。参见 [api.md — HTTP 与 WebSocket API](api.md)、[module-catalog.md — 模块目录](module-catalog.md)、[client-and-rendering.md — 场景适配](client-and-rendering.md)、[observability.md — 观测](../platform/observability.md)、[evaluation.md — 评估](../platform/evaluation.md)。
+> 状态：原生单监听与保留的网页兼容入口已实现。默认 Godot 玩家进程不监听，网页兼容模式才使用 `127.0.0.1:5173`。服务端监听 `127.0.0.1:3000` 并通过 `/console/*` 提供控制台静态页面；Origin、会话、角色与 WS 频道均经服务端校验。完整运营、评估与后续研究页面仍按后续能力补齐。本文定义双端的部署和权限边界。参见 [api.md — HTTP 与 WebSocket API](api.md)、[module-catalog.md — 模块目录](module-catalog.md)、[client-and-rendering.md — 场景适配](client-and-rendering.md)、[observability.md — 观测](../platform/observability.md)、[evaluation.md — 评估](../platform/evaluation.md)。
 >
 > 这里的“端口”指网络监听端口；模块之间通过 capability port（能力端口）交互，见 [模块边界](modules.md) 与 [公共契约](contracts.md)，两者不是同一概念。
 
 ## 原生 Demo 部署目标
 
-Godot 进程主动连接 `http://127.0.0.1:3000` 和同一地址的 WebSocket。TypeScript 服务端是唯一网络监听进程，同时提供玩家 API、控制台 API 和 `/console/*` 静态资源。玩家与控制台的会话及角色独立，服务端拥有世界写入、存档和模型密钥。
+默认 `WORLD_PRISM_PLAYER_CLIENT=godot`。`pnpm dev` 启动服务端和控制台构建观察，`pnpm build` 只构建控制台，`pnpm start` 只启动服务端。Godot 进程主动连接 `http://127.0.0.1:3000` 和同一地址的 WebSocket。TypeScript 服务端是唯一网络监听进程，同时提供玩家 API、控制台 API 和 `/console/*` 静态资源。玩家与控制台的会话及角色独立，服务端拥有世界写入、存档和模型密钥。
 
 原生端凭玩家令牌登录，将会话令牌留在进程内存，用 Bearer 请求取得一次性票据，并订阅 `player` 频道。原生连接可以省略 `Origin`。服务端继续校验已提供的 Origin、会话、票据与频道权限。参见 [api.md — 通用约定](api.md#1-通用约定)。
 
@@ -14,7 +14,7 @@ Godot 进程主动连接 `http://127.0.0.1:3000` 和同一地址的 WebSocket。
 
 ## 1. 部署不变量：只有两个监听端口
 
-本节记录现行浏览器模式。
+本节记录保留的浏览器兼容模式。使用 `WORLD_PRISM_PLAYER_CLIENT=web` 或 `dev:web`、`start:web` 显式启用；默认原生启动不产生 `5173` 监听。
 
 | 端口 | 归属 | 谁访问 | 承载 |
 |---|---|---|---|

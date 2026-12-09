@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    核心职责：公开线协议 DTO、严格解码、玩家投影状态机与功能端口。
+    交互契约：只依赖 .NET 基础库；被 Player.Transport、Player.Godot、Player.Verification 引用。
+    约束与禁忌：禁止引用 Godot、网络适配器、服务端实现或任何第三方包。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Player.Core</AssemblyName>
+    <RootNamespace>WorldPrism.Player.Core</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

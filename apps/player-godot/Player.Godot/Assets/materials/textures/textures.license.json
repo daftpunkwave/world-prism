@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "textures": [
+    {
+      "assetId": "trim.architecture.concrete",
+      "source": "https://ambientcg.com/a/Concrete042A",
+      "sourceId": "Concrete042A",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.architecture.concrete_BC_2k.png",
+        "trim.architecture.concrete_N_2k.png",
+        "trim.architecture.concrete_R_2k.png",
+        "trim.architecture.concrete_AO_2k.png",
+        "trim.architecture.concrete_M_2k.png"
+      ]
+    },
+    {
+      "assetId": "trim.architecture.plaster",
+      "source": "https://ambientcg.com/a/Plaster001",
+      "sourceId": "Plaster001",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.architecture.plaster_BC_1k.png",
+        "trim.architecture.plaster_N_1k.png",
+        "trim.architecture.plaster_R_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.architecture.roof-slate",
+      "source": "https://ambientcg.com/a/RoofingTiles013A",
+      "sourceId": "RoofingTiles013A",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.architecture.roof-slate_BC_1k.png",
+        "trim.architecture.roof-slate_N_1k.png",
+        "trim.architecture.roof-slate_R_1k.png",
+        "trim.architecture.roof-slate_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.architecture.stone-block",
+      "source": "https://ambientcg.com/a/Bricks109A",
+      "sourceId": "Bricks109A",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.architecture.stone-block_BC_1k.png",
+        "trim.architecture.stone-block_N_1k.png",
+        "trim.architecture.stone-block_R_1k.png",
+        "trim.architecture.stone-block_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.rust-plate",
+      "source": "https://ambientcg.com/a/Metal064",
+      "sourceId": "Metal064",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.rust-plate_BC_1k.png",
+        "trim.metal.rust-plate_N_1k.png",
+        "trim.metal.rust-plate_R_1k.png",
+        "trim.metal.rust-plate_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.rust",
+      "source": "https://ambientcg.com/a/Rust009",
+      "sourceId": "Rust009",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.rust_BC_1k.png",
+        "trim.metal.rust_N_1k.png",
+        "trim.metal.rust_R_1k.png",
+        "trim.metal.rust_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.corrugated",
+      "source": "https://ambientcg.com/a/CorrugatedSteel005",
+      "sourceId": "CorrugatedSteel005",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.corrugated_BC_1k.png",
+        "trim.metal.corrugated_N_1k.png",
+        "trim.metal.corrugated_R_1k.png",
+        "trim.metal.corrugated_AO_1k.png",
+        "trim.metal.corrugated_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.copper",
+      "source": "https://ambientcg.com/a/Metal035",
+      "sourceId": "Metal035",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.copper_BC_1k.png",
+        "trim.metal.copper_N_1k.png",
+        "trim.metal.copper_R_1k.png",
+        "trim.metal.copper_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.painted",
+      "source": "https://ambientcg.com/a/PaintedMetal006",
+      "sourceId": "PaintedMetal006",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.painted_BC_1k.png",
+        "trim.metal.painted_N_1k.png",
+        "trim.metal.painted_R_1k.png",
+        "trim.metal.painted_AO_1k.png",
+        "trim.metal.painted_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.dark-plates",
+      "source": "https://ambientcg.com/a/MetalPlates013",
+      "sourceId": "MetalPlates013",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.dark-plates_BC_1k.png",
+        "trim.metal.dark-plates_N_1k.png",
+        "trim.metal.dark-plates_R_1k.png",
+        "trim.metal.dark-plates_AO_1k.png",
+        "trim.metal.dark-plates_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.walkway",
+      "source": "https://ambientcg.com/a/MetalWalkway014",
+      "sourceId": "MetalWalkway014",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.walkway_BC_1k.png",
+        "trim.metal.walkway_N_1k.png",
+        "trim.metal.walkway_R_1k.png",
+        "trim.metal.walkway_AO_1k.png",
+        "trim.metal.walkway_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.wood.planks",
+      "source": "https://ambientcg.com/a/Planks037A",
+      "sourceId": "Planks037A",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.wood.planks_BC_1k.png",
+        "trim.wood.planks_N_1k.png",
+        "trim.wood.planks_R_1k.png",
+        "trim.wood.planks_AO_1k.png",
+        "trim.wood.planks_M_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.fabric.canvas",
+      "source": "https://ambientcg.com/a/Fabric086",
+      "sourceId": "Fabric086",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.fabric.canvas_BC_1k.png",
+        "trim.fabric.canvas_N_1k.png",
+        "trim.fabric.canvas_R_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.fabric.leather",
+      "source": "https://ambientcg.com/a/Leather037",
+      "sourceId": "Leather037",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.fabric.leather_BC_1k.png",
+        "trim.fabric.leather_N_1k.png",
+        "trim.fabric.leather_R_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.nature.bark",
+      "source": "https://ambientcg.com/a/Bark014",
+      "sourceId": "Bark014",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.nature.bark_BC_1k.png",
+        "trim.nature.bark_N_1k.png",
+        "trim.nature.bark_R_1k.png",
+        "trim.nature.bark_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.nature.moss",
+      "source": "https://ambientcg.com/a/Moss002",
+      "sourceId": "Moss002",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.nature.moss_BC_1k.png",
+        "trim.nature.moss_N_1k.png",
+        "trim.nature.moss_R_1k.png",
+        "trim.nature.moss_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.snow",
+      "source": "https://ambientcg.com/a/Snow010A",
+      "sourceId": "Snow010A",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.snow_BC_2k.png",
+        "env.grayharbor.snow_N_2k.png",
+        "env.grayharbor.snow_R_2k.png",
+        "env.grayharbor.snow_AO_2k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.rock",
+      "source": "https://ambientcg.com/a/Rock058",
+      "sourceId": "Rock058",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.rock_BC_2k.png",
+        "env.grayharbor.rock_N_2k.png",
+        "env.grayharbor.rock_R_2k.png",
+        "env.grayharbor.rock_AO_2k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.ground-moss",
+      "source": "https://ambientcg.com/a/Ground037",
+      "sourceId": "Ground037",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.ground-moss_BC_2k.png",
+        "env.grayharbor.ground-moss_N_2k.png",
+        "env.grayharbor.ground-moss_R_2k.png",
+        "env.grayharbor.ground-moss_AO_2k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.mud",
+      "source": "https://ambientcg.com/a/Ground054",
+      "sourceId": "Ground054",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.mud_BC_1k.png",
+        "env.grayharbor.mud_N_1k.png",
+        "env.grayharbor.mud_R_1k.png",
+        "env.grayharbor.mud_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.gravel",
+      "source": "https://ambientcg.com/a/Gravel041",
+      "sourceId": "Gravel041",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.gravel_BC_1k.png",
+        "env.grayharbor.gravel_N_1k.png",
+        "env.grayharbor.gravel_R_1k.png",
+        "env.grayharbor.gravel_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.paving",
+      "source": "https://ambientcg.com/a/PavingStones138",
+      "sourceId": "PavingStones138",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.paving_BC_1k.png",
+        "env.grayharbor.paving_N_1k.png",
+        "env.grayharbor.paving_R_1k.png",
+        "env.grayharbor.paving_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.ice",
+      "source": "https://ambientcg.com/a/Ice003",
+      "sourceId": "Ice003",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.ice_BC_1k.png",
+        "env.grayharbor.ice_N_1k.png",
+        "env.grayharbor.ice_R_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.sand",
+      "source": "https://ambientcg.com/a/Ground080",
+      "sourceId": "Ground080",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.sand_BC_1k.png",
+        "env.grayharbor.sand_N_1k.png",
+        "env.grayharbor.sand_R_1k.png",
+        "env.grayharbor.sand_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.scree",
+      "source": "https://ambientcg.com/a/Ground110",
+      "sourceId": "Ground110",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.scree_BC_1k.png",
+        "env.grayharbor.scree_N_1k.png",
+        "env.grayharbor.scree_R_1k.png",
+        "env.grayharbor.scree_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "env.grayharbor.tundra",
+      "source": "https://ambientcg.com/a/Snow015",
+      "sourceId": "Snow015",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "env.grayharbor.tundra_BC_1k.png",
+        "env.grayharbor.tundra_N_1k.png",
+        "env.grayharbor.tundra_R_1k.png",
+        "env.grayharbor.tundra_AO_1k.png"
+      ]
+    },
+    {
+      "assetId": "trim.metal.composite",
+      "source": "https://ambientcg.com/a/Metal044B",
+      "sourceId": "Metal044B",
+      "license": "CC0 1.0 Universal",
+      "licenseEvidence": "https://docs.ambientcg.com/license/",
+      "files": [
+        "trim.metal.composite_BC_1k.png",
+        "trim.metal.composite_N_1k.png",
+        "trim.metal.composite_R_1k.png"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
  */
 export { createServerApp, resolveGameModuleBindings } from "./host/module-catalog";
 export { defaultModelLayoutRefFor, deploymentDefaults } from "./deployment-defaults";
+export type { PlayerClientKind } from "./deployment-defaults";
 export type { GameModuleBindings, GameModulePublicPort } from "./host/game-port-binder";
 export { checkModuleCapabilityUsage } from "./host/module-capability-usage";
 export type { CapabilityUsageViolation } from "./host/module-capability-usage";
@@ -92,6 +93,7 @@ export {
   loadEnvFileIfPresent,
   loginLinks,
   parseDeploymentConfig,
+  parsePlayerClientKind,
   persistResolvedCredentials,
   resolveCredentials,
   startupLogLines,

@@ -1,0 +1,19 @@
+{
+  "assetId": "veh.hauler.tracked",
+  "forward": "+Z in glTF",
+  "license": "original work",
+  "materials": [
+    "mat.veh.hauler.body",
+    "mat.veh.hauler.tracks",
+    "mat.veh.hauler.cargo"
+  ],
+  "pivot": "track contact center",
+  "sockets": [
+    "socket.banner",
+    "socket.headlight.L",
+    "socket.headlight.R",
+    "socket.exhaust"
+  ],
+  "source": "ArtSource/blender/build_props.py",
+  "triangles": 3168
+}

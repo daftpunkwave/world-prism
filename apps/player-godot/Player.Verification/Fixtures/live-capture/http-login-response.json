@@ -1,0 +1,11 @@
+{
+  "body": {
+    "expiresAt": "2026-11-30T19:12:13.765Z",
+    "principalId": "player-1",
+    "roles": [
+      "player"
+    ],
+    "sessionToken": "<redacted>"
+  },
+  "status": 200
+}

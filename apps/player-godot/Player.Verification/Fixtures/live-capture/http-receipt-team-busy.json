@@ -1,0 +1,15 @@
+{
+  "body": {
+    "acceptedEventIds": [],
+    "commandId": "cmd-r0gcgkmbcgzy",
+    "commandStatus": "rejected",
+    "operationId": null,
+    "reasonCode": "team-busy",
+    "receiptId": "rcp-q81sfbnyh6g6",
+    "result": null,
+    "resultingVersions": {},
+    "safeMessage": "队伍正在执行其他任务",
+    "worldTick": 1
+  },
+  "status": 200
+}

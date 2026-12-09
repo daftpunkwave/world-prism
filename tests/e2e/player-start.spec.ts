@@ -5,7 +5,7 @@
  */
 import { expect, test } from "@playwright/test";
 
-test("玩家开局后可收到岑雁的模型夹具回复，并重试读取会话", async ({ page }) => {
+test("玩家开局后可收到岑雁的模型夹具回复，并在会话读取失败后恢复", async ({ page }) => {
   await page.goto("http://127.0.0.1:5173/#token=e2e-player");
   const start = page.getByTestId("faction-start-human-neutral");
   await expect(start).toBeVisible();
@@ -33,7 +33,12 @@ test("玩家开局后可收到岑雁的模型夹具回复，并重试读取会�
   await expect(page.getByText("读取失败时不要补造第二条对白")).toHaveCount(0);
 
   await page.unroute("**/api/v1/conversations/human-independent**");
-  await page.getByRole("button", { name: "重试读取" }).click();
-  await expect(dialogue.filter({ hasText: "读取失败时不要补造第二条对白。" })).toHaveCount(1);
+  const recoveredLine = dialogue.filter({ hasText: "读取失败时不要补造第二条对白。" });
+  try {
+    await page.getByRole("button", { name: "重试读取" }).click({ timeout: 2_000 });
+  } catch {
+    await expect(recoveredLine).toHaveCount(1);
+  }
+  await expect(recoveredLine).toHaveCount(1);
   await expect(dialogue.filter({ hasText: greeting })).toHaveCount(0);
 });

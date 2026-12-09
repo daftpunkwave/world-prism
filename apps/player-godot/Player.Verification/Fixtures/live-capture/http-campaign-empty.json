@@ -1,0 +1,27 @@
+{
+  "body": {
+    "campaign": null,
+    "starts": [
+      {
+        "commission": "整理物资与消息，召集一次议事。",
+        "contacts": [
+          {
+            "agentId": "npc-wenzhao",
+            "name": "闻昭"
+          },
+          {
+            "agentId": "npc-yinuo",
+            "name": "伊诺"
+          },
+          {
+            "agentId": "npc-wenyuan",
+            "name": "温原"
+          }
+        ],
+        "factionId": "human-neutral",
+        "name": "灰港公社"
+      }
+    ]
+  },
+  "status": 200
+}

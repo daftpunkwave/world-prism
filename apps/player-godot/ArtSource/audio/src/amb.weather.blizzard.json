@@ -1,0 +1,11 @@
+{
+  "id": "amb.weather.blizzard",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_ambience.py",
+      "author": "world-prism",
+      "role": "synthesis"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sfx.build.remove",
+  "components": [
+    {
+      "license": "original",
+      "source": "ArtSource/audio/synth_world.py",
+      "author": "world-prism",
+      "role": "edit"
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "files": [
+        "impactWood_light_003.ogg"
+      ]
+    },
+    {
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "author": "Kenney",
+      "files": [
+        "creak3.ogg",
+        "drawKnife3.ogg"
+      ]
+    }
+  ]
+}
