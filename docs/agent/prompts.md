@@ -68,7 +68,7 @@
 | 段 | 每行格式（含当前实现说明） | 例子 |
 |---|---|---|
 | 局势 | 持有证据 `- [<evidenceId>] 证据《标题》：正文` 与秘密 `- [<secretId>] 只有你知道（不可外传）：正文`（指标/道路/水闸行待后续扩展） | `- [ev-…] 证据《…》：…` |
-| 事务 | 待回复任务邀请 `- [<taskId>] <派遣者名>[<派遣者 ID>] 邀请你参与任务，待答复。`（委托、进行中任务与协议行待后续扩展） | `- [task-…] 岑雁[human-independent] 邀请你参与任务，待答复。` |
+| 事务 | 待回复任务邀请 `- [<taskId>] <派遣者名>[<派遣者 ID>] 邀请你参与任务，待答复。`；之后按协议 ID 升序列出 Agent 自己作为当事人、尚待处理或生效中的协议。协议及其状态只由 Agent 截至冻结水位的协议观察推导（提案观察建立待处理协议，生效观察转为生效中，拒绝、过期、被替代、全部履行或违约的观察移出），不读协议的实时状态。待处理的 `- [<agreementId>] <提出者> 提出的协议，当事人：<当事人>；尚未生效，tick <expiresAtTick> 过期。`，生效中的 `- [<agreementId>] 生效中的协议，当事人：<当事人>。`（Agent 自己写作“你”，其他人写作 `<名字>[<ID>]`；已结束的协议属于历史，不列入，交给记忆策略。委托与进行中任务行待后续扩展） | `- [task-…] 岑雁[human-independent] 邀请你参与任务，待答复。`<br>`- [agr-…] 党魁[player-1] 提出的协议，当事人：党魁[player-1]、你；尚未生效，tick 26 过期。` |
 | 记忆 | `- [<memoryId>] <摘要>（<epistemic>, tick <validFromTick>）`（关系行按 `- <targetId>: trust=..., affinity=..., wariness=...` 格式输出） | `- [mem-…] 党魁答应在第 2 天结束前送 8 点供给。（verified-event, tick 24）` |
 | 对话 | `- [<dialogueId>] <说话人>：<原文>` | `- [dlg-…] 党魁：我需要你派人护送隘口那条路。` |
 | 本次输入 | `- [<observationId>] <内容>`，其后附观察的引用 ID；观察里有可作为受众的其他主体（发言者、来信人、提案人、派遣者、提问者，口径同受众校验）时另起一行 `  涉及：<名字>[<主体 ID>]、…` | `- [obs-…] 党魁说：“我需要你派人护送隘口那条路，能帮忙吗？” [conv-…] [dlg-…]`<br>`  涉及：党魁[player-1]` |
@@ -110,7 +110,7 @@ const DecisionSubmit = z.object({
 
 1. JSON 合法且通过原始 Zod schema。
 2. `dialogueIntent.kind != none` 时 `audience` 非空，且每个受众都是本次触发的参与者、当前会话成员，或该 Agent 可以发消息的主体。
-3. `subjectRef` 为 null，或是本 Agent 视图中的协议、任务、邀请、证据 ID。
+3. `subjectRef` 为 null，或是本 Agent 视图中的协议、任务、邀请、证据 ID：本次观察引用的 ID、事务段列出的任务邀请与当事协议、持有的证据，或本 turn 工具结果返回的 ID。事务段列出的协议在没有该协议观察的 turn（如巡检）中同样可以引用。
 4. `factRefs`、`citedMemoryIds`、`noteworthy.sourceRefs` 中的每个 ID 都出现在本次请求的上下文 artifact 里，或出现在本 turn 已执行的工具结果中；`citedMemoryIds` 还必须属于本次记忆包；`noteworthy.sourceRefs` 只认本次输入段里列出的观察 ID（记忆、证据与工具结果里的 ID 都不算）。
 
 不合法时，宿主检查完全部规则再以 tool 结果回复：

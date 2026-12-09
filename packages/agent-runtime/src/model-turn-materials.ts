@@ -1,6 +1,6 @@
 /**
  * 将冻结的 Agent 材料渲染为首轮决策请求，并校验模型引用。
- * 复用内容模板、profile 预算及已授权观察、证据、对话和记忆。
+ * 复用内容模板、profile 预算及已授权观察、证据、当事协议、对话和记忆。
  * 禁止把未经授权的事实、压缩丢弃的引用或模型自报 ID 作为输入事实。
  */
 import {
@@ -11,7 +11,7 @@ import type { ContentPack, ResolvedAgentProfile } from "@world-prism/contracts";
 import type { DecisionValidation, DecisionViolation, ModelRoute } from "@world-prism/module-sdk";
 import { asRecord } from "./runtime-records";
 import type { ToolCallOutcome } from "./tool-gateway-types";
-import type { FrozenTurnInput } from "./turn-input";
+import type { FrozenTurnInput, TurnAgreementView } from "./turn-input";
 import type { ClaimedTurn } from "./turn-lease";
 
 const decisionToolSchema = cleanJsonSchemaForModel(decisionSubmitWireSchema);
@@ -37,6 +37,18 @@ function displayName(content: ContentPack, id: string): string {
 function namedRef(content: ContentPack, id: string): string {
   const name = displayName(content, id);
   return name === id ? `[${id}]` : `${name}[${id}]`;
+}
+
+/**
+ * 「事务」段的协议行：给出协议 ID、提出者、当事人与状态，名字后附 ID，Agent 自己写作「你」。
+ * 列出 ID 是为了让任意 turn（含没有该协议观察的巡检 turn）都能把它作为 subjectRef 引用。
+ */
+function agreementAffairLine(content: ContentPack, agentId: string, agreement: TurnAgreementView): string {
+  const who = (id: string): string => id === agentId ? "你" : namedRef(content, id);
+  const parties = agreement.parties.map(who).join("、");
+  return agreement.status === "active"
+    ? `- [${agreement.agreementId}] 生效中的协议，当事人：${parties}。`
+    : `- [${agreement.agreementId}] ${who(agreement.proposerId)} 提出的协议，当事人：${parties}；尚未生效，tick ${agreement.expiresAtTick} 过期。`;
 }
 
 const principalFactKeys = ["speakerId", "fromId", "proposerId", "dispatcherId", "askedBy"] as const;
@@ -143,8 +155,11 @@ export function decisionContext(input: {
     const principalText = principals.length === 0 ? "" : `\n  涉及：${principals.map((id) => namedRef(content, id)).join("、")}`;
     return [`- [${observation.observationId}] ${summary}${refs.map((ref) => ` [${ref}]`).join("")}${claimText}${principalText}`];
   });
-  const affairs = frozen.world.taskInvitations.map(({ taskId, dispatcherId }) =>
-    `- [${taskId}] ${namedRef(content, dispatcherId)} 邀请你参与任务，待答复。`);
+  const affairs = [
+    ...frozen.world.taskInvitations.map(({ taskId, dispatcherId }) =>
+      `- [${taskId}] ${namedRef(content, dispatcherId)} 邀请你参与任务，待答复。`),
+    ...frozen.world.agreements.map((agreement) => agreementAffairLine(content, agentId, agreement)),
+  ];
   const budget = modelContextBudget(profile, "decision");
   const history = budget.historyTurns === 0 ? [] : frozen.observations.filter((observation) =>
     !frozen.triggerObservations.includes(observation)).flatMap((observation) => {
@@ -357,6 +372,7 @@ export function validateModelDecision(input: {
   const knownSubjects = new Set([
     ...observedRefs,
     ...frozen.world.taskInvitations.map(({ taskId }) => taskId),
+    ...frozen.world.agreements.map(({ agreementId }) => agreementId),
     ...[...grants].filter((id) => content.index.evidence.has(id)),
   ]);
   const memoryIds = new Set<string>(memory.items.map(({ memoryId }) => memoryId));
